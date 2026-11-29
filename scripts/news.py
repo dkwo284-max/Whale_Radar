@@ -34,6 +34,8 @@ SCHEMA = {
                     "kind": {"type": "STRING", "enum": ["interview", "news", "letter"]},
                     "title_ko": {"type": "STRING"},
                     "summary": {"type": "ARRAY", "items": {"type": "STRING"}},
+                    "title_en": {"type": "STRING"},
+                    "summary_en": {"type": "ARRAY", "items": {"type": "STRING"}},
                     "calls": {
                         "type": "ARRAY",
                         "items": {
@@ -48,7 +50,7 @@ SCHEMA = {
                         },
                     },
                 },
-                "required": ["id", "relevant", "kind", "title_ko", "summary", "calls"],
+                "required": ["id", "relevant", "kind", "title_ko", "summary", "title_en", "summary_en", "calls"],
             },
         }
     },
@@ -62,6 +64,7 @@ SYSTEM = """당신은 미국 투자 뉴스를 한국어로 정리하는 편집�
 - summary: 핵심 1~3줄(각 60자 이내). 주어진 제목·설명에 있는 사실만. 없는 수치·날짜를 지어내지 마세요.
 - calls: 기사에 나온 '이 투자자'의 종목 매수·매도·보유 의견이나 실제 매매만. 미국 티커(대문자)와 stance(BUY/SELL/HOLD),
   note(25자 이내 근거), sector(목록 중 하나). 근거가 없으면 빈 배열. 시장 전반 의견만 있으면 빈 배열.
+- title_en / summary_en: 앱의 English 화면용으로 title_ko·summary 와 같은 내용의 자연스러운 영어(제목 90자, 각 줄 130자 이내). 원문 제목이 영어면 다듬어 쓰세요.
 모든 id 를 한 번씩 반환하세요."""
 
 
@@ -176,7 +179,9 @@ def summarize(items: list[dict], cfg: dict, llm: Gemini) -> tuple[list[dict], st
         calls = [{"ticker": c["ticker"].upper().strip("$ ")[:6], "stance": c["stance"], "note": c.get("note", "")[:40],
                   "sector": c.get("sector", "ETF·기타")} for c in r.get("calls", []) if re.match(r"^\$?[A-Za-z][A-Za-z.\-]{0,5}$", c.get("ticker", ""))]
         out_items.append({**x, "ai": True, "basis": "발췌" if x["desc"] else "제목", "kind": r.get("kind", "news"),
-                          "title_ko": r.get("title_ko", "")[:80], "summary": [s[:90] for s in r.get("summary", [])][:3], "calls": calls})
+                          "title_ko": r.get("title_ko", "")[:80], "summary": [s[:90] for s in r.get("summary", [])][:3], "calls": calls,
+                          **({"title_en": r["title_en"].strip()[:120]} if str(r.get("title_en") or "").strip() else {}),
+                          **({"summary_en": [s.strip()[:160] for s in r["summary_en"] if str(s).strip()][:3]} if r.get("summary_en") else {})})
     # 한도를 넘어 다음 실행으로 미룬 기사는 저장하지 않는다(다음에 새 기사로 다시 잡힘)
     if rest:
         log.info("news: %d item(s) deferred to next run", len(rest))

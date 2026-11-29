@@ -773,6 +773,10 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
 .calc-in input { flex: 1 1 150px; }
 .today-line .schip { margin: 1px 0; }
 </style>
+<script>window.I18N_CFG = { key: "market-radar:lang", title: "Market Radar" };</script>
+<script src="./i18n-dict.js?v=1"></script>
+<script src="./i18n.js?v=1"></script>
+<style>.lang-slot{display:inline-flex;align-items:center;margin-left:auto}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 </head>
 <body>
 
@@ -796,6 +800,7 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
 <header class="topbar">
   <div class="wrap">
     <div class="brand"><span class="mark" aria-hidden="true"><i></i></span><h1>마켓 레이더 <small class="brand-sub">거물 투자자 · ETF 등락</small></h1></div>
+    <span class="lang-slot" data-i18n-slot></span>
     <button type="button" class="themebtn" id="theme-btn" aria-label="화면 테마: 자동"><svg class="i"><use href="#i-auto"/></svg></button>
     <button type="button" class="searchbtn" id="open-search" aria-label="투자자, 종목, ETF, 기사 검색"><svg class="i"><use href="#i-search"/></svg><span>검색</span></button>
   </div>
@@ -1570,13 +1575,13 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
         `<tr class="${+n === state.stSize ? "me" : ""}"><td>${n}</td><td class="${pc(x.cagr)}">${pv(x.cagr)}</td><td>${pv(x.cagr_net)}</td><td class="down">${pv(x.mdd)}</td><td>${x.win == null ? "—" : Math.round(x.win * 100) + "%"}</td></tr>`).join("")}</tbody></table></div>` : "";
     state.calcPort = port;
     // 추천을 화면에 올린 뒤의 실제 성적 (사후 검증) — 과거 시뮬레이션과 따로 보여 준다
+    const tile = (label, v, cls = "") => `<div class="tile"><b class="${cls}">${v}</b><span>${label}</span></div>`;
     const lv = S.live;
     const liveBox = lv ? `<div class="st-live"><div class="lab">📍 추천 공개 후 실제 성적 <small>${esc(lv.since)}부터 ${lv.days}일째${lv.legs.length > 1 ? ` · 조합 교체 ${lv.legs.length - 1}번` : ""}</small></div>
       ${lv.days < 5 ? `<p class="desc">추적을 막 시작했어요. 매주 갱신되며, 추천 조합을 그날 종가로 샀다고 가정하고 S&P500 과 비교합니다. 이 값은 나중에 규칙을 바꿔도 고쳐지지 않습니다.</p>`
         : `<div class="tiles">${tile("추천 조합", pv(lv.ret), pc(lv.ret))}${tile("비용 뺀 뒤", pv(lv.ret_net), pc(lv.ret_net))}${tile("S&P500", pv(lv.spy), pc(lv.spy))}${tile("차이", pv(lv.ret_net - lv.spy), pc(lv.ret_net - lv.spy))}</div>
           <p class="desc">${lv.days < 90 ? "아직 기간이 짧아 우연의 영향이 큽니다. " : ""}과거 시뮬레이션(위 숫자)과 달리 추천을 공개한 뒤의 값이라, 규칙이 실제로도 통하는지 보는 기준입니다.</p>
           ${lv.legs.length > 1 ? `<details><summary>구간별 기록 ${lv.legs.length}개</summary><div class="wrap"><table class="st-mini"><thead><tr><th>시작</th><th>조합</th><th>수익률</th><th>S&P500</th></tr></thead><tbody>${lv.legs.map((g) => `<tr><td>${esc(g.start)}</td><td>${esc(S.labels[g.pick] || g.pick)} (${esc(quarter(g.period))})</td><td class="${pc(g.ret)}">${pv(g.ret)}</td><td>${pv(g.spy)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}`}</div>` : "";
-    const tile = (label, v, cls = "") => `<div class="tile"><b class="${cls}">${v}</b><span>${label}</span></div>`;
     const isRec = sel === rec.pick;
     const prow = (h, i) => `<li><button type="button" class="st-row" data-ticker="${esc(h.t)}" title="${esc(h.n)} · 보유 대가 ${h.by.length}명"><span class="rk">${i + 1}</span>
       <span class="nm"><b>${esc(h.t)}</b><small>${h.by.length ? `대가 ${h.by.length}명` : esc(h.n)}</small></span><span class="wb" aria-hidden="true"><i style="width:${(h.w / maxW * 100).toFixed(1)}%"></i></span><span class="w">${(h.w * 100).toFixed(1)}%</span></button></li>`;

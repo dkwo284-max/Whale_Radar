@@ -152,21 +152,32 @@ def build_flows(dashboard: dict, news: dict | None, old: dict | None = None, tod
         parts.append("여러 대가가 함께 산 종목은 " + "·".join(x["t"] for x in agree_buy[:3]) + "입니다.")
     if split:
         parts.append("사는 쪽과 파는 쪽이 갈린 종목은 " + "·".join(x["t"] for x in split[:3]) + "입니다.")
-    out = {"generated_at": dashboard.get("generated_at"), "period": period, "lead": " ".join(parts),
+    qe = f"Q{int(period[5:7]) // 3} {period[:4]}" if len(period) >= 7 else "the latest quarter"
+    parts_en = [f"Based on {qe} 13F filings, of {len(live)} tracked investors {nb} bought aggressively, {ns} trimmed, {nsw} switched and {nh} held."]
+    if inflow or outflow:
+        parts_en.append("Most money went into " + (", ".join(f"{r['s']} ({_usd(r['f'])})" for r in inflow) or "none")
+                        + "; most left " + (", ".join(f"{r['s']} ({_usd(r['f'])})" for r in outflow) or "none") + ".")
+    if agree_buy:
+        parts_en.append("Stocks bought by several gurus: " + ", ".join(x["t"] for x in agree_buy[:3]) + ".")
+    if split:
+        parts_en.append("Stocks where buyers and sellers split: " + ", ".join(x["t"] for x in split[:3]) + ".")
+    out = {"generated_at": dashboard.get("generated_at"), "period": period, "lead": " ".join(parts), "lead_en": " ".join(parts_en),
            "counts": {"buy": nb, "sell": ns, "switch": nsw, "hold": nh, "n": len(live)},
            "sectors": sectors, "heat": {"cols": hcols, "rows": [{"id": r["id"], "name": r["name"], "v": [heat.get(r["id"], {}).get(s, 0) for s in hcols]} for r in live]},
            "agree_buy": agree_buy, "agree_sell": agree_sell, "split": split, "styles": styles,
            "investors": sorted(rows, key=lambda r: (r["stale"], -abs(r["net_pct"])))}
     # 이전 AI 해설은 같은 분기면 유지
-    if old and (old.get("ai") or {}).get("period") == period:
+    if old and (old.get("ai") or {}).get("period") == period and (old.get("ai") or {}).get("market_en"):   # 영어판이 없으면 한 번 다시 만듦
         out["ai"] = old["ai"]
     return out
 
 
 SCHEMA = {"type": "object", "properties": {
     "market": {"type": "string"},
-    "investors": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}, "line": {"type": "string"}}, "required": ["id", "line"]}},
-}, "required": ["market", "investors"]}
+    "market_en": {"type": "string"},
+    "investors": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}, "line": {"type": "string"}, "line_en": {"type": "string"}},
+                                             "required": ["id", "line", "line_en"]}},
+}, "required": ["market", "market_en", "investors"]}
 
 
 def ai_notes(flows: dict, llm) -> dict | None:
@@ -183,9 +194,14 @@ def ai_notes(flows: dict, llm) -> dict | None:
               "없는 내용을 지어내지 마세요. 매수·매도 추천이나 '사세요' 같은 표현은 금지입니다. 13F는 분기 말 기준이고 45일 늦게 공개된다는 한계를 염두에 두세요.")
     user = ("다음 데이터로 (1) market: 대가들의 전체 매매 흐름을 3~4문장으로 요약(어느 업종으로 돈이 이동했는지, 함께 산/판/엇갈린 종목, 스타일별 차이), "
             "(2) investors: 대가마다 한 문장(60자 안팎)으로 '무엇을 줄이고 무엇을 늘려 어떤 방향으로 가는지', 최근 뉴스·Form 4가 있으면 그 행동과 연결해 해석.\n"
+            "(3) 앱의 English 화면용으로 market_en(market 의 자연스러운 영어)과 각 investors 의 line_en(line 의 영어, 140자 안팎)도 같은 내용으로.\n"
             + _json.dumps(brief, ensure_ascii=False))
     out = llm.json_call(system=system, user=user, schema=SCHEMA, max_tokens=6000)
     if not out or not out.get("market"):
         return None
-    return {"period": flows["period"], "market": out["market"].strip(),
-            "investors": {x["id"]: x["line"].strip() for x in out.get("investors", []) if x.get("id") and x.get("line")}}
+    res = {"period": flows["period"], "market": out["market"].strip(),
+           "investors": {x["id"]: x["line"].strip() for x in out.get("investors", []) if x.get("id") and x.get("line")}}
+    if str(out.get("market_en") or "").strip():   # 영어 화면에서 market·investors 대신 씀
+        res["market_en"] = out["market_en"].strip()
+        res["investors_en"] = {x["id"]: (x.get("line_en") or x["line"]).strip() for x in out.get("investors", []) if x.get("id") and x.get("line")}
+    return res
