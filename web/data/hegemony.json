@@ -9,31 +9,36 @@
      "cat": "성장",
      "signal": "◆",
      "value": "2026 2.3% · 2027 2.3%",
-     "asof": "2026-10"
+     "asof": "2026-10",
+     "value_en": "2026 2.3% · 2027 2.3%"
     },
     {
      "cat": "증시",
      "signal": "◆",
      "value": "S&P 500 연초 대비 +6.6%",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "S&P 500 +6.6% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
      "value": "달러인덱스 약 103.8 · 10년물 약 4.94%",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "Dollar index ~103.8 · 10y yield ~4.94%"
     },
     {
      "cat": "안보·군사",
      "signal": "▼",
      "value": "군사비 −7.5% · 주독 미군 5,000명 감축",
-     "asof": "2026-05"
+     "asof": "2026-05",
+     "value_en": "Military spending −7.5% · 5,000 US troops cut in Germany"
     },
     {
      "cat": "기술·무역",
      "signal": "◆",
      "value": "중국 AI칩 시장 엔비디아 34%",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "Nvidia 34% of China AI-chip market"
     }
    ]
   },
@@ -44,25 +49,29 @@
      "cat": "성장",
      "signal": "◆",
      "value": "유로 지역 2026 1.1% · 2027 1.2%",
-     "asof": "2026-10"
+     "asof": "2026-10",
+     "value_en": "Euro area 2026 1.1% · 2027 1.2%"
     },
     {
      "cat": "증시",
      "signal": "▲",
      "value": "STOXX 600 연초 대비 +8.6%",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "STOXX 600 +8.6% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
      "value": "유로 비중 20.6% · 유로 약 1.09달러",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "Euro share 20.6% · euro ~$1.09"
     },
     {
      "cat": "안보·군사",
      "signal": "▲",
      "value": "군사비 +14% · 독일 +24%",
-     "asof": "2026-05"
+     "asof": "2026-05",
+     "value_en": "Military spending +14% · Germany +24%"
     },
     {
      "cat": "기술·무역",
@@ -79,31 +88,36 @@
      "cat": "성장",
      "signal": "▲",
      "value": "2026 4.5% · 2027 4.0%",
-     "asof": "2026-10"
+     "asof": "2026-10",
+     "value_en": "2026 4.5% · 2027 4.0%"
     },
     {
      "cat": "증시",
      "signal": "▼",
      "value": "상하이종합 연초 대비 −12.4%",
-     "asof": "2026-11-26"
+     "asof": "2026-11-26",
+     "value_en": "Shanghai Composite −12.4% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "▲",
      "value": "위안 비중 2.1%",
-     "asof": "2026Q2"
+     "asof": "2026Q2",
+     "value_en": "Yuan share 2.1%"
     },
     {
      "cat": "안보·군사",
      "signal": "▲",
      "value": "군사비 +7.4%",
-     "asof": "최신 연간 집계"
+     "asof": "최신 연간 집계",
+     "value_en": "Military spending +7.4%"
     },
     {
      "cat": "기술·무역",
      "signal": "◆",
      "value": "AI칩 화웨이 28% · 중국 업체 합계 47%",
-     "asof": "2026 상반기"
+     "asof": "2026 상반기",
+     "value_en": "AI chips: Huawei 28% · Chinese vendors combined 47%"
     }
    ]
   },
@@ -114,25 +128,29 @@
      "cat": "성장",
      "signal": "▲",
      "value": "2026 7.0% · 2027 7.0%",
-     "asof": "2026-10"
+     "asof": "2026-10",
+     "value_en": "2026 7.0% · 2027 7.0%"
     },
     {
      "cat": "증시",
      "signal": "◆",
      "value": "Sensex 연초 대비 −2.2%(루피 기준)",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "Sensex −2.2% YTD (in rupees)"
     },
     {
      "cat": "통화·금융",
      "signal": "▼",
      "value": "달러당 약 94.6루피",
-     "asof": "2026-11-04"
+     "asof": "2026-11-04",
+     "value_en": "~94.6 rupees per dollar"
     },
     {
      "cat": "안보·군사",
      "signal": "▲",
      "value": "2026~27 국방예산 7.85조 루피(+15.2%)",
-     "asof": "2026-02"
+     "asof": "2026-02",
+     "value_en": "FY2026–27 defence budget ₹7.85 trillion (+15.2%)"
     },
     {
      "cat": "기술·무역",
@@ -149,19 +167,22 @@
      "cat": "성장",
      "signal": "▼",
      "value": "2026 2.3% · 2027 2.5%",
-     "asof": "2026-10"
+     "asof": "2026-10",
+     "value_en": "2026 2.3% · 2027 2.5%"
     },
     {
      "cat": "증시",
      "signal": "◆",
      "value": "Ibovespa 연초 대비 +9.6%",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "Ibovespa +9.6% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
      "value": "달러당 5.52헤알(한 주 −7.07%)",
-     "asof": "2026-11-27"
+     "asof": "2026-11-27",
+     "value_en": "5.52 reais per dollar (−7.07% on the week)"
     },
     {
      "cat": "안보·군사",
@@ -173,7 +194,8 @@
      "cat": "기술·무역",
      "signal": "◆",
      "value": "브라질-중국 교역 2025년 1,710억 달러",
-     "asof": "2025"
+     "asof": "2025",
+     "value_en": "Brazil–China trade $171 billion in 2025"
     }
    ]
   }
@@ -311,70 +333,80 @@
    "n": "달러 기축통화 지위",
    "signal": "약화",
    "latest": "달러 56.7%",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "Dollar 56.7%"
   },
   {
    "rank": 2,
    "n": "미국 국채 신뢰",
    "signal": "혼조",
    "latest": "10년물 약 4.94%(11/27)",
-   "group": "시장"
+   "group": "시장",
+   "latest_en": "10y yield ~4.94% (11/27)"
   },
   {
    "rank": 3,
    "n": "금과 중앙은행 매입",
    "signal": "혼조",
    "latest": "3분기 321톤 순매입 · 금값 약 3,653달러(11/27)",
-   "group": "시장"
+   "group": "시장",
+   "latest_en": "Q3 net purchases 321 t · gold ~$3,653 (11/27)"
   },
   {
    "rank": 4,
    "n": "달러·미국 자산 동반 약세",
    "signal": "혼조",
    "latest": "달러인덱스 약 103.8(11/27)",
-   "group": "시장"
+   "group": "시장",
+   "latest_en": "Dollar index ~103.8 (11/27)"
   },
   {
    "rank": 5,
    "n": "국가별 주가 상대 성과",
    "signal": "혼조",
    "latest": "S&P 500 +6.6% · STOXX 600 +8.6% · 상하이 −12.4%(11/26) · Sensex −2.2% · Ibovespa +9.6%(모두 연초 대비)",
-   "group": "시장"
+   "group": "시장",
+   "latest_en": "S&P 500 +6.6% · STOXX 600 +8.6% · Shanghai −12.4% (11/26) · Sensex −2.2% · Ibovespa +9.6% (all YTD)"
   },
   {
    "rank": 6,
    "n": "AI·반도체 기술 격차",
    "signal": "혼조",
    "latest": "엔비디아 한 주 +15% · 중국 칩 점유는 새 값 없음",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "Nvidia +15% on the week · no new China chip-share figure"
   },
   {
    "rank": 7,
    "n": "동맹 결속력",
    "signal": "약화",
    "latest": "주독 미군 5,000명 감축 · EUCOM 약 7.8만 명(9/30)",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "5,000 US troops cut in Germany · EUCOM ~78,000 (9/30)"
   },
   {
    "rank": 8,
    "n": "무역 블록화",
    "signal": "혼조",
    "latest": "신규 관세 제안 20~40%(상한 15% 협상국 있음) · 대중 실효관세 약 33%(추정)",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "New tariff proposals 20–40% (15% cap for some deal partners) · effective tariff on China ~33% (est.)"
   },
   {
    "rank": 9,
    "n": "경제 규모와 성장",
    "signal": "유지",
    "latest": "2026 전망 미국 2.3% · 중국 4.5%",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "2026 forecast: US 2.3% · China 4.5%"
   },
   {
    "rank": 10,
    "n": "제도와 인재",
    "signal": "혼조",
    "latest": "신용등급 강등·연준 인사 불안",
-   "group": "구조"
+   "group": "구조",
+   "latest_en": "Credit downgrade · Fed personnel uncertainty"
   }
  ],
  "thresholds": [
@@ -387,7 +419,8 @@
    "min": 50,
    "max": 62,
    "unit": "%",
-   "rule": "55% 아래로 내려가면 기축통화 약화가 빨라진다고 봅니다."
+   "rule": "55% 아래로 내려가면 기축통화 약화가 빨라진다고 봅니다.",
+   "rule_en": "Below 55%, reserve-currency erosion is seen as accelerating."
   },
   {
    "id": "ust10",
@@ -398,7 +431,8 @@
    "min": 3.5,
    "max": 6.0,
    "unit": "%",
-   "rule": "올해 고점 5.35%를 다시 넘으면 국채 신뢰 경고로 봅니다. 11월 27일 약 4.94%입니다."
+   "rule": "올해 고점 5.35%를 다시 넘으면 국채 신뢰 경고로 봅니다. 11월 27일 약 4.94%입니다.",
+   "rule_en": "A move back above this year's 5.35% high is read as a Treasury-confidence warning. About 4.94% on Nov 27."
   },
   {
    "id": "gold",
@@ -409,7 +443,8 @@
    "min": 0,
    "max": 400,
    "unit": "톤",
-   "rule": "분기 300톤을 넘으면 달러 자산 이탈이 빨라진다고 봅니다."
+   "rule": "분기 300톤을 넘으면 달러 자산 이탈이 빨라진다고 봅니다.",
+   "rule_en": "Above 300 t a quarter, the move out of dollar assets is seen as accelerating."
   },
   {
    "id": "dxy",
@@ -420,7 +455,8 @@
    "min": 90,
    "max": 110,
    "unit": "",
-   "rule": "97 아래로 내려가면 달러 약세가 뚜렷하다고 봅니다."
+   "rule": "97 아래로 내려가면 달러 약세가 뚜렷하다고 봅니다.",
+   "rule_en": "Below 97, dollar weakness is seen as clear."
   },
   {
    "id": "cnchip",
@@ -431,7 +467,8 @@
    "min": 0,
    "max": 80,
    "unit": "%",
-   "rule": "절반을 넘으면 중국의 기술 자립이 본격화됐다고 봅니다."
+   "rule": "절반을 넘으면 중국의 기술 자립이 본격화됐다고 봅니다.",
+   "rule_en": "Above half, China's tech self-reliance is seen as under way."
   }
  ],
  "gdp2050": {
