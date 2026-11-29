@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -81,7 +82,10 @@ def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date
           for t in timeline if t.get("investor") == inv["id"] and t.get("form") != "13F-HR" and t.get("date", "") >= since][:3]
     nsince = (today - timedelta(days=21)).isoformat()
     nw = [{"d": n.get("date"), "t": n.get("title_ko") or n.get("title"), "u": n.get("url"), "k": n.get("kind", ""),
-           "s": (n.get("summary") or [""])[0] if isinstance(n.get("summary"), list) else (n.get("summary") or "")}
+           "s": (n.get("summary") or [""])[0] if isinstance(n.get("summary"), list) else (n.get("summary") or ""),
+           # 영어 화면용: AI 영어판이 있으면 그것, 없으면 영어 원문 제목(요약 줄은 비움)
+           "t_en": n.get("title_en") or (n.get("title") if not re.search("[가-힣]", n.get("title") or "") else ""),
+           "s_en": (n.get("summary_en") or [""])[0] if n.get("summary_en") else ""}   # 빈 값 = 영어 화면에서 요약 줄 숨김
           for n in sorted(news, key=lambda n: n.get("date", ""), reverse=True)
           if n.get("investor") == inv["id"] and (n.get("date") or "") >= nsince][:2]
     return {"id": inv["id"], "name": inv.get("name"), "firm": inv.get("firm"), "stale": bool(inv.get("stale")),

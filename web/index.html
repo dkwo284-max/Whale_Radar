@@ -774,8 +774,8 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
 .today-line .schip { margin: 1px 0; }
 </style>
 <script>window.I18N_CFG = { key: "market-radar:lang", title: "Market Radar" };</script>
-<script src="./i18n-dict.js?v=1"></script>
-<script src="./i18n.js?v=1"></script>
+<script src="./i18n-dict.js?v=2"></script>
+<script src="./i18n.js?v=2"></script>
 <style>.lang-slot{display:inline-flex;align-items:center;margin-left:auto}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 </head>
 <body>
@@ -1369,7 +1369,8 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
     flowsReq.then((F) => {
       if (!F || !F.investors) { box.hidden = true; return; }
       const nm = Object.fromEntries(F.investors.map((r) => [r.id, r.name]));
-      const ai = F.ai && F.ai.period === F.period ? F.ai : null;
+      // 영어 화면: 영어판(market_en)이 아직 없는 AI 해설은 쓰지 않고 규칙 문장(영어 사전으로 번역)을 보여 줌
+      const ai = F.ai && F.ai.period === F.period && !(window.I18N && window.I18N.en && !F.ai.market_en) ? F.ai : null;
       const c = F.counts, tot = Math.max(1, c.n);
       const seg = (n, cls, l) => n ? `<span class="${cls}" style="flex:${n}" title="${l} ${n}명">${n / tot < 0.2 ? n : l + " " + n}</span>` : "";
       const mx = Math.max(1, ...F.sectors.map((r) => Math.abs(r.f)));

@@ -44,9 +44,10 @@ SCHEMA = {
                                 "ticker": {"type": "STRING"},
                                 "stance": {"type": "STRING", "enum": ["BUY", "SELL", "HOLD"]},
                                 "note": {"type": "STRING"},
+                                "note_en": {"type": "STRING"},
                                 "sector": {"type": "STRING", "enum": SECTORS},
                             },
-                            "required": ["ticker", "stance", "note", "sector"],
+                            "required": ["ticker", "stance", "note", "note_en", "sector"],
                         },
                     },
                 },
@@ -64,7 +65,7 @@ SYSTEM = """당신은 미국 투자 뉴스를 한국어로 정리하는 편집�
 - summary: 핵심 1~3줄(각 60자 이내). 주어진 제목·설명에 있는 사실만. 없는 수치·날짜를 지어내지 마세요.
 - calls: 기사에 나온 '이 투자자'의 종목 매수·매도·보유 의견이나 실제 매매만. 미국 티커(대문자)와 stance(BUY/SELL/HOLD),
   note(25자 이내 근거), sector(목록 중 하나). 근거가 없으면 빈 배열. 시장 전반 의견만 있으면 빈 배열.
-- title_en / summary_en: 앱의 English 화면용으로 title_ko·summary 와 같은 내용의 자연스러운 영어(제목 90자, 각 줄 130자 이내). 원문 제목이 영어면 다듬어 쓰세요.
+- title_en / summary_en: 앱의 English 화면용으로 title_ko·summary 와 같은 내용의 자연스러운 영어(제목 90자, 각 줄 130자 이내). 원문 제목이 영어면 다듬어 쓰세요. calls 의 note_en 은 note 의 영어(40자 이내).
 모든 id 를 한 번씩 반환하세요."""
 
 
@@ -176,7 +177,7 @@ def summarize(items: list[dict], cfg: dict, llm: Gemini) -> tuple[list[dict], st
         if not r.get("relevant", True):
             irrelevant.append(x["id"])
             continue
-        calls = [{"ticker": c["ticker"].upper().strip("$ ")[:6], "stance": c["stance"], "note": c.get("note", "")[:40],
+        calls = [{"ticker": c["ticker"].upper().strip("$ ")[:6], "stance": c["stance"], "note": c.get("note", "")[:40], **({"note_en": c["note_en"].strip()[:60]} if str(c.get("note_en") or "").strip() else {}),
                   "sector": c.get("sector", "ETF·기타")} for c in r.get("calls", []) if re.match(r"^\$?[A-Za-z][A-Za-z.\-]{0,5}$", c.get("ticker", ""))]
         out_items.append({**x, "ai": True, "basis": "발췌" if x["desc"] else "제목", "kind": r.get("kind", "news"),
                           "title_ko": r.get("title_ko", "")[:80], "summary": [s[:90] for s in r.get("summary", [])][:3], "calls": calls,
@@ -186,6 +187,49 @@ def summarize(items: list[dict], cfg: dict, llm: Gemini) -> tuple[list[dict], st
     if rest:
         log.info("news: %d item(s) deferred to next run", len(rest))
     return out_items, warn, irrelevant
+
+
+EN_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {"items": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+        "id": {"type": "STRING"}, "title_en": {"type": "STRING"},
+        "summary_en": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "notes_en": {"type": "ARRAY", "items": {"type": "STRING"}}},
+        "required": ["id", "title_en", "summary_en", "notes_en"]}}},
+    "required": ["items"],
+}
+EN_SYSTEM = """앱의 English 화면용 번역가입니다. 각 id 의 한국어 제목·요약 줄·종목 근거(note)를 같은 뜻의 자연스러운 영어로 옮기세요.
+title_en 90자, summary_en 각 줄 130자, notes_en 각 40자 이내. 줄 수와 순서는 원문과 같게. 내용을 더하거나 빼지 마세요."""
+
+
+def backfill_en(items: list[dict], llm: Gemini, limit: int = 80) -> int:
+    """영어판(title_en)이 없는 예전 AI 기사를 최근 것부터 영어로 채운다(하루 한 번, 요청 1~2회)."""
+    todo = [x for x in items if x.get("ai") and x.get("title_ko") and "title_en" not in x][:limit]
+    n = 0
+    for start in range(0, len(todo), 40):
+        chunk = todo[start:start + 40]
+        user = "\n\n".join(f"[id] {x['id']}\n[제목] {x['title_ko']}\n[원문 제목] {x.get('title', '')}\n[요약] " + " / ".join(x.get("summary", []))
+                            + "\n[note] " + " / ".join(c.get("note", "") for c in x.get("calls", [])) for x in chunk)
+        try:
+            out = llm.json_call(EN_SYSTEM, user, EN_SCHEMA)
+        except LLMError as e:
+            log.warning("news EN backfill failed: %s", e)
+            break
+        rows = {r.get("id"): r for r in out.get("items", [])}
+        for x in chunk:
+            r = rows.get(x["id"])
+            if not r or not str(r.get("title_en") or "").strip():
+                continue
+            x["title_en"] = r["title_en"].strip()[:120]
+            if r.get("summary_en"):
+                x["summary_en"] = [t.strip()[:160] for t in r["summary_en"] if str(t).strip()][:3]
+            for c, t in zip(x.get("calls", []), r.get("notes_en") or []):
+                if str(t).strip():
+                    c["note_en"] = str(t).strip()[:60]
+            n += 1
+    if n:
+        log.info("news: English backfilled for %d older item(s)", n)
+    return n
 
 
 def skip_ai_this_run(n_new: int, first_of_day: bool, min_new: int) -> bool:
@@ -214,6 +258,8 @@ def update_news(cfg: dict, old: dict, llm: Gemini, client: httpx.Client | None =
         items[x["id"]] = x
     cutoff = (date.today() - timedelta(days=int(cfg.get("news", {}).get("keep_days", 120)))).isoformat()
     live = sorted((x for x in items.values() if x["date"] >= cutoff), key=lambda x: (x["date"], x["id"]), reverse=True)
+    if llm.enabled and first_of_day:
+        backfill_en(live, llm, int(cfg.get("news", {}).get("en_backfill_per_day", 80)))
     log.info("news: %d new, %d kept", len(done), len(live))
     return {"demo": False, "generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "ai": "gemini" if llm.enabled else "none", "items": live,

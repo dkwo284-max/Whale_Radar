@@ -21,15 +21,22 @@
   var DICT = {};
   function addDict(d) { if (d) for (var k in d) if (Object.prototype.hasOwnProperty.call(d, k) && d[k] != null && d[k] !== "") DICT[k.trim()] = d[k]; }
   addDict(window.I18N_DICT);
-  var RE = null;
+  var RE = null, PATS = [];
   function build() {
-    var keys = Object.keys(DICT).filter(function (k) { return k.length >= 2 && !(/^[\d.]/.test(k) && k.length <= 8); }).sort(function (a, b) { return b.length - a.length; });
+    // '{n}' 이 든 키: 숫자가 바뀌는 문장 통째 번역 (예: '추적 {n}명 중 최근 공시' → 'Latest filings from {n} tracked')
+    PATS = Object.keys(DICT).filter(function (k) { return k.indexOf("{n}") >= 0; }).sort(function (a, b) { return b.length - a.length; }).map(function (k) {
+      var src = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{n\\\}/g, "([-+−]?[\\d][\\d,.]*%?|[-+−]?\\$?[\\d][\\d,.]*[kKMB]?)");
+      return [new RegExp("^" + src + "$"), DICT[k]];
+    });
+    var EX = window.I18N_EXACT || {};   // 짧은 이름 등: 문장 속 조각으로는 바꾸지 않음(예: '버리' ↔ '레버리지')
+    var keys = Object.keys(DICT).filter(function (k) { return k.length >= 2 && !EX[k] && k.indexOf("{n}") < 0 && !(/^[\d.]/.test(k) && k.length <= 8); }).sort(function (a, b) { return b.length - a.length; });
     var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
     RE = keys.length ? new RegExp(keys.map(esc).join("|"), "g") : null;
   }
 
   /* 날짜·숫자·단위 규칙 (사전 조각보다 먼저) */
   var RULES = [
+    [/(\d)톤/g, "$1 t"], [/(\d)분기(?![가-힣])/g, function (m, d) { return "Q" + d; }], [/([A-Z0-9]) 외(?=\s|$)/g, "$1 etc."],
     [/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g, function (m, y, mo, d) { return MON[+mo - 1] + " " + (+d) + ", " + y; }],
     [/(\d{4})년\s*(\d{1,2})월/g, function (m, y, mo) { return MON[+mo - 1] + " " + y; }],
     [/(\d{1,2})월\s*(\d{1,2})일/g, function (m, mo, d) { return MON[+mo - 1] + " " + (+d); }],
@@ -74,10 +81,34 @@
   ];
   function fmtK(v) { return v >= 1e9 ? (+(v / 1e9).toFixed(1)) + "B" : v >= 1e6 ? (+(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)) + "M" : v >= 1e3 ? (+(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)) + "k" : String(Math.round(v)); }
   var AN = /[A-Za-z0-9%)$\]]/;
-  function tr(s) {
+  var SEPS = [/(\s·\s)/, /(\s—\s|\s\|\s)/, /(:\s)/, /(,\s)/, /(\s\()/];
+  function whole(k) {   // 문장 전체(정확·공백 정리·숫자 패턴)로만 찾기
+    if (DICT[k] != null) return DICT[k];
+    var kn = k.replace(/\s+/g, " ");
+    if (DICT[kn] != null) return DICT[kn];
+    for (var pi = 0; pi < PATS.length; pi++) { var mm = PATS[pi][0].exec(kn); if (mm) return fill(PATS[pi][1], mm); }
+    var pm = /^([(\[“"‘]*)([\s\S]*?)([)\]”"’.,!?]*)$/.exec(kn);   // 괄호·문장부호를 떼고 다시
+    if (pm && (pm[1] || pm[3]) && pm[2] && pm[2] !== kn) { var w = whole(pm[2]); if (w != null) return pm[1] + w + pm[3]; }
+    return null;
+  }
+  function fill(tpl, mm) { var ix = 1; return tpl.replace(/\{n(\d?)\}/g, function (a, d) { return d ? mm[+d] : mm[ix++]; }); }
+  function tr(s, lv) {
     if (!EN || !s || !H.test(s)) return s;
     var k = s.trim();
+    lv = lv || 0;
+    // 여러 조각을 ' · ', ': ' 등으로 이어 붙인 문장은 큰 구분자부터 조각마다 번역
+    if (k.length < 200 && whole(k) == null) {
+      for (var si = lv; si < SEPS.length; si++) {
+        if (!SEPS[si].test(k)) continue;
+        var parts = k.split(SEPS[si]);
+        var j2 = parts.map(function (x, ii) { return ii % 2 ? x : (H.test(x) ? tr(x, si + 1) : x); }).join("");
+        return s.replace(k, function () { return j2; });
+      }
+    }
     if (DICT[k] != null) return s.replace(k, function () { return DICT[k]; });
+    var kn = k.replace(/\s+/g, " ");
+    if (DICT[kn] != null) return s.replace(k, function () { return DICT[kn]; });
+    var wh = whole(k); if (wh != null) return s.replace(k, function () { return wh; });
     var t = s, i;
     for (i = 0; i < RULES.length; i++) t = t.replace(RULES[i][0], RULES[i][1]);
     if (!H.test(t)) return t;
@@ -130,13 +161,17 @@
         var orig = o[k.slice(0, -3)];
         if (typeof orig === "string" && orig && !H.test(orig) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(orig) && /[A-Za-z]/.test(orig)) o[k] = orig;
       }
-      if (/_en$/.test(k) && v != null && v !== "" && !(Array.isArray(v) && !v.length)) {
+      if (/_en$/.test(k) && v === "" && typeof o[k.slice(0, -3)] === "string" && H.test(o[k.slice(0, -3)])) o[k.slice(0, -3)] = "";   // 빈 영어판 = 영어 화면에서 숨김
+      else if (/_en$/.test(k) && v != null && v !== "" && !(Array.isArray(v) && !v.length)) {
         var base = k.slice(0, -3);
         if (base in o) o[base] = v;
         if ((base + "_ko") in o) o[base + "_ko"] = v;
         if (/_ko$/.test(base) === false && !(base in o) && !((base + "_ko") in o)) o[base] = v;
       } else if (v && typeof v === "object") localize(v, depth + 1);
     }
+    // 영어판이 아직 없는 옛 AI 요약: 원문 제목이 영어면 한국어 요약 줄은 감춤(제목이 곧 내용)
+    if (Array.isArray(o.summary) && !("summary_en" in o) && typeof o.title === "string" && !H.test(o.title) && o.summary.some(function (x) { return typeof x === "string" && H.test(x); })) o.summary = [];
+    if (typeof o.note === "string" && H.test(o.note) && !("note_en" in o) && "ticker" in o) o.note = "";
     return o;
   }
   if (EN && typeof Response !== "undefined") {
