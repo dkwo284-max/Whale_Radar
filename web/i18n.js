@@ -126,6 +126,10 @@
     for (var j = 0; j < ks.length; j++) {
       var k = ks[j], v = o[k];
       if (k === "original_title" && typeof v === "string" && v && !H.test(v) && !("title_en" in o) && "title_ko" in o) o.title_ko = v;   // 영어 원문 제목
+      if (/_ko$/.test(k) && !((k.slice(0, -3) + "_en") in o)) {   // name/name_ko, title/title_ko: 원문이 영어면 원문을 씀(중국어 등은 그대로)
+        var orig = o[k.slice(0, -3)];
+        if (typeof orig === "string" && orig && !H.test(orig) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(orig) && /[A-Za-z]/.test(orig)) o[k] = orig;
+      }
       if (/_en$/.test(k) && v != null && v !== "" && !(Array.isArray(v) && !v.length)) {
         var base = k.slice(0, -3);
         if (base in o) o[base] = v;
