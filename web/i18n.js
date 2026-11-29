@@ -122,7 +122,8 @@
       return v;
     });
     if (H.test(t)) for (i = 0; i < UNITS.length; i++) t = t.replace(UNITS[i][0], UNITS[i][1]);
-    if (H.test(t)) t = t.replace(/\s*(?:은|는|이|가|을|를|의|에|에서|으로|로|와|과|도|만|요|입니다|이에요|예요)(?=[\s.,!?)]|$)/g, function (m) { return /[가-힣]{2,}/.test(m) ? m : ""; });
+    // 영어로 바뀐 낱말 바로 뒤에 남은 조사만 지움 ('제도'의 '도'처럼 한국어 낱말 끝은 건드리지 않음)
+    if (H.test(t)) t = t.replace(/([A-Za-z0-9%)\]])(?:은|는|이|가|을|를|의|에|에서|으로|로|와|과|도|만|이에요|예요)(?=[\s.,!?)]|$)/g, "$1");
     // 사전에 없는 긴 글(옛 AI 기사 등)은 반쯤 섞인 글 대신 원문 그대로
     if (H.test(t) && hc(k) > 10) return s;
     return t;
