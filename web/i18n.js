@@ -36,7 +36,7 @@
 
   /* 날짜·숫자·단위 규칙 (사전 조각보다 먼저) */
   var RULES = [
-    [/(\d)톤/g, "$1 t"], [/(\d)분기(?![가-힣])/g, function (m, d) { return "Q" + d; }], [/([A-Z0-9]) 외(?=\s|$)/g, "$1 etc."],
+    [/(\d)톤/g, "$1 t"], [/(\d)분기(?![가-힣])/g, function (m, d) { return "Q" + d; }], [/([A-Za-z0-9)가-힣]) 외(?=\s|$)/g, "$1 etc."],
     [/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g, function (m, y, mo, d) { return MON[+mo - 1] + " " + (+d) + ", " + y; }],
     [/(\d{4})년\s*(\d{1,2})월/g, function (m, y, mo) { return MON[+mo - 1] + " " + y; }],
     [/(\d{1,2})월\s*(\d{1,2})일/g, function (m, mo, d) { return MON[+mo - 1] + " " + (+d); }],
@@ -47,8 +47,8 @@
     [/(\d{1,2})월(?![가-힣])/g, function (m, mo) { return +mo >= 1 && +mo <= 12 ? MON[+mo - 1] : m; }],
     [/오전\s*(\d{1,2})시(?:\s*(\d{1,2})분)?/g, function (m, h, mi) { return h + (mi ? ":" + ("0" + mi).slice(-2) : "") + " am"; }],
     [/오후\s*(\d{1,2})시(?:\s*(\d{1,2})분)?/g, function (m, h, mi) { return h + (mi ? ":" + ("0" + mi).slice(-2) : "") + " pm"; }],
-    [/약\s*([\d.]+)억\s*원/g, function (m, x) { return "about KRW " + (+x * 100) + "M"; }],
-    [/([\d.]+)억\s*원/g, function (m, x) { return "KRW " + (+x * 100) + "M"; }],
+    [/약\s*([\d,.]+)억\s*원/g, function (m, x) { return "about KRW " + fmtK(parseFloat(x.replace(/,/g, "")) * 1e8); }],
+    [/([\d,.]+)억\s*원/g, function (m, x) { return "KRW " + fmtK(parseFloat(x.replace(/,/g, "")) * 1e8); }],
     [/약\s*([\d,.]+)만\s*원/g, function (m, x) { return "about KRW " + fmtK(parseFloat(x.replace(/,/g, "")) * 1e4); }],
     [/([\d,.]+)만\s*원/g, function (m, x) { return "KRW " + fmtK(parseFloat(x.replace(/,/g, "")) * 1e4); }],
     [/([\d,.]+)\s*원/g, function (m, x) { return "KRW " + x; }],
@@ -82,6 +82,7 @@
   function fmtK(v) { return v >= 1e9 ? (+(v / 1e9).toFixed(1)) + "B" : v >= 1e6 ? (+(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)) + "M" : v >= 1e3 ? (+(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)) + "k" : String(Math.round(v)); }
   var AN = /[A-Za-z0-9%)$\]]/;
   var SEPS = [/(\s·\s)/, /(\s—\s|\s\|\s)/, /(:\s)/, /(,\s)/, /(\s\()/];
+  function hc(x) { return x.replace(/[^가-힣]/g, "").length; }
   function whole(k) {   // 문장 전체(정확·공백 정리·숫자 패턴)로만 찾기
     if (DICT[k] != null) return DICT[k];
     var kn = k.replace(/\s+/g, " ");
@@ -102,6 +103,7 @@
         if (!SEPS[si].test(k)) continue;
         var parts = k.split(SEPS[si]);
         var j2 = parts.map(function (x, ii) { return ii % 2 ? x : (H.test(x) ? tr(x, si + 1) : x); }).join("");
+        if (H.test(j2) && hc(k) > 10) break;   // 일부만 번역되면 반쯤 섞지 않음(아래에서 원문 유지)
         return s.replace(k, function () { return j2; });
       }
     }
@@ -121,6 +123,8 @@
     });
     if (H.test(t)) for (i = 0; i < UNITS.length; i++) t = t.replace(UNITS[i][0], UNITS[i][1]);
     if (H.test(t)) t = t.replace(/\s*(?:은|는|이|가|을|를|의|에|에서|으로|로|와|과|도|만|요|입니다|이에요|예요)(?=[\s.,!?)]|$)/g, function (m) { return /[가-힣]{2,}/.test(m) ? m : ""; });
+    // 사전에 없는 긴 글(옛 AI 기사 등)은 반쯤 섞인 글 대신 원문 그대로
+    if (H.test(t) && hc(k) > 10) return s;
     return t;
   }
 
@@ -172,6 +176,7 @@
     // 영어판이 아직 없는 옛 AI 요약: 원문 제목이 영어면 한국어 요약 줄은 감춤(제목이 곧 내용)
     if (Array.isArray(o.summary) && !("summary_en" in o) && typeof o.title === "string" && !H.test(o.title) && o.summary.some(function (x) { return typeof x === "string" && H.test(x); })) o.summary = [];
     if (typeof o.note === "string" && H.test(o.note) && !("note_en" in o) && "ticker" in o) o.note = "";
+    if (typeof o.title_ko === "string" && !H.test(o.title_ko) && typeof o.summary_ko === "string" && H.test(o.summary_ko) && !("summary_en" in o)) o.summary_ko = "";
     return o;
   }
   if (EN && typeof Response !== "undefined") {
