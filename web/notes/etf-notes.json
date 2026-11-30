@@ -1,117 +1,117 @@
 {
- "generated_at": "2026-11-30T11:14:44+13:00",
+ "generated_at": "2026-12-01T11:10:50+13:00",
  "as_of": {
   "us-us": "2026-11-27",
   "cn-us": "2026-11-27",
   "in-us": "2026-11-27",
-  "cn-local": "2026-11-27",
-  "in-local": "2026-11-27"
+  "cn-local": "2026-11-30",
+  "in-local": "2026-11-30"
  },
  "summary": {
-  "us": "추수감사절 다음날 단축장에서 AI·칩·광학주 반등으로 나스닥 +2.3%, 은·구리 급등. 12월 Fed 인상 전망에 장기금리는 상승.",
-  "cn": "국무원이 시장 안정 역할 확대를 공언하며 STAR 50이 약 +17%, 창업판 +11~13% 급등. 은행·배당·석탄은 보합~약세.",
-  "in": "11/27 Nifty -1.1%, IT·자동차 약세와 유가(브렌트 ~$98), 루피 약세, 이익실현 영향. FMCG는 식품 경고라벨 명령에 약세."
+  "us": "11/27 반일장: 반도체·AI주 반등으로 나스닥 +2.3%, S&P500 +1.6%. 30년물 5.32%로 장기채는 약세, 은 급등.",
+  "cn": "11/30 상하이 +1.9%, STAR 50 +5.6%. 마진거래 증거금 100→80% 인하 시행과 정책 기대 속 반도체 장비주 주도.",
+  "in": "11/30 은행·방산 중심 반등(Nifty Bank ETF +1~2%). 뚜렷한 원인 뉴스는 확인하지 못함."
  },
  "notes": {
   "NRR": {
    "d": "2026-11-25",
    "k": "뚜렷한 개별 뉴스 확인 안 됨, 암호화폐 ETF 변동성 속 상승",
-   "k_en": "뚜렷한 개별 뉴스 확인 안 됨, 암호화폐 ETF 변동성 속 상승"
+   "k_en": "No specific news found; rose amid crypto ETF volatility"
   },
   "SIL": {
    "d": "2026-11-25",
    "k": "금·은 선물 강세 속 은 관련 광산주 동반 상승",
-   "k_en": "금·은 선물 강세 속 은 관련 광산주 동반 상승"
+   "k_en": "Silver miners rose alongside stronger gold and silver futures"
   },
   "SLVR": {
    "d": "2026-11-27",
    "k": "은 선물 +9% 급등에 은 광산주 동반 급등",
-   "k_en": "은 선물 +9% 급등에 은 광산주 동반 급등"
+   "k_en": "Silver miners surged with silver futures up ~9%"
   },
   "SILJ": {
    "d": "2026-11-27",
    "k": "은 선물 +9% 급등에 주니어 은 광산주 강세",
-   "k_en": "은 선물 +9% 급등에 주니어 은 광산주 강세"
+   "k_en": "Junior silver miners rose with silver futures up ~9%"
   },
   "GDXJ": {
    "d": "2026-11-25",
    "k": "금값 상승 속 중소형 금광주 강세",
-   "k_en": "금값 상승 속 중소형 금광주 강세"
+   "k_en": "Small/mid gold miners firmed as gold rose"
   },
   "CEFS": {
    "d": "2026-11-25",
    "k": "뚜렷한 뉴스 확인 안 됨, 헤지형 CEF 전략 급락",
-   "k_en": "뚜렷한 뉴스 확인 안 됨, 헤지형 CEF 전략 급락"
+   "k_en": "No specific news found; hedged CEF strategy fell sharply"
   },
   "NVDW": {
    "d": "2026-11-25",
    "k": "엔비디아 -3.9% 약세에 연동돼 하락",
-   "k_en": "엔비디아 -3.9% 약세에 연동돼 하락"
+   "k_en": "Fell tracking Nvidia's ~3.9% drop"
   },
   "NVDY": {
    "d": "2026-11-25",
    "k": "엔비디아 -3.9% 약세 영향, 옵션인컴 ETF 하락",
-   "k_en": "엔비디아 -3.9% 약세 영향, 옵션인컴 ETF 하락"
+   "k_en": "Option-income ETF fell on Nvidia's ~3.9% drop"
   },
   "DRAM": {
    "d": "2026-11-25",
    "k": "엔비디아 약세·AI 매도 속 반도체 전반 하락",
-   "k_en": "엔비디아 약세·AI 매도 속 반도체 전반 하락"
+   "k_en": "Chips broadly lower on Nvidia weakness and AI selloff"
   },
   "NVII": {
    "d": "2026-11-25",
    "k": "엔비디아 -3.9% 약세 영향으로 하락",
-   "k_en": "엔비디아 -3.9% 약세 영향으로 하락"
+   "k_en": "Fell on Nvidia's ~3.9% drop"
   },
   "515220.SS": {
-   "d": "2026-11-27",
-   "k": "기술주 랠리 속 석탄은 거의 보합, 뚜렷한 개별 뉴스 없음",
-   "k_en": "Coal flat amid tech rally; no specific news"
+   "d": "2026-11-30",
+   "k": "기술주 쏠림 속 석탄주 약세, 뚜렷한 개별 뉴스 없음",
+   "k_en": "Coal slipped as funds chased tech; no specific news"
   },
   "2828.HK": {
    "d": "2026-11-26",
    "k": "전일 급락 후 반등, H주 전반 상승",
-   "k_en": "전일 급락 후 반등, H주 전반 상승"
+   "k_en": "Rebounded after prior-day drop; H-shares broadly higher"
   },
   "513050.SS": {
    "d": "2026-11-26",
    "k": "전일 급락 후 반등, 해외상장 중국 인터넷주 강세",
-   "k_en": "전일 급락 후 반등, 해외상장 중국 인터넷주 강세"
+   "k_en": "Rebounded after prior-day drop; US-listed China internet stocks firmer"
   },
   "159920.SZ": {
    "d": "2026-11-26",
    "k": "전일 급락 후 반등, 항셍지수 동반 상승",
-   "k_en": "전일 급락 후 반등, 항셍지수 동반 상승"
+   "k_en": "Rebounded after prior-day drop with the Hang Seng"
   },
   "2800.HK": {
    "d": "2026-11-26",
    "k": "전일 급락 후 반등, 항셍지수 동반 상승",
-   "k_en": "전일 급락 후 반등, 항셍지수 동반 상승"
+   "k_en": "Rebounded after prior-day drop with the Hang Seng"
   },
   "512760.SS": {
-   "d": "2026-11-26",
-   "k": "AI 투자 우려 속 반도체주 급락, 개별 원인 미확인",
-   "k_en": "AI 투자 우려 속 반도체주 급락, 개별 원인 미확인"
+   "d": "2026-11-30",
+   "k": "반도체 장비주 주도 A주 급등, 마진 증거금 인하 시행",
+   "k_en": "Chip equipment led A-share rally; margin cut took effect"
   },
   "159995.SZ": {
-   "d": "2026-11-26",
-   "k": "11/26 반도체 약세; 뚜렷한 개별 뉴스 미확인",
-   "k_en": "11/26 반도체 약세; 뚜렷한 개별 뉴스 미확인"
+   "d": "2026-11-30",
+   "k": "반도체 장비·칩주 주도 A주 급등, 마진거래 증거금 인하 시행 영향",
+   "k_en": "Chips led A-share surge; margin-requirement cut took effect"
   },
   "562500.SS": {
    "d": "2026-11-26",
    "k": "11/26 로봇 테마 약세; 개별 뉴스 미확인",
-   "k_en": "11/26 로봇 테마 약세; 개별 뉴스 미확인"
+   "k_en": "Robotics theme weak on 11/26; no specific news found"
   },
   "159770.SZ": {
    "d": "2026-11-26",
    "k": "11/26 로봇 테마 약세; 개별 뉴스 미확인",
-   "k_en": "11/26 로봇 테마 약세; 개별 뉴스 미확인"
+   "k_en": "Robotics theme weak on 11/26; no specific news found"
   },
   "515030.SS": {
    "d": "2026-11-26",
    "k": "신에너지차 포함 성장·기술 테마 전반 급락",
-   "k_en": "신에너지차 포함 성장·기술 테마 전반 급락"
+   "k_en": "Growth/tech themes incl. new-energy vehicles fell broadly"
   },
   "ITBEES.NS": {
    "d": "2026-11-27",
@@ -129,14 +129,14 @@
    "k_en": "Nifty 50 fell ~1.1% on IT and auto weakness and profit-taking"
   },
   "BANKBEES.NS": {
-   "d": "2026-11-27",
-   "k": "은행주 차익실현·채권금리 상승 부담에 소폭 하락",
-   "k_en": "은행주 차익실현·채권금리 상승 부담에 소폭 하락"
+   "d": "2026-11-30",
+   "k": "은행주 반등, 전일 차익실현 낙폭 일부 만회(뉴스 미확인)",
+   "k_en": "Banks rebounded after prior-day profit-taking; no news found"
   },
   "ICICIB22.NS": {
    "d": "2026-11-26",
    "k": "국영기업·금융주 강세 동반 상승",
-   "k_en": "국영기업·금융주 강세 동반 상승"
+   "k_en": "PSU and financial stocks rose together"
   },
   "SILVERBEES.NS": {
    "d": "2026-11-27",
@@ -151,7 +151,7 @@
   "SMIN": {
    "d": "2026-11-27",
    "k": "소형주 상대 강세(스몰캡100 +0.6%)",
-   "k_en": "소형주 상대 강세(스몰캡100 +0.6%)"
+   "k_en": "Small caps outperformed (Smallcap 100 +0.6%)"
   },
   "METALIETF.NS": {
    "d": "2026-11-27",
@@ -161,152 +161,47 @@
   "CONSUMBEES.NS": {
    "d": "2026-11-27",
    "k": "FMCG 약세, 가공식품 경고라벨 대법원 명령 영향 가능",
-   "k_en": "FMCG 약세, 가공식품 경고라벨 대법원 명령 영향 가능"
-  },
-  "BNO": {
-   "d": "2026-11-19",
-   "k": "호르무즈 유조선 우려 속 브렌트 연동 ETF 상승",
-   "k_en": "호르무즈 유조선 우려 속 브렌트 연동 ETF 상승"
+   "k_en": "FMCG weak; possibly Supreme Court order on processed-food warning labels"
   },
   "159949.SZ": {
    "d": "2026-11-27",
    "k": "창업판 급등(지수 종가 +11.6%) 반영, 장중 기준 +4.6%",
-   "k_en": "창업판 급등(지수 종가 +11.6%) 반영, 장중 기준 +4.6%"
+   "k_en": "Reflects ChiNext surge (index close +11.6%); +4.6% intraday"
   },
   "3147.HK": {
    "d": "2026-11-27",
    "k": "창업판지수 급등(종가 +11.6%)에 연동해 상승",
-   "k_en": "창업판지수 급등(종가 +11.6%)에 연동해 상승"
+   "k_en": "Rose with ChiNext surge (close +11.6%)"
   },
   "159865.SZ": {
    "d": "2026-11-26",
    "k": "뚜렷한 개별 뉴스 없이 양돈 업종 약세",
-   "k_en": "뚜렷한 개별 뉴스 없이 양돈 업종 약세"
-  },
-  "2823.HK": {
-   "d": "2026-11-20",
-   "k": "A주 대형주 상대 강세, 뚜렷한 개별 뉴스 없음",
-   "k_en": "A주 대형주 상대 강세, 뚜렷한 개별 뉴스 없음"
+   "k_en": "Hog sector weak with no specific news"
   },
   "510880.SS": {
-   "d": "2026-11-27",
-   "k": "기술주 급등장에서 방어주 매력 약화, 소폭 하락(뚜렷한 뉴스 없음)",
-   "k_en": "Defensive dividend names slipped as tech surged; no specific news"
-  },
-  "EPI": {
-   "d": "2026-11-19",
-   "k": "인도 증시 반등(Sensex +1.2%) 영향으로 상승",
-   "k_en": "인도 증시 반등(Sensex +1.2%) 영향으로 상승"
-  },
-  "HDFCSML250.NS": {
-   "d": "2026-11-20",
-   "k": "스몰캡 지수 소폭 약세, 중소형 차별화",
-   "k_en": "스몰캡 지수 소폭 약세, 중소형 차별화"
-  },
-  "512980.SS": {
-   "d": "2026-11-20",
-   "k": "미디어·게임주 약세, 콰이쇼우 -11.4% 등 실적 우려",
-   "k_en": "미디어·게임주 약세, 콰이쇼우 -11.4% 등 실적 우려"
+   "d": "2026-11-30",
+   "k": "기술주 급등장에서 배당주 소외, 개별 뉴스 미확인",
+   "k_en": "Dividend stocks lagged in tech-led rally; no news found"
   },
   "INDA": {
-   "d": "2026-11-20",
-   "k": "외국인 자금 유입, 브렌트유 하락·루피 강세 영향",
-   "k_en": "외국인 자금 유입, 브렌트유 하락·루피 강세 영향"
-  },
-  "159869.SZ": {
-   "d": "2026-11-20",
-   "k": "넷이즈 -17%·콰이쇼우 -11% 실적 부진 영향",
-   "k_en": "넷이즈 -17%·콰이쇼우 -11% 실적 부진 영향"
-  },
-  "2840.HK": {
-   "d": "2026-11-20",
-   "k": "금값 하락(현물 3,600달러 하회)에 동반 약세",
-   "k_en": "금값 하락(현물 3,600달러 하회)에 동반 약세"
-  },
-  "518880.SS": {
-   "d": "2026-11-20",
-   "k": "금 선물 약 3% 급락 여파로 금 ETF 큰 폭 하락",
-   "k_en": "금 선물 약 3% 급락 여파로 금 ETF 큰 폭 하락"
-  },
-  "MOM100.NS": {
-   "d": "2026-11-19",
-   "k": "대형주 대비 중형주 상승폭 제한, 뚜렷한 뉴스는 확인 못함",
-   "k_en": "대형주 대비 중형주 상승폭 제한, 뚜렷한 뉴스는 확인 못함"
-  },
-  "UGA": {
-   "d": "2026-11-19",
-   "k": "호르무즈 유조선 우려로 유가 지지, 휘발유 ETF 상승",
-   "k_en": "호르무즈 유조선 우려로 유가 지지, 휘발유 ETF 상승"
-  },
-  "DBE": {
-   "d": "2026-11-19",
-   "k": "유가 소폭 상승에 에너지 원자재 ETF 동반 상승",
-   "k_en": "유가 소폭 상승에 에너지 원자재 ETF 동반 상승"
-  },
-  "WEAT": {
-   "d": "2026-11-19",
-   "k": "뚜렷한 개별 뉴스 없이 밀 선물 상승",
-   "k_en": "뚜렷한 개별 뉴스 없이 밀 선물 상승"
-  },
-  "CORN": {
-   "d": "2026-11-19",
-   "k": "뚜렷한 개별 뉴스 없이 옥수수 선물 상승",
-   "k_en": "뚜렷한 개별 뉴스 없이 옥수수 선물 상승"
-  },
-  "CANE": {
-   "d": "2026-11-19",
-   "k": "뚜렷한 개별 뉴스 없이 설탕 선물 약세",
-   "k_en": "뚜렷한 개별 뉴스 없이 설탕 선물 약세"
-  },
-  "GDX": {
-   "d": "2026-11-19",
-   "k": "금 선물 3% 급락, 강달러·연준 인상 베팅에 금광주 약세",
-   "k_en": "금 선물 3% 급락, 강달러·연준 인상 베팅에 금광주 약세"
-  },
-  "PALL": {
-   "d": "2026-11-19",
-   "k": "귀금속 전반 약세와 강달러에 팔라듐 하락",
-   "k_en": "귀금속 전반 약세와 강달러에 팔라듐 하락"
-  },
-  "PEJ": {
-   "d": "2026-11-19",
-   "k": "AI주 반전 속 증시 전반 급락에 소비재 동반 하락",
-   "k_en": "AI주 반전 속 증시 전반 급락에 소비재 동반 하락"
-  },
-  "IGPT": {
-   "d": "2026-11-19",
-   "k": "AI주 상승분 반납, 증시 전반 급락에 소프트웨어 약세",
-   "k_en": "AI주 상승분 반납, 증시 전반 급락에 소프트웨어 약세"
+   "d": "2026-11-27",
+   "k": "Nifty 50 -1.1%, IT·민간은행 약세 영향",
+   "k_en": "Fell with Nifty 50 (-1.1%) on IT and private-bank weakness"
   },
   "CNYA": {
    "d": "2026-11-27",
    "k": "상하이 +3.7%, 중국 본토 증시 2년 만의 최대 상승",
-   "k_en": "상하이 +3.7%, 중국 본토 증시 2년 만의 최대 상승"
-  },
-  "3032.HK": {
-   "d": "2026-11-20",
-   "k": "항셍테크 -3.8%, 넷이즈·콰이쇼우 실적 부진에 기술주 급락",
-   "k_en": "항셍테크 -3.8%, 넷이즈·콰이쇼우 실적 부진에 기술주 급락"
+   "k_en": "Shanghai +3.7%, mainland stocks' biggest gain in two years"
   },
   "3033.HK": {
    "d": "2026-11-27",
    "k": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인",
-   "k_en": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인"
-  },
-  "BTAL": {
-   "d": "2026-11-20",
-   "k": "반베타 전략, 기술주 급락장에서 상대 강세",
-   "k_en": "반베타 전략, 기술주 급락장에서 상대 강세"
+   "k_en": "Rose with the A-share tech rebound; no specific news"
   },
   "GOVZ": {
    "d": "2026-11-27",
    "k": "12월 Fed 인상 전망 속 30년물 금리 상승으로 하락",
-   "k_en": "12월 Fed 인상 전망 속 30년물 금리 상승으로 하락"
-  },
-  "MARO": {
-   "d": "2026-11-20",
-   "k": "위험자산 약세, 마라 연계 옵션인컴 ETF 급락(개별 원인 미확인)",
-   "k_en": "위험자산 약세, 마라 연계 옵션인컴 ETF 급락(개별 원인 미확인)"
+   "k_en": "Fell as 30-year yield rose on December Fed hike expectations"
   },
   "588000.SS": {
    "d": "2026-11-27",
@@ -316,187 +211,177 @@
   "KTEC": {
    "d": "2026-11-27",
    "k": "항셍테크지수 6%대 급등에 동반 상승",
-   "k_en": "항셍테크지수 6%대 급등에 동반 상승"
+   "k_en": "Rose as Hang Seng Tech jumped over 6%"
   },
   "516510.SS": {
    "d": "2026-11-27",
    "k": "칩·화웨이·컴퓨팅 파워 반등 장세에 클라우드 ETF 동반 상승",
-   "k_en": "칩·화웨이·컴퓨팅 파워 반등 장세에 클라우드 ETF 동반 상승"
+   "k_en": "Cloud ETF rose in rebound of chips, Huawei and compute names"
   },
   "AUTOBEES.NS": {
    "d": "2026-11-27",
    "k": "Bajaj Auto 하락 등 자동차주 약세, 유가·루피 부담",
-   "k_en": "Bajaj Auto 하락 등 자동차주 약세, 유가·루피 부담"
+   "k_en": "Autos weak (Bajaj Auto down); oil and rupee pressure"
   },
   "INDY": {
    "d": "2026-11-27",
    "k": "IT·민간은행 약세로 인도 대형주 하락(Nifty -1.1%)",
-   "k_en": "IT·민간은행 약세로 인도 대형주 하락(Nifty -1.1%)"
-  },
-  "510050.SS": {
-   "d": "2026-11-20",
-   "k": "대형 우량주 중심 방어적 강세, 개별 뉴스 미확인",
-   "k_en": "대형 우량주 중심 방어적 강세, 개별 뉴스 미확인"
-  },
-  "512100.SS": {
-   "d": "2026-11-20",
-   "k": "뚜렷한 개별 뉴스 없이 중소형주 전반 약세",
-   "k_en": "뚜렷한 개별 뉴스 없이 중소형주 전반 약세"
+   "k_en": "Large caps fell on IT and private-bank weakness (Nifty -1.1%)"
   },
   "ARMW": {
    "d": "2026-11-23",
    "k": "AI·반도체주 급반등에 동반 상승(개별 뉴스 미확인)",
-   "k_en": "AI·반도체주 급반등에 동반 상승(개별 뉴스 미확인)"
+   "k_en": "Rose in AI/chip rebound; no specific news found"
   },
   "AGOX": {
    "d": "2026-11-23",
    "k": "뚜렷한 개별 뉴스 없이 위험자산 랠리 속 약세",
-   "k_en": "뚜렷한 개별 뉴스 없이 위험자산 랠리 속 약세"
+   "k_en": "Weak amid risk-asset rally; no specific news found"
   },
   "UNG": {
    "d": "2026-11-27",
    "k": "뚜렷한 원인 미확인, 천연가스 선물 반등(+6.8%) 하루 만에 괴리 큰 약세",
-   "k_en": "뚜렷한 원인 미확인, 천연가스 선물 반등(+6.8%) 하루 만에 괴리 큰 약세"
+   "k_en": "Cause unconfirmed; fell sharply a day after natgas futures bounced 6.8%"
   },
   "DBO": {
    "d": "2026-11-23",
    "k": "WTI 선물 -3.8% 하락에 연동",
-   "k_en": "WTI 선물 -3.8% 하락에 연동"
+   "k_en": "Tracked WTI futures down 3.8%"
   },
   "USO": {
    "d": "2026-11-23",
    "k": "WTI 선물 -3.8% 하락에 연동",
-   "k_en": "WTI 선물 -3.8% 하락에 연동"
+   "k_en": "Tracked WTI futures down 3.8%"
   },
   "TAIL": {
    "d": "2026-11-27",
    "k": "주식 급반등으로 변동성 헤지 상품 하락(VIX -15%대)",
-   "k_en": "주식 급반등으로 변동성 헤지 상품 하락(VIX -15%대)"
+   "k_en": "Volatility hedge fell as stocks rebounded (VIX -15%)"
   },
   "CNXT": {
    "d": "2026-11-27",
    "k": "중국 당국 시장안정 기금 지원 공언에 ChiNext +11.6%",
-   "k_en": "중국 당국 시장안정 기금 지원 공언에 ChiNext +11.6%"
+   "k_en": "ChiNext +11.6% on Beijing's market-stabilization fund pledge"
   },
   "KSTR": {
    "d": "2026-11-27",
    "k": "중국 STAR 50 +15%, 반도체 지수 +19% 급등 반영",
-   "k_en": "중국 STAR 50 +15%, 반도체 지수 +19% 급등 반영"
+   "k_en": "Reflects STAR 50 +15% and chip index +19% surge"
   },
   "CQQQ": {
    "d": "2026-11-27",
    "k": "국가 자금 지원 공언·중국 기술주 급등(항셍테크 +6%)",
-   "k_en": "국가 자금 지원 공언·중국 기술주 급등(항셍테크 +6%)"
+   "k_en": "State-funding pledge and China tech surge (Hang Seng Tech +6%)"
   },
   "159611.SZ": {
-   "d": "2026-11-24",
-   "k": "뚜렷한 뉴스 없이 전력·유틸리티 약세",
-   "k_en": "뚜렷한 뉴스 없이 전력·유틸리티 약세"
+   "d": "2026-11-30",
+   "k": "기술주 쏠림 속 전력·유틸리티 약세, 개별 뉴스 미확인",
+   "k_en": "Utilities slipped amid tech rush; no specific news found"
   },
   "515180.SS": {
    "d": "2026-11-24",
    "k": "뚜렷한 뉴스 없이 배당주 약세",
-   "k_en": "뚜렷한 뉴스 없이 배당주 약세"
+   "k_en": "Dividend stocks weak with no specific news"
   },
   "512880.SS": {
    "d": "2026-11-24",
    "k": "뚜렷한 뉴스 없이 증권주 약세",
-   "k_en": "뚜렷한 뉴스 없이 증권주 약세"
+   "k_en": "Brokerages weak with no specific news"
   },
   "513180.SS": {
    "d": "2026-11-24",
    "k": "뚜렷한 뉴스 없이 항셍테크 약세",
-   "k_en": "뚜렷한 뉴스 없이 항셍테크 약세"
+   "k_en": "Hang Seng Tech weak with no specific news"
   },
   "PSUBNKBEES.NS": {
-   "d": "2026-11-20",
-   "k": "국영은행주 강세(구체적 뉴스는 미확인)",
-   "k_en": "국영은행주 강세(구체적 뉴스는 미확인)"
+   "d": "2026-11-30",
+   "k": "국영은행주 동반 강세, 구체적 뉴스 미확인",
+   "k_en": "PSU banks rose together; no specific news found"
   },
   "FLIN": {
-   "d": "2026-11-23",
-   "k": "미국상장 인도 ETF 하락(원인 미확인)",
-   "k_en": "미국상장 인도 ETF 하락(원인 미확인)"
+   "d": "2026-11-27",
+   "k": "Nifty 50 -1.1%, IT·자동차 약세 영향",
+   "k_en": "Fell with Nifty 50 (-1.1%) on IT and auto weakness"
   },
   "LYTE": {
    "d": "2026-11-27",
    "k": "광학·포토닉스주 급등(Coherent +14%, Lumentum +8%) 따라 상승",
-   "k_en": "광학·포토닉스주 급등(Coherent +14%, Lumentum +8%) 따라 상승"
+   "k_en": "Photonics rallied (Coherent +14%, Lumentum +8%)"
   },
   "AMDW": {
    "d": "2026-11-24",
    "k": "기초주 AMD 약 -8.9%, 레버리지성 상품 연동 급락",
-   "k_en": "기초주 AMD 약 -8.9%, 레버리지성 상품 연동 급락"
+   "k_en": "Underlying AMD down ~8.9%; leveraged product fell sharply"
   },
   "PSI": {
    "d": "2026-11-24",
    "k": "엔비디아 -5.9%, 마이크론 -11% 등 반도체 급락",
-   "k_en": "엔비디아 -5.9%, 마이크론 -11% 등 반도체 급락"
+   "k_en": "Chips plunged: Nvidia -5.9%, Micron -11%"
   },
   "LAZR": {
    "d": "2026-11-27",
    "k": "Coherent·Lumentum 등 광학주 급등 영향으로 상승",
-   "k_en": "Coherent·Lumentum 등 광학주 급등 영향으로 상승"
+   "k_en": "Rose on optical surge (Coherent, Lumentum)"
   },
   "MSTW": {
    "d": "2026-11-24",
    "k": "MSTR 연계 상품, 뚜렷한 개별 뉴스 없이 급락",
-   "k_en": "MSTR 연계 상품, 뚜렷한 개별 뉴스 없이 급락"
+   "k_en": "MSTR-linked product plunged with no specific news"
   },
   "BWET": {
    "d": "2026-11-24",
    "k": "유조선 운임 연계, 뚜렷한 원인 뉴스 미확인",
-   "k_en": "유조선 운임 연계, 뚜렷한 원인 뉴스 미확인"
+   "k_en": "Tanker-rate product; cause not confirmed"
   },
   "SBIO": {
    "d": "2026-11-24",
    "k": "바이오 업종 전반 강세, 개별 원인 미확인",
-   "k_en": "바이오 업종 전반 강세, 개별 원인 미확인"
+   "k_en": "Biotech broadly higher; cause unconfirmed"
   },
   "XBI": {
    "d": "2026-11-24",
    "k": "바이오 업종 강세(Sanofi의 Insmed 인수 등)",
-   "k_en": "바이오 업종 강세(Sanofi의 Insmed 인수 등)"
+   "k_en": "Biotech strong (e.g. Sanofi's Insmed deal)"
   },
   "BBP": {
    "d": "2026-11-24",
    "k": "바이오 업종 전반 강세, 개별 원인 미확인",
-   "k_en": "바이오 업종 전반 강세, 개별 원인 미확인"
+   "k_en": "Biotech broadly higher; cause unconfirmed"
   },
   "IBB": {
    "d": "2026-11-24",
    "k": "바이오 강세, 칩주 약세와 대조(원인 일부 미확인)",
-   "k_en": "바이오 강세, 칩주 약세와 대조(원인 일부 미확인)"
+   "k_en": "Biotech firm vs weak chips; cause partly unconfirmed"
   },
   "512400.SS": {
    "d": "2026-11-25",
    "k": "구리 급락·미 증시 약세에 비철금속 하락",
-   "k_en": "구리 급락·미 증시 약세에 비철금속 하락"
+   "k_en": "Non-ferrous metals fell on copper drop and weak US stocks"
   },
   "2801.HK": {
    "d": "2026-11-25",
    "k": "항셍테크 -2.6% 등 홍콩 증시 약세 동반",
-   "k_en": "항셍테크 -2.6% 등 홍콩 증시 약세 동반"
+   "k_en": "Weak with Hong Kong stocks (Hang Seng Tech -2.6%)"
   },
   "512690.SS": {
    "d": "2026-11-25",
    "k": "뚜렷한 뉴스 없이 방어주 성격으로 소폭 상승",
-   "k_en": "뚜렷한 뉴스 없이 방어주 성격으로 소폭 상승"
+   "k_en": "Slight gain as defensive; no specific news"
   },
   "EWH": {
    "d": "2026-11-24",
    "k": "미국장 기준 소폭 상승, 뚜렷한 뉴스 미확인",
-   "k_en": "미국장 기준 소폭 상승, 뚜렷한 뉴스 미확인"
+   "k_en": "Slight US-session gain; no specific news found"
   },
   "512800.SS": {
-   "d": "2026-11-27",
-   "k": "당국 시장 지원 공언 속 기술주로 자금 이동, 은행주 상대 약세",
-   "k_en": "Banks lagged as funds rotated into tech on Beijing's market-support pledge"
+   "d": "2026-11-30",
+   "k": "기술주 급등장에서 은행주 소외, 개별 뉴스 미확인",
+   "k_en": "Banks lagged in tech-led rally; no specific news found"
   },
   "159928.SZ": {
    "d": "2026-11-27",
    "k": "뚜렷한 뉴스 미확인, 기술주 쏠림 속 소비·방어주 약세",
-   "k_en": "뚜렷한 뉴스 미확인, 기술주 쏠림 속 소비·방어주 약세"
+   "k_en": "Consumer/defensives weak amid tech rush; no news found"
   },
   "511260.SS": {
    "d": "2026-11-27",
@@ -504,44 +389,44 @@
    "k_en": "Treasury bonds eased slightly as risk appetite improved"
   },
   "ALPHA.NS": {
-   "d": "2026-11-26",
-   "k": "11/26 알파 팩터 강세; 뚜렷한 개별 뉴스 미확인",
-   "k_en": "11/26 알파 팩터 강세; 뚜렷한 개별 뉴스 미확인"
+   "d": "2026-11-30",
+   "k": "은행·방산 중심 반등, 뚜렷한 개별 뉴스 미확인",
+   "k_en": "Rebound led by banks and defence; no specific news found"
   },
   "MODEFENCE.NS": {
-   "d": "2026-11-27",
-   "k": "BEL이 센섹스 상승률 1위, 방산주 강세",
-   "k_en": "BEL이 센섹스 상승률 1위, 방산주 강세"
+   "d": "2026-11-30",
+   "k": "방산주 강세 지속, 뚜렷한 개별 뉴스 미확인",
+   "k_en": "Defence stocks extended strength; no specific news found"
   },
   "LOWVOLIETF.NS": {
    "d": "2026-11-27",
    "k": "Nifty 하락장에서 저변동성도 소폭 약세",
-   "k_en": "Nifty 하락장에서 저변동성도 소폭 약세"
+   "k_en": "Low-vol also slightly weaker in Nifty decline"
   },
   "FMCGIETF.NS": {
    "d": "2026-11-27",
    "k": "가공식품 경고라벨 대법원 명령에 FMCG -0.9%",
-   "k_en": "가공식품 경고라벨 대법원 명령에 FMCG -0.9%"
+   "k_en": "FMCG -0.9% on Supreme Court warning-label order"
   },
   "PVTBANIETF.NS": {
-   "d": "2026-11-27",
-   "k": "민간은행지수 -1.1%, 금리 상승·차익실현",
-   "k_en": "민간은행지수 -1.1%, 금리 상승·차익실현"
+   "d": "2026-11-30",
+   "k": "민간은행주 반등, 전일 낙폭 일부 만회(뉴스 미확인)",
+   "k_en": "Private banks rebounded from prior-day losses; no news found"
   },
   "159819.SZ": {
    "d": "2026-11-27",
    "k": "AI·컴퓨팅 파워 관련주 반등 장세에 상승",
-   "k_en": "AI·컴퓨팅 파워 관련주 반등 장세에 상승"
+   "k_en": "Rose in AI/compute-power rebound"
   },
   "3067.HK": {
    "d": "2026-11-27",
    "k": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인",
-   "k_en": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인"
+   "k_en": "Rose with A-share tech rebound; no specific news"
   },
   "SETFNIFBK.NS": {
-   "d": "2026-11-25",
-   "k": "1·7·30일 수익률이 같아 데이터상 변동으로 보임, 실제 급등 아님",
-   "k_en": "1·7·30일 수익률이 같아 데이터상 변동으로 보임, 실제 급등 아님"
+   "d": "2026-11-27",
+   "k": "Nifty 은행지수 약세, 금리 상승·차익실현 부담",
+   "k_en": "Nifty Bank fell on higher yields and profit-taking"
   },
   "SETFNIF50.NS": {
    "d": "2026-11-27",
@@ -551,17 +436,17 @@
   "EDV": {
    "d": "2026-11-27",
    "k": "장기 국채금리 상승(30년물 5.3%대)에 장기채 가격 하락",
-   "k_en": "장기 국채금리 상승(30년물 5.3%대)에 장기채 가격 하락"
+   "k_en": "Long Treasuries fell as 30-year yield hit 5.3%"
   },
   "ZROZ": {
    "d": "2026-11-27",
    "k": "장기 국채금리 상승에 제로쿠폰 장기채 약세",
-   "k_en": "장기 국채금리 상승에 제로쿠폰 장기채 약세"
+   "k_en": "Zero-coupon long bonds weak as long yields rose"
   },
   "DISK": {
    "d": "2026-11-27",
    "k": "샌디스크 +16%·마이크론 +7.6% 등 메모리주 반등",
-   "k_en": "샌디스크 +16%·마이크론 +7.6% 등 메모리주 반등"
+   "k_en": "Memory rebounded (Sandisk +16%, Micron +7.6%)"
   },
   "3110.HK": {
    "d": "2026-11-27",
@@ -572,37 +457,34 @@
    "d": "2026-11-27",
    "k": "당국 시장 안정 공언에 창업판 급등 동반 상승",
    "k_en": "Surged with ChiNext on Beijing's market-stabilisation pledge"
+  },
+  "512010.SS": {
+   "d": "2026-11-30",
+   "k": "기술주 쏠림 속 의약주 약세, 개별 뉴스 미확인",
+   "k_en": "Healthcare slipped amid tech rush; no specific news found"
   }
  },
  "sources": [
   {
-   "title": "The Boston Report - Stocks Black Friday half-day close",
+   "title": "Stocks Surge on Black Friday, Week Up 5% (The Boston Report)",
    "url": "https://thebostonreport.com/2026/11/28/stocks-black-friday-half-day-close-weekly-gains-november-27-2026"
   },
   {
-   "title": "CappNotes - Closing Look, Nov 27 2026",
-   "url": "https://cappnotes.substack.com/p/closing-look-friday-november-27-2026"
+   "title": "Stock market today: Dow, S&P 500, Nasdaq end holiday week with gains (Yahoo Finance)",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html"
   },
   {
-   "title": "Reuters via WHBL - China stocks, yuan rally after Beijing vows stronger market support",
-   "url": "https://whbl.com/2026/11/27/china-stocks-yuan-rally-after-beijing-vows-stronger-market-support/"
+   "title": "China Stocks Extend Rally as Technology Shares Lead Gains (Caixin)",
+   "url": "https://www.caixinglobal.com/2026-11-30/china-stocks-extend-rally-as-technology-shares-lead-gains-102510095.html"
   },
   {
-   "title": "Global Times - China stocks surge most in 2 years",
-   "url": "https://www.globaltimes.cn/page/202611/1375174.shtml"
-  },
-  {
-   "title": "Upstox - Market wrap Nov 27",
-   "url": "https://upstox.com/news/market-news/stocks/market-wrap-nov-27-sensex-tanks-989-pts-nifty-50-ends-at-25-607-as-it-stock-drag-shriram-finance-top-loser/article-204099/"
-  },
-  {
-   "title": "Business Today - Closing Bell Nov 27",
-   "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-plunges-989-pts-nifty-ends-at-25607-what-fridays-market-fall-reflects-569980-2026-11-27"
+   "title": "China Stocks Rally on Final Trading Day of November as Margin Requirement Cut Takes Effect (N Globe)",
+   "url": "https://nglobenews.com/en/article/china-a-shares-november-rally-margin-cut-2026-11-30"
   }
  ],
  "summary_en": {
-  "us": "Shortened post-Thanksgiving session: AI, chip and optics stocks rebounded and the Nasdaq rose ~2.3%; silver and copper jumped, long-dated yields rose on Fed hike expectations.",
-  "cn": "China tech ETFs surged (STAR 50 ~+17%, ChiNext +11–13%) after Beijing pledged a bigger market-stabilising role; banks, dividend and coal funds were flat to lower.",
-  "in": "Nifty fell ~1.1% on IT and auto weakness, high oil, a weak rupee and profit-taking; FMCG slid on a food warning-label order."
+  "us": "Half-day 11/27: AI/chip rebound lifted Nasdaq +2.3%, S&P 500 +1.6%; 30-year yield hit 5.32% (long bonds fell), silver surged.",
+  "cn": "11/30: Shanghai +1.9%, STAR 50 +5.6%, led by chip equipment as the margin-requirement cut to 80% took effect amid policy-support hopes.",
+  "in": "11/30: banks and defence led a rebound (bank ETFs +1-2%); no specific driver confirmed."
  }
 }
