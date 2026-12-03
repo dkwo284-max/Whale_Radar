@@ -1,23 +1,183 @@
 {
- "generated_at": "2026-12-03T11:11:02+13:00",
+ "generated_at": "2026-12-04T11:10:28+13:00",
  "as_of": {
-  "us-us": "2026-12-02",
-  "cn-us": "2026-12-02",
-  "in-us": "2026-12-02",
-  "cn-local": "2026-12-01",
-  "in-local": "2026-12-02"
+  "us-us": "2026-12-03",
+  "cn-us": "2026-12-03",
+  "in-us": "2026-12-03",
+  "cn-local": "2026-12-02",
+  "in-local": "2026-12-03"
  },
  "summary": {
-  "us": "12/2 다우 상승·나스닥 약세. 10년물 금리 5% 상회로 기술주 매도, 금·은은 반등하고 크립토 연계 ETF는 약세.",
-  "cn": "12/1 STAR 50 -3.5%, 창업판 -2.9%. 급등 후 차익실현으로 로봇·반도체 약세, 희토류·부동산은 강세.",
-  "in": "12/2 센섹스 -942p, 니프티 -0.9%. 유가 상승·금리 우려·RBI 정책 경계로 IT·필수소비재 약세."
+  "us": "12/3 NSA 양자암호 경고로 사이버보안주 급등, 비트코인 급락에 MSTR·크립토 연계 ETF 큰 폭 하락.",
+  "cn": "12/2 STAR 지수 +2.1%, 컴퓨팅 파워·칩주 강세. 미중 칩 마찰·부양 불확실로 홍콩 항셍테크는 -1.3%.",
+  "in": "12/2~3 센섹스 3연속 하락, RBI 인상 우려·유가 상승에 IT·에너지·국영 약세, 제약·헬스케어는 선방."
  },
  "summary_en": {
-  "us": "Dec 2: Dow rose while Nasdaq slipped as the 10-year yield topped 5% hit tech; gold and silver rebounded and crypto-linked ETFs fell.",
-  "cn": "Dec 1: STAR 50 fell 3.5% and ChiNext 2.9% on profit-taking; robotics and chips weakened while rare earths and property rose.",
-  "in": "Dec 2: Sensex fell 942 points and Nifty 0.9% on higher oil, rate worries and caution before the RBI decision; IT and FMCG lagged."
+  "us": "Dec 3: Cyber stocks jumped on NSA post-quantum warning; bitcoin plunged, hitting MSTR and crypto-linked ETFs hard.",
+  "cn": "Dec 2: STAR Composite +2.1% on computing-power and chip stocks; HS Tech -1.3% on US-China chip friction, stimulus doubts.",
+  "in": "Dec 2-3: Sensex fell a 3rd day on RBI hike fears and higher crude; IT, energy, PSU weak while pharma/healthcare held up."
  },
  "notes": {
+  "BUG": {
+   "d": "2026-12-03",
+   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
+   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
+  },
+  "WCBR": {
+   "d": "2026-12-03",
+   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
+   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
+  },
+  "HACK": {
+   "d": "2026-12-03",
+   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
+   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
+  },
+  "IHAK": {
+   "d": "2026-12-03",
+   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
+   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
+  },
+  "CIBR": {
+   "d": "2026-12-03",
+   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
+   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
+  },
+  "PDBC": {
+   "d": "2026-12-03",
+   "k": "연말 분배락 영향 가능성(미확인), 유가도 약세",
+   "k_en": "Possible year-end distribution effect (unconfirmed); oil also weaker"
+  },
+  "MSTW": {
+   "d": "2026-12-03",
+   "k": "비트코인 급락에 MSTR -15%대 동반 급락",
+   "k_en": "Fell with MSTR (-15%) as bitcoin plunged"
+  },
+  "MSTY": {
+   "d": "2026-12-03",
+   "k": "MSTR 급락·비트코인 하락에 동반 약세",
+   "k_en": "Fell as MSTR and bitcoin tumbled"
+  },
+  "XBCI": {
+   "d": "2026-12-03",
+   "k": "비트코인 급락(암호화 보안 우려)에 레버리지 약세",
+   "k_en": "Leveraged bitcoin exposure fell as bitcoin dropped on encryption fears"
+  },
+  "MSBT": {
+   "d": "2026-12-03",
+   "k": "비트코인 급락에 현물 ETF 동반 하락",
+   "k_en": "Spot bitcoin product fell with bitcoin's drop"
+  },
+  "516510.SS": {
+   "d": "2026-12-02",
+   "k": "STAR 50 강세 속 컴퓨팅 파워 테마 급등",
+   "k_en": "Surged with the computing-power theme as STAR board rallied"
+  },
+  "515070.SS": {
+   "d": "2026-12-02",
+   "k": "컴퓨팅 파워·AI 테마 강세 동조",
+   "k_en": "Rose with strong computing-power and AI themes"
+  },
+  "159819.SZ": {
+   "d": "2026-12-02",
+   "k": "컴퓨팅 파워·AI 테마 강세 동조",
+   "k_en": "Rose with strong computing-power and AI themes"
+  },
+  "512690.SS": {
+   "d": "2026-12-02",
+   "k": "백주(주류) 업종 상승 흐름",
+   "k_en": "Baijiu (liquor) shares rose"
+  },
+  "512760.SS": {
+   "d": "2026-12-02",
+   "k": "컴퓨팅 칩 공급망이 이날 최대 강세 테마",
+   "k_en": "Computing-power chip supply chain was the day's main strong theme"
+  },
+  "159995.SZ": {
+   "d": "2026-12-02",
+   "k": "컴퓨팅 칩 공급망 강세, 7일간 20%대 상승",
+   "k_en": "Chip supply chain strength; up 20%+ over 7 days"
+  },
+  "588000.SS": {
+   "d": "2026-12-02",
+   "k": "STAR 종합지수 +2.1%로 하드테크 강세",
+   "k_en": "Hard-tech strength; STAR Composite rose 2.1%"
+  },
+  "KWEB": {
+   "d": "2026-12-03",
+   "k": "미중 칩 마찰·부양책 불확실 속 중국 ADR 약세(개별 뉴스 미확인)",
+   "k_en": "China ADRs fell on US-China chip friction, stimulus doubts (no specific news)"
+  },
+  "FXI": {
+   "d": "2026-12-03",
+   "k": "미중 칩 마찰·부양책 불확실 속 중국 ADR 약세(개별 뉴스 미확인)",
+   "k_en": "China ADRs fell on US-China chip friction, stimulus doubts (no specific news)"
+  },
+  "FLCH": {
+   "d": "2026-12-03",
+   "k": "미중 칩 마찰·부양책 불확실 속 중국 ADR 약세(개별 뉴스 미확인)",
+   "k_en": "China ADRs fell on US-China chip friction, stimulus doubts (no specific news)"
+  },
+  "3067.HK": {
+   "d": "2026-12-02",
+   "k": "미중 칩 긴장·AI 불안에 항셍테크 -1.3%",
+   "k_en": "HS Tech -1.3% on US-China chip tension and AI jitters"
+  },
+  "3032.HK": {
+   "d": "2026-12-02",
+   "k": "미중 칩 긴장·AI 불안에 항셍테크 -1.3%",
+   "k_en": "HS Tech -1.3% on US-China chip tension and AI jitters"
+  },
+  "HEALTHIETF.NS": {
+   "d": "2026-12-03",
+   "k": "니프티 파마 +0.9%, 맥스헬스·닥터레디스 강세",
+   "k_en": "Nifty Pharma +0.9%; Max Healthcare, Dr Reddy's firmer"
+  },
+  "PHARMABEES.NS": {
+   "d": "2026-12-03",
+   "k": "니프티 파마 +0.9%, 약세장 속 제약주 선방",
+   "k_en": "Nifty Pharma +0.9%, pharma held up in weak market"
+  },
+  "LOWVOLIETF.NS": {
+   "d": "2026-12-03",
+   "k": "약세장 속 방어적 성격으로 소폭 상승",
+   "k_en": "Edged up as defensive exposure in a weak market"
+  },
+  "CONSUMBEES.NS": {
+   "d": "2026-12-03",
+   "k": "시장 약세 속 소폭 상승",
+   "k_en": "Slightly higher in a weak market"
+  },
+  "FMCGIETF.NS": {
+   "d": "2026-12-03",
+   "k": "RBI 정책 앞두고 보합권 소폭 하락",
+   "k_en": "Flat-to-lower ahead of the RBI policy decision"
+  },
+  "ITBEES.NS": {
+   "d": "2026-12-02",
+   "k": "11월 랠리 후 차익실현, 美 긴축에 IT 지출 우려",
+   "k_en": "Profit-taking after November rally; Fed-hike worries on IT spend"
+  },
+  "OILIETF.NS": {
+   "d": "2026-12-02",
+   "k": "브렌트 $95 근접·호르무즈 우려 속 에너지주 약세",
+   "k_en": "Energy shares weak as Brent neared $95 on Hormuz worries"
+  },
+  "ICICIB22.NS": {
+   "d": "2026-12-02",
+   "k": "RBI 인상 우려·증시 2연속 하락에 국영기업 약세",
+   "k_en": "PSU stocks fell on RBI hike fears; Sensex down 2nd day"
+  },
+  "SETFNIF50.NS": {
+   "d": "2026-12-02",
+   "k": "센섹스 -1%, 美 금리·RBI 인상 우려로 하락",
+   "k_en": "Sensex -1% on US yields and RBI hike fears"
+  },
+  "CPSEETF.NS": {
+   "d": "2026-12-02",
+   "k": "RBI 인상 우려·증시 약세에 국영기업 하락",
+   "k_en": "PSU names fell on RBI hike fears and weak market"
+  },
   "SIL": {
    "d": "2026-11-25",
    "k": "금·은 선물 강세 속 은 관련 광산주 동반 상승",
@@ -77,16 +237,6 @@
    "d": "2026-11-26",
    "k": "전일 급락 후 반등, 항셍지수 동반 상승",
    "k_en": "Rebounded after prior-day drop with the Hang Seng"
-  },
-  "512760.SS": {
-   "d": "2026-11-30",
-   "k": "반도체 장비주 주도 A주 급등, 마진 증거금 인하 시행",
-   "k_en": "Chip equipment led A-share rally; margin cut took effect"
-  },
-  "159995.SZ": {
-   "d": "2026-11-30",
-   "k": "반도체 장비·칩주 주도 A주 급등, 마진거래 증거금 인하 시행 영향",
-   "k_en": "Chips led A-share surge; margin-requirement cut took effect"
   },
   "515030.SS": {
    "d": "2026-11-26",
@@ -162,11 +312,6 @@
    "d": "2026-11-27",
    "k": "항셍테크지수 6%대 급등에 동반 상승",
    "k_en": "Rose as Hang Seng Tech jumped over 6%"
-  },
-  "516510.SS": {
-   "d": "2026-11-27",
-   "k": "칩·화웨이·컴퓨팅 파워 반등 장세에 클라우드 ETF 동반 상승",
-   "k_en": "Cloud ETF rose in rebound of chips, Huawei and compute names"
   },
   "ARMW": {
    "d": "2026-11-23",
@@ -268,11 +413,6 @@
    "k": "항셍테크 -2.6% 등 홍콩 증시 약세 동반",
    "k_en": "Weak with Hong Kong stocks (Hang Seng Tech -2.6%)"
   },
-  "512690.SS": {
-   "d": "2026-11-25",
-   "k": "뚜렷한 뉴스 없이 방어주 성격으로 소폭 상승",
-   "k_en": "Slight gain as defensive; no specific news"
-  },
   "EWH": {
    "d": "2026-11-24",
    "k": "미국장 기준 소폭 상승, 뚜렷한 뉴스 미확인",
@@ -297,16 +437,6 @@
    "d": "2026-11-30",
    "k": "민간은행주 반등, 전일 낙폭 일부 만회(뉴스 미확인)",
    "k_en": "Private banks rebounded from prior-day losses; no news found"
-  },
-  "159819.SZ": {
-   "d": "2026-11-27",
-   "k": "AI·컴퓨팅 파워 관련주 반등 장세에 상승",
-   "k_en": "Rose in AI/compute-power rebound"
-  },
-  "3067.HK": {
-   "d": "2026-11-27",
-   "k": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인",
-   "k_en": "Rose with A-share tech rebound; no specific news"
   },
   "EDV": {
    "d": "2026-11-27",
@@ -388,11 +518,6 @@
    "k": "뚜렷한 개별 뉴스 확인 안 됨, 알파 종목군 상승",
    "k_en": "No specific news found; alpha basket rose"
   },
-  "CONSUMBEES.NS": {
-   "d": "2026-12-01",
-   "k": "시장 약세 속 보합권, 뚜렷한 뉴스 없음",
-   "k_en": "Flat in weak market; no specific news"
-  },
   "MOM100.NS": {
    "d": "2026-12-01",
    "k": "미드캡 -0.4% 속 보합, 뚜렷한 뉴스 없음",
@@ -433,11 +558,6 @@
    "k": "뚜렷한 개별 뉴스 확인 안 됨, 변동성 큰 종목",
    "k_en": "No specific news found; a volatile name"
   },
-  "XBCI": {
-   "d": "2026-12-02",
-   "k": "비트코인 약세·금리 상승 속 크립토 연계 하락",
-   "k_en": "Fell with bitcoin as Treasury yields rose"
-  },
   "BITA": {
    "d": "2026-12-02",
    "k": "비트코인 약세에 연동돼 하락",
@@ -447,11 +567,6 @@
    "d": "2026-12-02",
    "k": "크립토 약세 속 하락, 개별 뉴스 미확인",
    "k_en": "Fell with crypto; no specific news found"
-  },
-  "MSTW": {
-   "d": "2026-12-02",
-   "k": "비트코인 약세 영향, MSTR 연계 상품 하락",
-   "k_en": "Lower as bitcoin weakened; MSTR-linked product"
   },
   "KSTR": {
    "d": "2026-12-02",
@@ -488,11 +603,6 @@
    "k": "로봇주 약세, 직전 급등 후 차익실현",
    "k_en": "Robotics fell on profit-taking after recent surge"
   },
-  "588000.SS": {
-   "d": "2026-12-01",
-   "k": "STAR 50 -3.5%, 급등 후 차익실현·거래대금 감소",
-   "k_en": "STAR 50 fell 3.5% on profit-taking and thinner turnover"
-  },
   "562500.SS": {
    "d": "2026-12-01",
    "k": "로봇주 약세, 직전 급등 후 차익실현",
@@ -504,11 +614,6 @@
    "k_en": "ChiNext fell 2.9% on growth profit-taking"
   },
   "SETFNIFBK.NS": {
-   "d": "2026-12-01",
-   "k": "12/1 기준 소폭 상승, 12/2 데이터 미반영",
-   "k_en": "Small gain as of Dec 1; Dec 2 not reflected"
-  },
-  "SETFNIF50.NS": {
    "d": "2026-12-01",
    "k": "12/1 기준 소폭 상승, 12/2 데이터 미반영",
    "k_en": "Small gain as of Dec 1; Dec 2 not reflected"
@@ -527,57 +632,40 @@
    "d": "2026-12-02",
    "k": "니프티 약세 속 소폭 하락",
    "k_en": "Slightly lower with a weaker Nifty"
-  },
-  "ITBEES.NS": {
-   "d": "2026-12-02",
-   "k": "IT주 약세, TCS·테크마힌드라 하락 주도",
-   "k_en": "IT fell, led by TCS and Tech Mahindra"
-  },
-  "FMCGIETF.NS": {
-   "d": "2026-12-02",
-   "k": "HUL 등 필수소비재 약세",
-   "k_en": "FMCG weak, with Hindustan Unilever lower"
-  },
-  "OILIETF.NS": {
-   "d": "2026-12-02",
-   "k": "유가 급등에도 하락, 뚜렷한 원인 미확인",
-   "k_en": "Fell despite higher crude; cause not confirmed"
-  },
-  "LOWVOLIETF.NS": {
-   "d": "2026-12-02",
-   "k": "전방위 매도 속 방어주도 하락",
-   "k_en": "Defensives also fell in broad selling"
-  },
-  "ICICIB22.NS": {
-   "d": "2026-12-02",
-   "k": "RBI 정책 경계 속 광범위 약세",
-   "k_en": "Broad weakness ahead of the RBI policy decision"
   }
  },
  "sources": [
   {
-   "title": "Motley Fool: Stock Market Today, Dec. 2",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-dow-surges-while-nasdaq-slides-as-investors-flee-tech-stocks/"
+   "title": "Stock Market Today Live, Dec 3 2026 (StockTitan)",
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
   },
   {
-   "title": "CoinDesk: BTC hobbled as 10-year yield tops 5%",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/02/bitcoin-hobbled-as-u-s-10-year-yield-tops-5-nasdaq-nvidia-stabilize"
+   "title": "Wall St ends higher as bruised AI trade steadies (Reuters via Devdiscourse)",
+   "url": "https://www.devdiscourse.com/article/international/4014877-us-stocks-wall-st-ends-higher-as-bruised-ai-trade-steadies"
   },
   {
-   "title": "Precious Metals Daily Briefing, Dec 2, 2026",
-   "url": "https://thelibraryestate.com/precious-metals-daily-briefing-gold-rallies-toward-3700-as-silver-surges-on-subdued-private-hiring-dec-2-2026/"
+   "title": "PDBC payout background (Yahoo Finance)",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/why-pdbc-paid-5-39-093034602.html"
   },
   {
-   "title": "BiGGo Finance: China A-share close, ChiNext -2.88%",
-   "url": "https://finance.biggo.com/news/80df7d98-6213-45dd-8bae-aaef4c1a2f59"
+   "title": "Shanghai closing report Dec 2 2026 (The Library)",
+   "url": "https://thelibraryestate.com/shanghai-markets-closing-report-composite-holds-steady-as-state-support-offsets-stimulus-wait-dec-2-2026/"
   },
   {
-   "title": "ETV Bharat: Sensex tumbles, Nifty -1%",
-   "url": "https://www.etvbharat.com/en/business/stock-market-on-december-2-2026-bse-sensex-nifty-top-stocks-fii-buying-crude-oil-prices-enn26120201240"
+   "title": "Hong Kong closing report Dec 2 2026 (The Library)",
+   "url": "https://thelibraryestate.com/hong-kong-markets-closing-report-hang-seng-closes-down-0-6-as-byd-and-geely-lead-blue-chip-losses-dec-2-2026/"
   },
   {
-   "title": "Business Standard: Stock Market Close Dec 2",
-   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html"
+   "title": "China A-share close, computing-power rally (BigGo Finance)",
+   "url": "https://finance.biggo.com/news/e1ea6bb3-61f5-4e3f-9afc-33b709eeab5f"
+  },
+  {
+   "title": "BT Closing Bell Dec 2 2026 (Business Today)",
+   "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-extend-fall-for-second-day-what-lies-ahead-for-d-street-570766-2026-12-02"
+  },
+  {
+   "title": "Closing Bell 3 Dec 2026 (Kotak Neo)",
+   "url": "https://www.kotakneo.com/news/market-news/closing-bell-3-december-2026-sensex-falls-263-points-nifty-slips-below-25650-ahead-of-rbi-policy/"
   }
  ]
 }
