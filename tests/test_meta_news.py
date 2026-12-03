@@ -16,7 +16,9 @@ def test_sic_sector():
 
 
 def test_parse_feed():
-    items = parse_feed(RSS, "buffett", 30)
+    from datetime import date
+    # 고정 기사 날짜(2026-10-26)가 늘 기간 안에 들도록 오늘 기준으로 계산 — 2024 년 기사는 계속 빠져야 함
+    items = parse_feed(RSS, "buffett", (date.today() - date(2026, 10, 26)).days + 30)
     assert len(items) == 1
     x = items[0]
     assert x["title"] == "Buffett's Berkshire trims Apple stake again" and x["source"] == "Reuters" and x["desc"] == ""
