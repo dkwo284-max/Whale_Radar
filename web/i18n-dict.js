@@ -1040,6 +1040,22 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "전체 보기 ˅ — 13F 시즌": "Show all ˅ — 13F season",
 "전체 보기 ˅ — ETF 등락": "Show all ˅ — ETF moves",
 "전체 보기 ˅ — 섹터 흐름": "Show all ˅ — Sector flows",
-"접기 ˄": "Hide ˄"
+"접기 ˄": "Hide ˄",
+"그렉 에이블": "Greg Abel",
+"에이블": "Abel",
+"테리 스미스": "Terry Smith",
+"스미스": "Smith",
+"크리스 혼": "Chris Hohn",
+"혼": "Hohn",
+"토마스 루소": "Thomas Russo",
+"루소": "Russo",
+"Berkshire Hathaway · 버핏 후계 CEO · 가치투자": "Berkshire Hathaway · Buffett's successor CEO · value",
+"버핏 후계 CEO": "Buffett's successor CEO",
+"Fundsmith · 우량주 장기 보유": "Fundsmith · long-term quality compounders",
+"우량주 장기 보유": "long-term quality compounders",
+"TCI Fund Management · 집중 투자": "TCI Fund Management · concentrated",
+"집중 투자": "concentrated",
+"Gardner Russo & Quinn · 가치투자": "Gardner Russo & Quinn · value",
+"워런 버핏이 2026년 12월 1일 별세했어요. 버크셔의 13F 는 같은 명의로 계속 나오고, 2025년까지의 성적은 버핏 시절 기록이에요.": "Warren Buffett died on 1 December 2026. Berkshire's 13F continues under the same filer, and performance through 2025 is from the Buffett era."
 });
-window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"버리": 1, "루": 1, "아이": 1, "달리": 1, "드러": 1, "클라": 1, "아인": 1, "로빈": 1, "할보": 1, "애크": 1, "우드": 1, "로브": 1, "주": 1, "점": 1, "원": 1, "엔": 1, "배": 1, "외": 1, "대기": 1, "수익": 1, "분기": 1, "비교": 1, "곡선": 1, "부터": 1, "일째": 1, "전후": 1, "감축": 1, "주가": 1, "톤": 1});
+window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"감축": 1, "곡선": 1, "달리": 1, "대기": 1, "드러": 1, "로브": 1, "로빈": 1, "루": 1, "루소": 1, "배": 1, "버리": 1, "부터": 1, "분기": 1, "비교": 1, "수익": 1, "스미스": 1, "아이": 1, "아인": 1, "애크": 1, "에이블": 1, "엔": 1, "외": 1, "우드": 1, "원": 1, "일째": 1, "전후": 1, "점": 1, "주": 1, "주가": 1, "클라": 1, "톤": 1, "할보": 1, "혼": 1});

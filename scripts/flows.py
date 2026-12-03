@@ -11,8 +11,8 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 STYLES = [
-    ("가치투자", ["buffett", "klarman", "lilu", "einhorn", "miller", "burry"]),
-    ("행동주의", ["ackman", "icahn", "loeb"]),
+    ("가치투자", ["buffett", "klarman", "lilu", "einhorn", "miller", "burry", "fundsmith", "russo"]),
+    ("행동주의", ["ackman", "icahn", "loeb", "tci"]),
     ("매크로", ["druckenmiller", "dalio", "tepper"]),
     ("성장·기술", ["wood", "glenview", "lightstreet", "viking"]),
 ]
