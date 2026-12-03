@@ -1032,6 +1032,14 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "매도 {n}": "Sell {n}",
 "보유액 대비 {n}": "{n} of holdings",
 "점수": "Score",
-"디지털투데이": "Digital Today"
+"디지털투데이": "Digital Today",
+"전체 보기 ˅ — 대가 흐름": "Show all ˅ — Guru flows",
+"전체 보기 ˅ — 따라 할 조합": "Show all ˅ — Portfolios to follow",
+"전체 보기 ˅ — 대가 순위": "Show all ˅ — Guru ranking",
+"전체 보기 ˅ — 신규 편입 추천": "Show all ˅ — New-position picks",
+"전체 보기 ˅ — 13F 시즌": "Show all ˅ — 13F season",
+"전체 보기 ˅ — ETF 등락": "Show all ˅ — ETF moves",
+"전체 보기 ˅ — 섹터 흐름": "Show all ˅ — Sector flows",
+"접기 ˄": "Hide ˄"
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"버리": 1, "루": 1, "아이": 1, "달리": 1, "드러": 1, "클라": 1, "아인": 1, "로빈": 1, "할보": 1, "애크": 1, "우드": 1, "로브": 1, "주": 1, "점": 1, "원": 1, "엔": 1, "배": 1, "외": 1, "대기": 1, "수익": 1, "분기": 1, "비교": 1, "곡선": 1, "부터": 1, "일째": 1, "전후": 1, "감축": 1, "주가": 1, "톤": 1});

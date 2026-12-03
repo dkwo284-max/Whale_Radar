@@ -774,8 +774,8 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
 .today-line .schip { margin: 1px 0; }
 </style>
 <script>window.I18N_CFG = { key: "market-radar:lang", title: "Market Radar" };</script>
-<script src="./i18n-dict.js?v=3"></script>
-<script src="./i18n.js?v=4"></script>
+<script src="./i18n-dict.js?v=4"></script>
+<script src="./i18n.js?v=5"></script>
 <style>.lang-slot{display:inline-flex;align-items:center;margin-left:auto}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 </head>
 <body>
@@ -2943,6 +2943,56 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
     });
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+})();
+</script>
+<style>
+/* ── 휴대폰 UI: 글자 최소 12px · 누르는 곳 36px · 긴 홈 섹션은 앞부분만 ── */
+main td, main th, main small, .tile span, .st-tag, .fl-tag, .in a, .eyebrow, .note span, .fl-ai, .fl-mix span, p.note, .brand-sub, .form, .av, .schip, .nt, .calls .ai, .badge, .rk, .mv, .lb small, .hr span, .srow span, .item .av, .k-news { font-size: max(12px, .75rem) !important; }
+.gcell small, .gcell b { font-size: max(11px, .69rem) !important; }
+.schip, .call, .calls .ai, .st-row, .scroller .pill, .seg button, .gchips button, .movers .mover, .hrow2, .ov-jump a, .nb-by .schip, .st-gurus .schip, .fl-sumrow .schip { min-height: 36px; }
+.schip, .calls .ai { display: inline-flex; align-items: center; }
+button.tip { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+.f a, .d a, .fl-body a.note, td button.nm, .eyebrow a { display: inline-block; padding: 8px 0; }
+@media (max-width: 760px) {
+  .clip { max-height: 440px; overflow: hidden; position: relative; }
+  .clip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(transparent, var(--bg, #f6f7f9)); pointer-events: none; }
+  .clip.clip-open { max-height: none; overflow: visible; }
+  .clip.clip-open::after { display: none; }
+}
+.clip-more { display: none; }
+@media (max-width: 760px) { .clip-more { display: block; width: 100%; min-height: 40px; margin: 6px 0 18px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--card, #fff); color: var(--accent, #2563eb); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; } }
+</style>
+<script>
+// 홈(개요) 긴 섹션: 휴대폰에서는 앞부분만 보이고 '전체 보기'로 펼침(펼친 상태는 이 기기에 기억). 내용이 다시 그려져도 다시 적용.
+(function () {
+  var IDS = ["flow-sec", "strat", "strat-gurus", "newbuy-sec", "season-sec"], SEL = ".ov-split, .ov-etf", KEY = "radar.clipOpen";
+  var NAMES = { "flow-sec": "대가 흐름", strat: "따라 할 조합", "strat-gurus": "대가 순위", "newbuy-sec": "신규 편입 추천", "season-sec": "13F 시즌" };
+  var open = {}; try { open = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { open = {}; }
+  function label(el) { if (NAMES[el.id]) return NAMES[el.id]; if (el.classList.contains("ov-etf")) return "ETF 등락"; return "섹터 흐름"; }
+  function apply() {
+    var els = IDS.map(function (id) { return document.getElementById(id); }).concat([].slice.call(document.querySelectorAll(SEL)));
+    els.forEach(function (el, i) {
+      if (!el || !el.offsetParent) return;
+      var key = el.id || "split" + i;
+      var btn = el.nextElementSibling && el.nextElementSibling.classList.contains("clip-more") ? el.nextElementSibling : null;
+      if (el.scrollHeight < 600 && !el.classList.contains("clip")) return;
+      if (!el.classList.contains("clip")) { el.classList.add("clip"); if (open[key]) el.classList.add("clip-open"); }
+      if (!btn) {
+        btn = document.createElement("button"); btn.type = "button"; btn.className = "clip-more";
+        btn.addEventListener("click", function () {
+          var on = el.classList.toggle("clip-open"); open[key] = on; try { localStorage.setItem(KEY, JSON.stringify(open)); } catch (e) {}
+          btn.textContent = on ? "접기 ˄" : "전체 보기 ˅ — " + label(el);
+          if (!on) el.scrollIntoView({ block: "start" });
+        });
+        el.after(btn);
+      }
+      btn.textContent = el.classList.contains("clip-open") ? "접기 ˄" : "전체 보기 ˅ — " + label(el);
+    });
+  }
+  var t = 0;
+  function later() { clearTimeout(t); t = setTimeout(apply, 120); }
+  function start() { apply(); new MutationObserver(later).observe(document.querySelector("main") || document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
 </body>

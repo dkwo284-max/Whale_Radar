@@ -218,7 +218,7 @@
     if (slots.length) slots.forEach(function (s) { if (!s.querySelector(".i18n-btn")) s.appendChild(button()); });
     else if (!document.querySelector(".i18n-btn.float")) { var b = button(); b.classList.add("float"); document.body.appendChild(b); }
   }
-  var css = ".i18n-btn{font:inherit;font-size:.75rem;font-weight:700;letter-spacing:.02em;border:1px solid currentColor;border-radius:999px;padding:3px 10px;background:transparent;color:inherit;opacity:.85;cursor:pointer;line-height:1.4;min-height:28px}.i18n-btn:hover{opacity:1}html[lang=en] th,html[lang=en] td{overflow-wrap:anywhere}.i18n-btn.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9999;background:var(--surface,#fff);color:var(--text,#111)}";
+  var css = ".i18n-btn{font:inherit;font-size:13px!important;font-weight:700;letter-spacing:.02em;border:1px solid currentColor;border-radius:999px!important;padding:0 12px!important;width:auto!important;min-width:52px;height:36px!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;background:transparent;color:inherit;opacity:.85;cursor:pointer;line-height:1!important;box-sizing:border-box}.i18n-btn:hover{opacity:1}html[lang=en] th,html[lang=en] td{overflow-wrap:anywhere}.i18n-btn.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9999;background:var(--surface,#fff);color:var(--text,#111)}";
 
   function start() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
