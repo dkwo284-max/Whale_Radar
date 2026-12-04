@@ -200,7 +200,7 @@ def ai_notes(flows: dict, llm) -> dict | None:
             "(2) investors: 대가마다 한 문장(60자 안팎)으로 '무엇을 줄이고 무엇을 늘려 어떤 방향으로 가는지', 최근 뉴스·Form 4가 있으면 그 행동과 연결해 해석.\n"
             "(3) 앱의 English 화면용으로 market_en(market 의 자연스러운 영어)과 각 investors 의 line_en(line 의 영어, 140자 안팎)도 같은 내용으로.\n"
             + _json.dumps(brief, ensure_ascii=False))
-    out = llm.json_call(system=system, user=user, schema=SCHEMA, max_tokens=6000)
+    out = llm.json_call(system=system, user=user, schema=SCHEMA, max_tokens=6000, task="insight")
     if not out or not out.get("market"):
         return None
     res = {"period": flows["period"], "market": out["market"].strip(),

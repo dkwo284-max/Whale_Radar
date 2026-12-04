@@ -163,7 +163,7 @@ def summarize(items: list[dict], cfg: dict, llm: Gemini) -> tuple[list[dict], st
         user = "\n\n".join(f"[id] {x['id']}\n[투자자] {names.get(x['investor'], x['investor'])}\n[제목] {x['title']}\n[출처] {x['source']} · {x['date']}"
                            + (f"\n[설명] {x['desc'][:400]}" if x["desc"] else "") for x in chunk)
         try:
-            out = llm.json_call(SYSTEM, user, SCHEMA)
+            out = llm.json_call(SYSTEM, user, SCHEMA, task="insight")   # 기사 요약 = 요약·인사이트 모델
             rows.update({r.get("id"): r for r in out.get("items", [])})
         except LLMError as e:
             log.warning("news AI failed: %s", e)

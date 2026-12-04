@@ -27,7 +27,7 @@ def test_parse_feed():
 class FakeLLM:
     enabled = True
 
-    def json_call(self, system, user, schema, max_tokens=16000):
+    def json_call(self, system, user, schema, max_tokens=16000, task="collect"):
         return {"items": [{"id": "a1", "relevant": True, "kind": "news", "title_ko": "버크셔, 애플 지분 또 축소",
                            "summary": ["애플 보유 수량을 줄였다."], "calls": [{"ticker": "$aapl", "stance": "SELL", "note": "지분 축소", "sector": "IT"}]},
                           {"id": "a2", "relevant": False, "kind": "news", "title_ko": "x", "summary": [], "calls": []}]}
@@ -81,3 +81,27 @@ def test_notify_diff_only_new_filings():
     assert len(lines) == 2 and "A 2026 Q3 13F" in lines[0] and "신규 NVDA" in lines[0] and "전량 매도 KO" in lines[0] and "B SC 13D/A" in lines[1] and "(XYZ)" in lines[1]
     assert notify.diff_lines(old, new, only=["b"]) == [lines[1]]
     assert notify.notify(old, new, {"notify": {"telegram": {"enabled": False}}}) == 0
+
+
+def test_llm_picks_model_by_role(monkeypatch):
+    import httpx
+    import yaml
+    from pathlib import Path
+    from llm import Gemini
+    cfg = yaml.safe_load(open(Path(__file__).resolve().parent.parent / "config.yaml", encoding="utf-8"))
+    seen = []
+
+    def handler(req):
+        seen.append(str(req.url).split("/models/")[1].split(":")[0])
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.delenv("AI_PROFILE", raising=False)
+    g = Gemini(cfg, httpx.Client(transport=httpx.MockTransport(handler)))
+    g.json_call("s", "u", {}); g.json_call("s", "u", {}, task="insight")
+    assert seen == ["gemini-3.8-flash-lite", "gemini-3.8-flash-lite"]          # 테스트 실행: 모두 Flash-Lite
+    monkeypatch.setenv("AI_PROFILE", "production")
+    seen.clear()
+    g = Gemini(cfg, httpx.Client(transport=httpx.MockTransport(handler)))
+    g.json_call("s", "u", {}); g.json_call("s", "u", {}, task="insight")
+    assert seen == ["gemini-3.8-flash", "gemini-4-hydrogen"]                  # 실제 실행: 수집 Flash, 요약·인사이트 Hydrogen
