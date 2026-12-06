@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-30",
+ "asof": "2026-12-07",
  "source": "패권 재편 레이더(Claude artifact) regions·region_log 데이터셋. 신호는 Claude의 평가이며 투자 판단 자료가 아닙니다.",
  "regions": {
   "us": {
@@ -16,28 +16,28 @@
      "cat": "증시",
      "signal": "◆",
      "value": "S&P 500 연초 대비 +6.6%",
-     "asof": "2026-11-27",
+     "asof": "2026-12-04",
      "value_en": "S&P 500 +6.6% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
-     "value": "달러인덱스 약 103.8 · 10년물 약 4.94%",
-     "asof": "2026-11-27",
-     "value_en": "Dollar index ~103.8 · 10y yield ~4.94%"
+     "value": "달러인덱스 약 104.9 · 10년물 약 5.02%",
+     "asof": "2026-12-04",
+     "value_en": "Dollar index ~104.9 · 10y yield ~5.02%"
     },
     {
      "cat": "안보·군사",
      "signal": "▼",
      "value": "군사비 −7.5% · 주독 미군 5,000명 감축",
-     "asof": "2026-05",
+     "asof": "2026-11-27",
      "value_en": "Military spending −7.5% · 5,000 US troops cut in Germany"
     },
     {
      "cat": "기술·무역",
      "signal": "◆",
      "value": "중국 AI칩 시장 엔비디아 34%",
-     "asof": "2026-11-27",
+     "asof": "2026-12-04",
      "value_en": "Nvidia 34% of China AI-chip market"
     }
    ]
@@ -55,15 +55,15 @@
     {
      "cat": "증시",
      "signal": "▲",
-     "value": "STOXX 600 연초 대비 +8.6%",
-     "asof": "2026-11-27",
-     "value_en": "STOXX 600 +8.6% YTD"
+     "value": "STOXX 600 연초 대비 +10.8%",
+     "asof": "2026-12-04",
+     "value_en": "STOXX 600 +10.8% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
      "value": "유로 비중 20.6% · 유로 약 1.09달러",
-     "asof": "2026-11-27",
+     "asof": "2026-11-29",
      "value_en": "Euro share 20.6% · euro ~$1.09"
     },
     {
@@ -94,9 +94,9 @@
     {
      "cat": "증시",
      "signal": "▼",
-     "value": "상하이종합 연초 대비 −12.4%",
-     "asof": "2026-11-26",
-     "value_en": "Shanghai Composite −12.4% YTD"
+     "value": "상하이종합 연초 대비 −8.8%",
+     "asof": "2026-12-04",
+     "value_en": "Shanghai Composite −8.8% YTD"
     },
     {
      "cat": "통화·금융",
@@ -134,9 +134,9 @@
     {
      "cat": "증시",
      "signal": "◆",
-     "value": "Sensex 연초 대비 −2.2%(루피 기준)",
-     "asof": "2026-11-27",
-     "value_en": "Sensex −2.2% YTD (in rupees)"
+     "value": "Sensex 연초 대비 −1.7%(루피 기준)",
+     "asof": "2026-12-04",
+     "value_en": "Sensex −1.7% YTD (rupee terms)"
     },
     {
      "cat": "통화·금융",
@@ -173,16 +173,16 @@
     {
      "cat": "증시",
      "signal": "◆",
-     "value": "Ibovespa 연초 대비 +9.6%",
-     "asof": "2026-11-27",
-     "value_en": "Ibovespa +9.6% YTD"
+     "value": "Ibovespa 연초 대비 +5.7%",
+     "asof": "2026-12-04",
+     "value_en": "Ibovespa +5.7% YTD"
     },
     {
      "cat": "통화·금융",
      "signal": "◆",
-     "value": "달러당 5.52헤알(한 주 −7.07%)",
-     "asof": "2026-11-27",
-     "value_en": "5.52 reais per dollar (−7.07% on the week)"
+     "value": "달러당 5.71헤알",
+     "asof": "2026-12-04",
+     "value_en": "5.71 reais per dollar"
     },
     {
      "cat": "안보·군사",
@@ -325,6 +325,31 @@
    "date": "2026-11-30",
    "region": "la",
    "score": -1
+  },
+  {
+   "date": "2026-12-07",
+   "region": "us",
+   "score": -1
+  },
+  {
+   "date": "2026-12-07",
+   "region": "eu",
+   "score": 2
+  },
+  {
+   "date": "2026-12-07",
+   "region": "cn",
+   "score": 2
+  },
+  {
+   "date": "2026-12-07",
+   "region": "in",
+   "score": 1
+  },
+  {
+   "date": "2026-12-07",
+   "region": "la",
+   "score": -1
   }
  ],
  "indicators": [
@@ -340,57 +365,57 @@
    "rank": 2,
    "n": "미국 국채 신뢰",
    "signal": "혼조",
-   "latest": "10년물 약 4.94%(11/27)",
+   "latest": "10년물 약 5.02%(12/4)",
    "group": "시장",
-   "latest_en": "10y yield ~4.94% (11/27)"
+   "latest_en": "10y yield ~5.02% (Dec 4)"
   },
   {
    "rank": 3,
    "n": "금과 중앙은행 매입",
    "signal": "혼조",
-   "latest": "3분기 321톤 순매입 · 금값 약 3,653달러(11/27)",
+   "latest": "3분기 321톤 순매입 · 금값 약 3,767달러(12/4)",
    "group": "시장",
-   "latest_en": "Q3 net purchases 321 t · gold ~$3,653 (11/27)"
+   "latest_en": "Q3 net purchases 321 t · gold ~$3,767 (Dec 4)"
   },
   {
    "rank": 4,
    "n": "달러·미국 자산 동반 약세",
    "signal": "혼조",
-   "latest": "달러인덱스 약 103.8(11/27)",
+   "latest": "달러인덱스 약 104.9(12/4)",
    "group": "시장",
-   "latest_en": "Dollar index ~103.8 (11/27)"
+   "latest_en": "Dollar index ~104.9 (Dec 4)"
   },
   {
    "rank": 5,
    "n": "국가별 주가 상대 성과",
    "signal": "혼조",
-   "latest": "S&P 500 +6.6% · STOXX 600 +8.6% · 상하이 −12.4%(11/26) · Sensex −2.2% · Ibovespa +9.6%(모두 연초 대비)",
+   "latest": "S&P 500 +6.6% · STOXX 600 +10.8% · 상하이 −8.8% · Sensex −1.7% · Ibovespa +5.7%(12/4, 연초 대비)",
    "group": "시장",
-   "latest_en": "S&P 500 +6.6% · STOXX 600 +8.6% · Shanghai −12.4% (11/26) · Sensex −2.2% · Ibovespa +9.6% (all YTD)"
+   "latest_en": "S&P 500 +6.6% · STOXX 600 +10.8% · Shanghai −8.8% · Sensex −1.7% · Ibovespa +5.7% (YTD, Dec 4)"
   },
   {
    "rank": 6,
    "n": "AI·반도체 기술 격차",
    "signal": "혼조",
-   "latest": "엔비디아 한 주 +15% · 중국 칩 점유는 새 값 없음",
+   "latest": "엔비디아 하루 −7.8%(12/4) · 중국 칩 점유는 새 값 없음",
    "group": "구조",
-   "latest_en": "Nvidia +15% on the week · no new China chip-share figure"
+   "latest_en": "Nvidia −7.8% in a day (Dec 4) · no new China chip-share figure"
   },
   {
    "rank": 7,
    "n": "동맹 결속력",
    "signal": "약화",
-   "latest": "주독 미군 5,000명 감축 · EUCOM 약 7.8만 명(9/30)",
+   "latest": "주독 미군 5,000명 감축 · EUCOM 약 7.8만 명(9/30) · 재검토 연기",
    "group": "구조",
-   "latest_en": "5,000 US troops cut in Germany · EUCOM ~78,000 (9/30)"
+   "latest_en": "5,000 US troops cut in Germany · EUCOM ~78,000 (Sep 30) · review postponed"
   },
   {
    "rank": 8,
    "n": "무역 블록화",
    "signal": "혼조",
-   "latest": "신규 관세 제안 20~40%(상한 15% 협상국 있음) · 대중 실효관세 약 33%(추정)",
+   "latest": "신규 관세 제안 15~40%(상한 15% 협상국 있음) · 대중 실효관세 약 33%(추정)",
    "group": "구조",
-   "latest_en": "New tariff proposals 20–40% (15% cap for some deal partners) · effective tariff on China ~33% (est.)"
+   "latest_en": "Proposed new tariffs 15–40% (15% cap for some deal partners) · effective tariff on China ~33% (est.)"
   },
   {
    "rank": 9,
@@ -425,14 +450,14 @@
   {
    "id": "ust10",
    "label": "미국 10년물 금리",
-   "now": 4.94,
+   "now": 5.02,
    "line": 5.35,
    "warn": "above",
    "min": 3.5,
    "max": 6.0,
    "unit": "%",
-   "rule": "올해 고점 5.35%를 다시 넘으면 국채 신뢰 경고로 봅니다. 11월 27일 약 4.94%입니다.",
-   "rule_en": "A move back above this year's 5.35% high is read as a Treasury-confidence warning. About 4.94% on Nov 27."
+   "rule": "올해 고점 5.35%를 다시 넘으면 국채 신뢰 경고로 봅니다. 12월 4일 약 5.02%입니다.",
+   "rule_en": "A move back above this year's high of 5.35% is treated as a Treasury-confidence warning. About 5.02% on Dec 4."
   },
   {
    "id": "gold",
@@ -449,7 +474,7 @@
   {
    "id": "dxy",
    "label": "달러인덱스",
-   "now": 103.8,
+   "now": 104.9,
    "line": 97,
    "warn": "below",
    "min": 90,
