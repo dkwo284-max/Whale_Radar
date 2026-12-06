@@ -1,77 +1,77 @@
 {
- "generated_at": "2026-12-06T11:09:58+13:00",
+ "generated_at": "2026-12-07T11:09:48+13:00",
  "as_of": {
   "us-us": "2026-12-04",
   "cn-us": "2026-12-04",
   "in-us": "2026-12-04",
-  "cn-local": "2026-12-03",
+  "cn-local": "2026-12-04",
   "in-local": "2026-12-04"
  },
  "summary": {
-  "us": "OpenAI 매출 부진 보도와 부진한 고용지표로 기술·AI 인프라주가 약세, 가상자산은 급락했고 금광주는 강세였습니다.",
-  "cn": "미국 기술주 급락과 대중 규제 경계로 중국 기술·반도체 ETF가 약세, 금·비철금속 ETF는 올랐습니다.",
-  "in": "RBI 정책 발표를 앞두고 은행주가 약세였고, 금·은 가격 반등으로 귀금속 ETF가 강세였습니다."
+  "us": "OpenAI 매출 부진 보도와 11월 고용 감소로 기술·AI 인프라주가 급락했고 비트코인은 약 10% 폭락한 반면 금광주는 올랐습니다.",
+  "cn": "창업판이 4.5% 급락하며 算力 하드웨어·기술 ETF가 약세, 백주와 은행 등 방어주만 올랐습니다.",
+  "in": "RBI가 기준금리를 50bp 인상한 뒤 은행·IT주가 반등했고, 은·금 ETF와 자동차·방산은 약세였습니다."
  },
  "summary_en": {
-  "us": "Tech and AI-infrastructure ETFs fell on a report of an OpenAI revenue shortfall and a weak jobs report; crypto sank while gold miners rose.",
-  "cn": "China tech and semiconductor ETFs fell on the US tech selloff and wariness over US curbs; gold and nonferrous-metal ETFs rose.",
-  "in": "Bank ETFs fell ahead of the RBI policy decision, while gold and silver ETFs rose on a precious-metals rebound."
+  "us": "Tech and AI-infrastructure ETFs sank on a report of OpenAI revenue shortfalls and a November jobs decline; bitcoin fell ~10% while gold miners rose.",
+  "cn": "ChiNext fell 4.5%, hitting computing-hardware and tech ETFs, while defensives such as baijiu and banks gained.",
+  "in": "Banks and IT rebounded after the RBI hiked rates by 50bp; silver, gold, auto and defence ETFs lagged."
  },
  "notes": {
   "XBCI": {
    "d": "2026-12-04",
-   "k": "가상자산 급락 2일째, 양자 보안 우려·레버리지 청산 여파",
-   "k_en": "Crypto slid for a second day on quantum-security worries and liquidations"
+   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
+   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
   },
   "XRPZ": {
    "d": "2026-12-04",
-   "k": "가상자산 급락 2일째, 양자 보안 우려·레버리지 청산 여파",
-   "k_en": "Crypto slid for a second day on quantum-security worries and liquidations"
+   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
+   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
   },
   "XRPC": {
    "d": "2026-12-04",
-   "k": "가상자산 급락 2일째, 양자 보안 우려·레버리지 청산 여파",
-   "k_en": "Crypto slid for a second day on quantum-security worries and liquidations"
+   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
+   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
   },
   "NCLD": {
    "d": "2026-12-04",
-   "k": "OpenAI 매출 부진 보도에 AI 인프라·네오클라우드주 약세",
-   "k_en": "AI infrastructure and neocloud names fell on a report of OpenAI revenue shortfall"
+   "k": "OpenAI 매출 부진 보도에 AI 인프라주 급락",
+   "k_en": "AI infrastructure names sank on report of OpenAI revenue miss"
   },
   "NVDW": {
    "d": "2026-12-04",
-   "k": "OpenAI 매출 부진 보도 속 엔비디아 급락 영향",
-   "k_en": "Hit by Nvidia slump after report of OpenAI revenue shortfall"
+   "k": "OpenAI 매출 부진 보도 속 AI 반도체주 약세 연동",
+   "k_en": "Tracked AI chip weakness after OpenAI revenue report"
   },
   "SGDM": {
    "d": "2026-12-04",
-   "k": "전날 귀금속 반등 흐름 속 금광주 강세 이어짐",
-   "k_en": "Gold miners extended gains after the prior day's precious-metals rebound"
+   "k": "금 현물 +1.4% 반등에 금광주 강세",
+   "k_en": "Gold miners rose as spot gold gained 1.4%"
   },
   "GDXW": {
    "d": "2026-12-04",
-   "k": "전날 귀금속 반등 흐름 속 금광주 강세 이어짐",
-   "k_en": "Gold miners extended gains after the prior day's precious-metals rebound"
+   "k": "금 현물 +1.4% 반등에 금광주 강세",
+   "k_en": "Gold miners rose as spot gold gained 1.4%"
   },
   "GDMN": {
    "d": "2026-12-04",
-   "k": "전날 귀금속 반등 흐름 속 금광주 강세 이어짐",
-   "k_en": "Gold miners extended gains after the prior day's precious-metals rebound"
+   "k": "금 현물 +1.4% 반등에 금광주 강세",
+   "k_en": "Gold miners rose as spot gold gained 1.4%"
   },
   "GDX": {
    "d": "2026-12-04",
-   "k": "전날 귀금속 반등 흐름 속 금광주 강세 이어짐",
-   "k_en": "Gold miners extended gains after the prior day's precious-metals rebound"
+   "k": "금 현물 +1.4% 반등에 금광주 강세",
+   "k_en": "Gold miners rose as spot gold gained 1.4%"
   },
   "BTAL": {
    "d": "2026-12-04",
-   "k": "시장 약세 속 저베타·시장중립 전략 상대적 강세",
-   "k_en": "Market-neutral anti-beta strategy held up as equities fell"
+   "k": "증시 급락 속 시장중립·저베타 전략 상대 강세",
+   "k_en": "Market-neutral, low-beta strategy held up as stocks sold off"
   },
   "CNXT": {
    "d": "2026-12-04",
-   "k": "미국 기술주 급락 여파로 미 상장 중국 기술주 약세",
-   "k_en": "US-listed China tech fell with the US tech selloff"
+   "k": "창업판 급락 영향으로 중국 기술주 ETF 약세",
+   "k_en": "Fell with the ChiNext tech selloff"
   },
   "CQQQ": {
    "d": "2026-12-04",
@@ -109,29 +109,29 @@
    "k_en": "Small caps edged up with no clear specific news"
   },
   "512400.SS": {
-   "d": "2026-12-03",
-   "k": "금·은 반등 흐름 속 비철금속 업종 상승",
-   "k_en": "Nonferrous metals rose amid the gold and silver rebound"
+   "d": "2026-12-04",
+   "k": "비철금속 업종 하락, 뚜렷한 개별 뉴스 미확인",
+   "k_en": "Nonferrous metals fell; no specific news confirmed"
   },
   "512010.SS": {
-   "d": "2026-12-03",
+   "d": "2026-12-04",
    "k": "뚜렷한 뉴스 없이 의약 업종 소폭 강세",
-   "k_en": "Healthcare edged higher with no clear specific news"
+   "k_en": "Healthcare edged up with no clear news"
   },
   "PSUBNKBEES.NS": {
-   "d": "2026-12-03",
-   "k": "RBI 정책 발표 앞두고 은행주 매도, 국영은행 낙폭 큼",
-   "k_en": "Banks sold off ahead of RBI policy; PSU banks fell most"
+   "d": "2026-12-04",
+   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
+   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
   },
   "BANKBEES.NS": {
-   "d": "2026-12-03",
-   "k": "RBI 정책 발표 앞두고 은행주 매도, 국영은행 낙폭 큼",
-   "k_en": "Banks sold off ahead of RBI policy; PSU banks fell most"
+   "d": "2026-12-04",
+   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
+   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
   },
   "SETFNIFBK.NS": {
-   "d": "2026-12-03",
-   "k": "RBI 정책 발표 앞두고 은행주 매도, 국영은행 낙폭 큼",
-   "k_en": "Banks sold off ahead of RBI policy; PSU banks fell most"
+   "d": "2026-12-04",
+   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
+   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
   },
   "METALIETF.NS": {
    "d": "2026-12-03",
@@ -139,29 +139,29 @@
    "k_en": "Metals fell with the weak Indian market"
   },
   "ITBEES.NS": {
-   "d": "2026-12-03",
-   "k": "증시 약세 속 IT 업종 하락",
-   "k_en": "IT stocks fell with the weak Indian market"
+   "d": "2026-12-04",
+   "k": "니프티 IT +1.9%, 루피 약세 수혜 거론",
+   "k_en": "Nifty IT +1.9%, helped by a weaker rupee"
   },
   "SILVERBEES.NS": {
-   "d": "2026-12-03",
-   "k": "국제 은값 반등에 은 ETF 급등",
-   "k_en": "Silver ETF jumped as silver prices rebounded"
+   "d": "2026-12-04",
+   "k": "은 ETF 급락, 뚜렷한 원인 뉴스는 확인 못함",
+   "k_en": "Silver ETF fell sharply; no clear driver found"
   },
   "GOLDBEES.NS": {
-   "d": "2026-12-03",
-   "k": "국제 금값 반등에 금 ETF 상승",
-   "k_en": "Gold ETF rose as gold prices rebounded"
+   "d": "2026-12-04",
+   "k": "금 ETF 하락, 뚜렷한 원인 뉴스는 확인 못함",
+   "k_en": "Gold ETF slipped; no clear driver found"
   },
   "PVTBANIETF.NS": {
    "d": "2026-12-04",
-   "k": "RBI 정책 발표일 민간은행 반등(발표 내용은 미확인)",
-   "k_en": "Private banks rebounded on RBI policy day (outcome unconfirmed)"
+   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
+   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
   },
   "MODEFENCE.NS": {
-   "d": "2026-12-03",
-   "k": "뚜렷한 개별 뉴스 없이 방산주 강세 지속",
-   "k_en": "Defence stocks rose further with no clear specific news"
+   "d": "2026-12-04",
+   "k": "방산주 약세, 직전 급등 후 조정으로 추정(미확인)",
+   "k_en": "Defence dipped after a recent run-up (unconfirmed)"
   },
   "FMCGIETF.NS": {
    "d": "2026-12-04",
@@ -230,8 +230,8 @@
   },
   "512690.SS": {
    "d": "2026-12-04",
-   "k": "백주 등 방어 소비주가 하락장에 역행해 상승",
-   "k_en": "Baijiu led defensive consumer names higher against the market"
+   "k": "백주 업종 강세, 일부 종목 상한가",
+   "k_en": "Baijiu rallied, with some stocks hitting the daily limit"
   },
   "588000.SS": {
    "d": "2026-12-02",
@@ -299,9 +299,9 @@
    "k_en": "Sensex -1% on US yields and RBI hike fears"
   },
   "CPSEETF.NS": {
-   "d": "2026-12-02",
-   "k": "RBI 인상 우려·증시 약세에 국영기업 하락",
-   "k_en": "PSU names fell on RBI hike fears and weak market"
+   "d": "2026-12-04",
+   "k": "국영기업주 약세, 에너지 업종 -0.6%와 동조",
+   "k_en": "PSU stocks dipped with the energy sector (-0.6%)"
   },
   "SIL": {
    "d": "2026-11-25",
@@ -375,8 +375,8 @@
   },
   "3147.HK": {
    "d": "2026-12-04",
-   "k": "창업판 -4.5%, CPO·광통신 등 성장주 급락 연동",
-   "k_en": "Tracked ChiNext -4.5% as CPO/optical growth names sold off"
+   "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
+   "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
   },
   "159865.SZ": {
    "d": "2026-11-26",
@@ -445,13 +445,13 @@
   },
   "512800.SS": {
    "d": "2026-12-04",
-   "k": "은행주가 하락장 속 역행 상승",
-   "k_en": "Bank stocks gained against the falling market"
+   "k": "은행주가 하락장 속 방어적으로 상승",
+   "k_en": "Banks edged up as a defensive play in a falling market"
   },
   "159928.SZ": {
    "d": "2026-12-04",
-   "k": "백주·음료 등 필수소비 방어주 강세",
-   "k_en": "Staples (baijiu, beverages) rose as defensives"
+   "k": "백주 등 방어 소비주가 하락장에 역행 상승",
+   "k_en": "Defensive consumer names, led by baijiu, rose against the market"
   },
   "511260.SS": {
    "d": "2026-12-04",
@@ -470,8 +470,8 @@
   },
   "159915.SZ": {
    "d": "2026-12-04",
-   "k": "창업판 -4.5%, CPO·광통신 등 성장주 급락",
-   "k_en": "ChiNext -4.5% as CPO/optical growth names plunged"
+   "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
+   "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
   },
   "EGGY": {
    "d": "2026-11-30",
@@ -524,9 +524,9 @@
    "k_en": "Flat as midcaps slipped; no specific news"
   },
   "AUTOBEES.NS": {
-   "d": "2026-12-01",
-   "k": "차익실현·금리인상 우려 속 자동차주 하락",
-   "k_en": "Autos fell on profit-taking and rate-hike worries"
+   "d": "2026-12-04",
+   "k": "금리 인상에 따른 대출 부담 우려로 자동차주 -0.6%",
+   "k_en": "Autos fell 0.6% on higher borrowing-cost worries"
   },
   "PALL": {
    "d": "2026-12-02",
@@ -600,8 +600,8 @@
   },
   "159949.SZ": {
    "d": "2026-12-04",
-   "k": "창업판 -4.5%, CPO·광통신 등 성장주 급락",
-   "k_en": "ChiNext -4.5% as CPO/optical growth names plunged"
+   "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
+   "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
   },
   "EPI": {
    "d": "2026-12-03",
@@ -622,28 +622,29 @@
    "d": "2026-12-03",
    "k": "비트코인 급락에 현물 ETF 동반 하락",
    "k_en": "Spot bitcoin ETF fell with bitcoin's plunge"
+  },
+  "EWH": {
+   "d": "2026-12-04",
+   "k": "홍콩 대표지수 소폭 상승, 개별 뉴스 미확인",
+   "k_en": "Hong Kong index edged up; no specific news confirmed"
   }
  },
  "sources": [
   {
+   "title": "Stocks fall as OpenAI report revives payoff fears (Bloomberg via Swissinfo)",
+   "url": "https://www.swissinfo.ch/eng/stocks-fall-as-openai-report-revives-payoff-fears:-markets-wrap/92485213"
+  },
+  {
+   "title": "A股收评 2026-12-04 (同花顺)",
+   "url": "https://news.10jqka.com.cn/20261204/c682548004.shtml"
+  },
+  {
+   "title": "Closing Bell Dec 4: Sensex, Nifty snap 3-day losing streak (DSIJ)",
+   "url": "https://insights.dsij.in/hi/dsijarticledetail/closing-bell-sensex-nifty-50-snap-3-day-losing-streak-psu-banks-and-it-lead-rally-60789"
+  },
+  {
    "title": "Bitcoin plunges as quantum security fears shake crypto (Khaleej Times)",
    "url": "https://www.khaleejtimes.com/business/bitcoin-plunges-10-as-quantum-security-fears-shake-crypto"
-  },
-  {
-   "title": "Stock Market Today, December 4, 2026: OpenAI Slowdown Hits Tech as Jobs Report Lowers Yields",
-   "url": "https://eurasiabusinessnews.com/2026/12/04/stock-market-today-december-4-2026-openai-slowdown-hits-tech-as-jobs-report-lowers-yields/"
-  },
-  {
-   "title": "Closing Bell, 3 December 2026 (Kotak Neo)",
-   "url": "https://www.kotakneo.com/news/market-news/closing-bell-3-december-2026-sensex-falls-263-points-nifty-slips-below-25650-ahead-of-rbi-policy"
-  },
-  {
-   "title": "Bank shares tumble ahead of RBI policy (Business Today)",
-   "url": "https://www.businesstoday.in/markets/stocks/story/dcb-south-indian-kvb-cub-pnb-central-bank-shares-tumble-ahead-of-rbi-policy-571008-2026-12-03"
-  },
-  {
-   "title": "RBI MPC outcome preview, Dec 4 2026 (Angel One)",
-   "url": "https://www.angelone.in/news/economy/rbi-mpc-meeting-outcome-to-be-announced-tomorrow-december-4-2026"
   }
  ]
 }
