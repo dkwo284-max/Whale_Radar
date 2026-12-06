@@ -1,96 +1,104 @@
 {
- "generated_at": "2026-11-30T20:30:00+13:00",
- "as_of": "2026-11-27",
- "summary": "90일 기준 미국(SPY) 대비 인도(INDA)는 +11.6%p로 앞서고 유럽(VGK)은 −1.3%p로 거의 따라붙은 반면 중국(MCHI −8.0%p)·중남미(ILF −3.6%p)는 뒤처져 있습니다. 유럽(패권 +2)과 중국(+2)은 점수에 비해 주가가 덜 반영된 '아직 반영 안 됨' 구간이며, 중국의 4주 전 격차는 −13.5%p에서 −8.0%p로 줄었습니다. 패권 10개 지표 중 약화는 2개(달러 기축통화·동맹 결속력)로 지난주와 같고, 미국 10년물 4.94%는 경고선 5.35%, 달러인덱스 약 103.8은 경고선 97과 거리가 있어 시장이 판정을 급히 따르는 모습은 아닙니다. SPY 90일은 달러 기준 −5.1%지만 NZD 기준 +3.3%, 1년은 +8.3% 대 +11.4%로 NZD 약세가 체감 수익을 키웁니다. 지난주 대비 유럽 점수는 3에서 2로 내려갔고 인도의 90일 상대수익은 +16.3%p에서 +11.6%p로 줄었습니다.",
+ "generated_at": "2026-12-07T10:30:00+13:00",
+ "as_of": "2026-12-04",
+ "summary": "90일 기준 미국(SPY) 대비 인도(INDA)는 +10.6%p로 앞서고 유럽(VGK)은 −0.5%p로 거의 같은 반면 중국(MCHI −9.9%p)·중남미(ILF −10.2%p)는 뒤처져, 중국 격차는 4주 전(−3.6%p)보다 벌어졌습니다. 유럽(패권 +2)과 중국(+2)은 점수에 비해 주가가 덜 반영된 '아직 반영 안 됨' 구간입니다. 패권 10개 지표 중 약화는 2개(달러 기축통화·동맹 결속력)로 지난주와 같고, 미국 10년물 5.02%는 경고선 5.35%까지 0.33%p, 달러인덱스 104.9는 경고선 97과 거리가 있어 시장이 판정을 급히 따르는 모습은 아닙니다. SPY 90일은 달러 기준 −5.2%지만 NZD 기준 +3.5%, 1년은 +7.5% 대 +15.2%로 NZD 약세가 체감 수익을 키우며, 지난주 대비 인도의 90일 격차는 +11.6%p에서 +10.6%p로 줄었습니다.",
+ "summary_en": "Over 90 days, India (INDA) leads the US (SPY) by 10.6 pts and Europe (VGK) is nearly level at −0.5 pts, while China (MCHI −9.9 pts) and Latin America (ILF −10.2 pts) lag; China's gap has widened from −3.6 pts four weeks ago. Europe (hegemony score +2) and China (+2) sit in the 'not yet priced' quadrant. Two of the 10 hegemony indicators read 'weakening' (dollar reserve status, alliance cohesion), unchanged from last week; the US 10-year yield (5.02%) is 0.33 pts below its 5.35% warning line and the dollar index (104.9) is well above its 97 line, so the market is not rushing to follow the verdict. SPY is −5.2% over 90 days in dollars but +3.5% in NZD, and +7.5% vs +15.2% over one year, so NZD weakness adds to the return as felt from New Zealand; India's 90-day lead narrowed from +11.6 to +10.6 pts versus last week.",
  "cands": {
   "INDA": {
-   "d": "2026-11-27",
-   "k": "외국인 11월 순매수 전환(Business Today)·GS 비중확대 상향 보도. 밸류에이션·금리 인상 우려 점검",
-   "k_en": "Foreign investors turned net buyers in November (Business Today); GS reportedly upgraded to overweight. Check valuation and rate-hike worries."
+   "d": "2026-12-04",
+   "k": "11월 외국인 순매수 사상 최대 1.53조 루피·유가 하락(Business Today). 대형주 편중 지적, 점검",
+   "k_en": "Record November foreign buying of ₹1.53 trillion and lower oil (Business Today). Inflows are concentrated in large caps; check."
   },
   "EPI": {
-   "d": "2026-11-27",
-   "k": "인도 지수와 같은 흐름(90일 +10.4%p). 인도 외국인 자금 유입 지속 여부 관찰",
-   "k_en": "Moves with the India index (+10.4 pts over 90 days). Watch whether foreign inflows to India continue."
+   "d": "2026-12-04",
+   "k": "인도 지수와 같은 흐름(90일 +9.3%p). 외국인 자금 유입이 이어지는지 관찰",
+   "k_en": "Moves with the India index (+9.3 pts over 90 days). Watch whether foreign inflows continue."
   },
   "EWL": {
-   "d": "2026-11-27",
-   "k": "90일 +6.2%p 앞섬. 이유를 확인한 뉴스는 없어 수치만 표시, 상승 후 진입 가격 점검",
-   "k_en": "Ahead by 6.2 pts over 90 days. No confirmed news explains it, so numbers only; check the entry price after the rise."
-  },
-  "EWH": {
-   "d": "2026-11-27",
-   "k": "90일 +2.8%p로 중국 본토보다 양호. 원인 미확인, 중국 기술주 흐름과 함께 관찰",
-   "k_en": "+2.8 pts over 90 days, better than mainland China. Cause unconfirmed; watch alongside China tech stocks."
-  },
-  "XLE": {
-   "d": "2026-11-27",
-   "k": "90일 +4.1%p 앞서나 미국 패권 점수 −1이라 관찰 단계. 유가 흐름 확인 필요",
-   "k_en": "Ahead by 4.1 pts over 90 days, but the US hegemony score is −1, so it stays at watch stage. Check oil prices."
+   "d": "2026-12-04",
+   "k": "90일 +6.0%p 앞섬. 이유를 확인한 뉴스는 없어 수치만 표시, 상승 후 가격 점검",
+   "k_en": "Ahead by 6.0 pts over 90 days. No confirmed news explains it, so numbers only; check the price after the rise."
   },
   "EWU": {
-   "d": "2026-11-27",
-   "k": "90일 +1.6%p. 거래대금이 120일 평균의 1.12배에 그쳐 자금 유입 확인 필요",
-   "k_en": "+1.6 pts over 90 days. Turnover is only 1.12x its 120-day average, so inflows need confirming."
+   "d": "2026-12-04",
+   "k": "90일 +3.3%p. 거래대금이 120일 평균의 1.04배라 자금 유입 확인 필요",
+   "k_en": "+3.3 pts over 90 days. Turnover is only 1.04x its 120-day average, so inflows need confirming."
   },
-  "EPOL": {
-   "d": "2026-11-27",
-   "k": "90일 −0.5%p로 상대수익 조건 근소 미달. 30일도 −1.5%p",
-   "k_en": "−0.5 pts over 90 days, just short of the relative-return condition. 30-day is also −1.5 pts."
+  "EWH": {
+   "d": "2026-12-04",
+   "k": "90일 +2.6%p로 본토(MCHI)보다 양호. 원인 미확인, 중국 기술주와 함께 관찰",
+   "k_en": "+2.6 pts over 90 days, better than mainland (MCHI). Cause unconfirmed; watch alongside China tech."
   },
-  "EWP": {
-   "d": "2026-11-27",
-   "k": "90일 −2.6%p이나 30일은 +7.0%p로 격차 축소 중. 지속 여부 점검",
-   "k_en": "−2.6 pts over 90 days, but +7.0 pts over 30 days as the gap narrows. Check whether it lasts."
+  "EWC": {
+   "d": "2026-12-04",
+   "k": "90일 +0.1%p로 사실상 같은 수준. 패권 레이더가 평가하지 않는 지역",
+   "k_en": "+0.1 pts over 90 days, essentially level. Not a region the hegemony radar scores."
   },
   "EWG": {
-   "d": "2026-11-27",
-   "k": "90일 −4.0%p, 30일 +2.6%p. 유럽 점수 하락(3→2)과 함께 관찰",
-   "k_en": "−4.0 pts over 90 days, +2.6 pts over 30 days. Watch alongside Europe's score drop (3→2)."
+   "d": "2026-12-04",
+   "k": "90일 −2.4%p, 30일 −1.8%p. 12/4 주간 유럽 상승은 산업·방산주가 이끌었다는 보도(로이터)",
+   "k_en": "−2.4 pts over 90 days, −1.8 pts over 30. Europe's weekly rise to Dec 4 was led by industrials and defence (Reuters)."
+  },
+  "EPOL": {
+   "d": "2026-12-04",
+   "k": "90일 −3.0%p로 상대수익 조건 미달. 원인 확인한 뉴스 없음",
+   "k_en": "−3.0 pts over 90 days, short of the relative-return condition. No confirmed news on cause."
+  },
+  "EWP": {
+   "d": "2026-12-04",
+   "k": "90일 −4.0%p이나 30일은 +1.5%p로 격차 축소 중. 지속 여부 점검",
+   "k_en": "−4.0 pts over 90 days, but +1.5 pts over 30 as the gap narrows. Check whether it lasts."
   },
   "EWI": {
-   "d": "2026-11-27",
-   "k": "90일 −5.2%p, 30일 +5.1%p로 반등 중이나 격차는 여전히 큼",
-   "k_en": "−5.2 pts over 90 days; rebounding at +5.1 pts over 30 days, but the gap is still large."
+   "d": "2026-12-04",
+   "k": "90일 −5.2%p, 30일 −0.6%p. 격차는 여전히 큼",
+   "k_en": "−5.2 pts over 90 days, −0.6 pts over 30. The gap is still large."
   },
   "MCHI": {
-   "d": "2026-11-27",
-   "k": "90일 −8.0%p(4주 전 −13.5%p). 격차 축소 중이나 원인 미확인, 추세 전환 여부 관찰",
-   "k_en": "−8.0 pts over 90 days (−13.5 four weeks ago). The gap is narrowing; cause unconfirmed. Watch for a trend change."
+   "d": "2026-12-04",
+   "k": "90일 −9.9%p(4주 전 −3.6%p)로 격차 확대. 12/4 상하이 −1.24%, 원인은 확인 못 함",
+   "k_en": "−9.9 pts over 90 days (−3.6 four weeks ago); gap widening. Shanghai fell 1.24% on Dec 4; cause unconfirmed."
   },
   "CQQQ": {
-   "d": "2026-11-27",
-   "k": "90일 −18.4%p로 중국 중 가장 약함. 30일도 −0.2%p라 반등 확인 안 됨",
-   "k_en": "−18.4 pts over 90 days, the weakest in China. 30-day is −0.2 pts, so no rebound is confirmed yet."
+   "d": "2026-12-04",
+   "k": "90일 −18.6%p로 중국 중 가장 약함. 12/4 선전종합 −3.03%, 원인 미확인",
+   "k_en": "−18.6 pts over 90 days, the weakest in China. Shenzhen Component fell 3.03% on Dec 4; cause unconfirmed."
   }
  },
  "regions": {
-  "us": "11/19 AI주 약세로 S&P 500이 6연속 하락, 최고점 대비 −8.2%(AP). 패권 점수 −1 유지.",
-  "eu": "점수 +2(지난주 +3). 90일 −1.3%p로 격차는 4주 전(−4.5%p)보다 줄었으나 원인 확인된 뉴스는 없음.",
-  "cn": "점수 +2, 90일 −8.0%p(4주 전 −13.5%p). 격차는 줄었고 모건스탠리 A주 심리지표는 11/11 기준 15%로 비관 구간입니다. 주가 변화의 직접 원인은 확인하지 못했습니다.",
-  "in": "11월 외국인 순매수 약 1.0조 루피로 6개월 순매도 후 전환(Business Today 11/19). 90일 +11.6%p로 앞서 있음.",
-  "la": "점수 −1(지난주 −2). 90일 −3.6%p(4주 전 −10.6%p)로 격차는 줄었으나 이유를 확인한 뉴스는 없음."
+  "us": "점수 −1 유지. 11월 고용 6천 명 감소 후에도 12/9 FOMC 25bp 인상 확률 약 95%(CME). 12/4 S&P 500 −1.47%(엔비디아 −7.8%).",
+  "eu": "점수 +2 유지. 90일 −0.5%p로 격차 소폭 축소. 12/4 STOXX 600 656.5, 주간 +2%·2주 +5%로 산업·방산주가 주도, 미국 AI 매도의 대안으로 분석(로이터).",
+  "cn": "점수 +2, 90일 −9.9%p(4주 전 −3.6%p)로 격차 확대. 12/4 상하이 −1.24%, 선전 −3.03%이나 보도에 원인은 없음.",
+  "in": "점수 +1, 90일 +10.6%p(4주 전 +5.7%p). 11월 외국인 순매수 사상 최대 1.53조 루피, 니프티 월간 +13%, 유가 하락·루피 강세(Business Today). 대형주 편중은 점검 대상.",
+  "la": "점수 −1, 90일 −10.2%p(4주 전 −2.5%p)로 격차 확대. 12/4 헤알 5.71(11/27 5.52), 이보베스파 4일 연속 하락. 원인 확인한 뉴스 없음."
+ },
+ "regions_en": {
+  "us": "Score stays at −1. Even after November payrolls fell 6,000, the Dec 9 FOMC hike (25 bp) is priced at about 95% (CME). S&P 500 −1.47% on Dec 4 (Nvidia −7.8%).",
+  "eu": "Score stays +2. The 90-day gap is −0.5 pts, slightly narrower. STOXX 600 closed at 656.5 on Dec 4, +2% on the week and +5% over two weeks, led by industrials and defence as an alternative to the US AI sell-off (Reuters).",
+  "cn": "Score +2, 90-day −9.9 pts (−3.6 four weeks ago); the gap widened. Shanghai −1.24% and Shenzhen −3.03% on Dec 4, but the report gives no cause.",
+  "in": "Score +1, 90-day +10.6 pts (+5.7 four weeks ago). Record November foreign net buying of ₹1.53 trillion, Nifty +13% in the month, lower oil and a stronger rupee (Business Today). Large-cap concentration is worth checking.",
+  "la": "Score −1, 90-day −10.2 pts (−2.5 four weeks ago); the gap widened. Real at 5.71 per dollar on Dec 4 (5.52 on 11/27), Ibovespa down four sessions in a row. No confirmed news on cause."
  },
  "sources": [
   {
-   "title": "FIIs pump over Rs 1 lakh crore into Indian equities in November (Business Today, 2026-11-19)",
-   "url": "https://www.businesstoday.in/markets/story/fiis-pump-over-rs1-lakh-crore-into-indian-equities-in-november-as-nifty-crosses-25500-568619-2026-11-19"
+   "title": "European stocks log second-straight weekly gain on AI rotation (Reuters via Devdiscourse, 2026-12-04)",
+   "url": "https://www.devdiscourse.com/article/international/4016818-european-stocks-log-second-straight-weekly-gain-on-ai-rotation"
   },
   {
-   "title": "Wall Street tumbles to its longest losing streak since 2024 (AP, 2026-11-19)",
-   "url": "https://www.ajc.com/news/2026/11/wall-street-tumbles-to-its-longest-losing-streak-since-2024-as-the-dow-drops-1100-points/"
+   "title": "FII record buying, rupee recovery, cooling oil (Business Today, 2026-11-30)",
+   "url": "https://www.businesstoday.in/markets/stocks/story/fii-record-buying-rupee-recovery-cooling-oil-has-india-finally-turned-the-corner-570300-2026-11-30"
   },
   {
-   "title": "Mainland China stock sentiment turns bearish again, Morgan Stanley indicator shows (SCMP, ~2026-11-12)",
-   "url": "https://www.scmp.com/business/markets/article/3374300/mainland-china-stock-sentiment-turns-bearish-again-morgan-stanley-indicator-shows"
+   "title": "Chinese stocks close lower (Xinhua via China Daily HK, 2026-12-04)",
+   "url": "https://www.chinadailyhk.com/article/643754"
+  },
+  {
+   "title": "A 94.6% hike probability sets the stage for the Fed and CPI (CME Group, 2026-12-04)",
+   "url": "https://www.cmegroup.com/videos/2026/12/04/a-94-6-hike-probability-sets-the-stage-for-the-fed-and-cpi-12-.html"
+  },
+  {
+   "title": "Wall Street ends mixed after US senators grill Nvidia CEO (Reuters via NST, 2026-12-04)",
+   "url": "https://www.nst.com.my/amp/business/corporate/2026/12/1591941/wall-street-ends-mixed-after-us-senators-grill-nvidia-ceo"
   }
- ],
- "summary_en": "Over 90 days, India (INDA) leads the US (SPY) by 11.6 pts and Europe (VGK) is nearly level at −1.3 pts, while China (MCHI −8.0 pts) and Latin America (ILF −3.6 pts) lag. Europe (hegemony score +2) and China (+2) sit in the 'not yet priced' quadrant, and China's gap to the US has narrowed from −13.5 pts four weeks ago to −8.0 pts. Two of the 10 hegemony indicators read 'weakening' (dollar reserve status, alliance cohesion), unchanged from last week; the US 10-year yield (4.94%) is 0.41 pts below its 5.35% warning line and the dollar index (~103.8) is well above its 97 line, so the market is not rushing to follow the verdict. SPY is −5.1% over 90 days in dollars but +3.3% in NZD, and +8.3% vs +11.4% over one year, so NZD weakness adds to the return as felt from New Zealand. Versus last week, Europe's score fell from 3 to 2 and India's 90-day lead shrank from +16.3 to +11.6 pts.",
- "regions_en": {
-  "us": "On 11/19 AI-stock weakness gave the S&P 500 six straight losses, 8.2% below its peak (AP). Hegemony score stays at −1.",
-  "eu": "Score +2 (+3 last week). The 90-day gap is −1.3 pts, narrower than four weeks ago (−4.5 pts), but no confirmed news explains it.",
-  "cn": "Score +2, 90-day −8.0 pts (−13.5 four weeks ago). The gap narrowed; Morgan Stanley's A-share sentiment gauge was 15% as of 11/11, in its bearish zone. The direct cause of the price move is unconfirmed.",
-  "in": "November foreign net buying of about ₹1.0 trillion after six months of net selling (Business Today 11/19). Ahead by 11.6 pts over 90 days.",
-  "la": "Score −1 (−2 last week). The 90-day gap is −3.6 pts (−10.6 four weeks ago); narrowed, but no confirmed news explains it."
- }
+ ]
 }
