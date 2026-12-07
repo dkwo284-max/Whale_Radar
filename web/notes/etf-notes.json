@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-07T11:09:48+13:00",
+ "generated_at": "2026-12-08T11:09:29+13:00",
  "as_of": {
   "us-us": "2026-12-04",
   "cn-us": "2026-12-04",
   "in-us": "2026-12-04",
-  "cn-local": "2026-12-04",
-  "in-local": "2026-12-04"
+  "cn-local": "2026-12-07",
+  "in-local": "2026-12-07"
  },
  "summary": {
   "us": "OpenAI 매출 부진 보도와 11월 고용 감소로 기술·AI 인프라주가 급락했고 비트코인은 약 10% 폭락한 반면 금광주는 올랐습니다.",
-  "cn": "창업판이 4.5% 급락하며 算力 하드웨어·기술 ETF가 약세, 백주와 은행 등 방어주만 올랐습니다.",
-  "in": "RBI가 기준금리를 50bp 인상한 뒤 은행·IT주가 반등했고, 은·금 ETF와 자동차·방산은 약세였습니다."
+  "cn": "AI 칩주 급락으로 기술주가 약세였고 백주·의료·필수소비재 등 방어주와 금 ETF만 올랐습니다.",
+  "in": "아시아 AI 약세 속 IT가 4.6% 급등해 지수를 이끌었고, 은행·부동산은 약세로 상승폭을 제한했습니다."
  },
  "summary_en": {
   "us": "Tech and AI-infrastructure ETFs sank on a report of OpenAI revenue shortfalls and a November jobs decline; bitcoin fell ~10% while gold miners rose.",
-  "cn": "ChiNext fell 4.5%, hitting computing-hardware and tech ETFs, while defensives such as baijiu and banks gained.",
-  "in": "Banks and IT rebounded after the RBI hiked rates by 50bp; silver, gold, auto and defence ETFs lagged."
+  "cn": "Tech fell as an AI-chip rout weighed; only defensives such as liquor, healthcare and staples, plus gold ETFs, rose.",
+  "in": "Nifty IT jumped 4.6% as a relative haven amid Asian AI weakness, while banks and realty capped gains."
  },
  "notes": {
   "XBCI": {
@@ -94,14 +94,14 @@
    "k_en": "Profit-taking after a sharp run-up; wary of tighter US curbs on China"
   },
   "518880.SS": {
-   "d": "2026-12-03",
-   "k": "금 가격 반등에 금 ETF 강세",
-   "k_en": "Gold ETF rose as gold prices rebounded"
+   "d": "2026-12-07",
+   "k": "아시아장 초반 금값 강세(11/18 이후 고점)에 금 ETF 상승",
+   "k_en": "Gold ETF rose as bullion hit its highest since Nov 18 in early Asia"
   },
   "2840.HK": {
-   "d": "2026-12-03",
-   "k": "금 가격 반등에 금 ETF 강세",
-   "k_en": "Gold ETF rose as gold prices rebounded"
+   "d": "2026-12-07",
+   "k": "아시아장 초반 금값 강세(11/18 이후 고점)에 금 ETF 상승",
+   "k_en": "Gold ETF rose as bullion hit its highest since Nov 18 in early Asia"
   },
   "512100.SS": {
    "d": "2026-12-03",
@@ -119,14 +119,14 @@
    "k_en": "Healthcare edged up with no clear news"
   },
   "PSUBNKBEES.NS": {
-   "d": "2026-12-04",
-   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
-   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
+   "d": "2026-12-07",
+   "k": "뚜렷한 개별 뉴스 없이 은행주 약보합",
+   "k_en": "Little changed with banks; no specific news found"
   },
   "BANKBEES.NS": {
-   "d": "2026-12-04",
-   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
-   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
+   "d": "2026-12-07",
+   "k": "코탁마힌드라 등 은행주 약세, 금리 인상 부담 지속",
+   "k_en": "Banks slipped led by Kotak; RBI hike worries lingered"
   },
   "SETFNIFBK.NS": {
    "d": "2026-12-04",
@@ -139,24 +139,24 @@
    "k_en": "Metals fell with the weak Indian market"
   },
   "ITBEES.NS": {
-   "d": "2026-12-04",
-   "k": "니프티 IT +1.9%, 루피 약세 수혜 거론",
-   "k_en": "Nifty IT +1.9%, helped by a weaker rupee"
+   "d": "2026-12-07",
+   "k": "아시아 AI 약세 속 인도 IT가 상대 피난처로 부각, IT지수 +4.6%",
+   "k_en": "Nifty IT +4.6% as India IT drew haven bids amid Asian AI selloff"
   },
   "SILVERBEES.NS": {
-   "d": "2026-12-04",
-   "k": "은 ETF 급락, 뚜렷한 원인 뉴스는 확인 못함",
-   "k_en": "Silver ETF fell sharply; no clear driver found"
+   "d": "2026-12-07",
+   "k": "뚜렷한 원인 뉴스 미확인, 은·금 ETF 동반 상승",
+   "k_en": "Silver ETF rose with gold; no clear driver found"
   },
   "GOLDBEES.NS": {
-   "d": "2026-12-04",
-   "k": "금 ETF 하락, 뚜렷한 원인 뉴스는 확인 못함",
-   "k_en": "Gold ETF slipped; no clear driver found"
+   "d": "2026-12-07",
+   "k": "금 ETF 상승, 아시아장 초반 금값 강세 반영",
+   "k_en": "Gold ETF rose, tracking early-Asia bullion strength"
   },
   "PVTBANIETF.NS": {
-   "d": "2026-12-04",
-   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
-   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
+   "d": "2026-12-07",
+   "k": "코탁마힌드라 등 은행주 약세, 지수 상승 제한",
+   "k_en": "Private banks lagged, led by Kotak Mahindra"
   },
   "MODEFENCE.NS": {
    "d": "2026-12-04",
@@ -229,9 +229,9 @@
    "k_en": "Rose with strong computing-power and AI themes"
   },
   "512690.SS": {
-   "d": "2026-12-04",
-   "k": "백주 업종 강세, 일부 종목 상한가",
-   "k_en": "Baijiu rallied, with some stocks hitting the daily limit"
+   "d": "2026-12-07",
+   "k": "방어주 순환매 속 백주 강세, 뚜렷한 개별 뉴스는 미확인",
+   "k_en": "Liquor rallied in defensive rotation; no specific news found"
   },
   "588000.SS": {
    "d": "2026-12-02",
@@ -264,14 +264,14 @@
    "k_en": "HS Tech -1.3% on US-China chip tension and AI jitters"
   },
   "HEALTHIETF.NS": {
-   "d": "2026-12-03",
-   "k": "니프티 파마 +0.9%, 맥스헬스·닥터레디스 강세",
-   "k_en": "Nifty Pharma +0.9%; Max Healthcare, Dr Reddy's firmer"
+   "d": "2026-12-07",
+   "k": "제약주 강세(닥터레디스 등)에 헬스케어 상승",
+   "k_en": "Healthcare rose on pharma strength led by Dr Reddy's"
   },
   "PHARMABEES.NS": {
-   "d": "2026-12-03",
-   "k": "니프티 파마 +0.9%, 약세장 속 제약주 선방",
-   "k_en": "Nifty Pharma +0.9%, pharma held up in weak market"
+   "d": "2026-12-07",
+   "k": "제약주 강세(닥터레디스 등), 의약 지수 1%대 상승",
+   "k_en": "Pharma index gained over 1%; Dr Reddy's among top gainers"
   },
   "LOWVOLIETF.NS": {
    "d": "2026-12-03",
@@ -299,124 +299,19 @@
    "k_en": "Sensex -1% on US yields and RBI hike fears"
   },
   "CPSEETF.NS": {
-   "d": "2026-12-04",
-   "k": "국영기업주 약세, 에너지 업종 -0.6%와 동조",
-   "k_en": "PSU stocks dipped with the energy sector (-0.6%)"
-  },
-  "SIL": {
-   "d": "2026-11-25",
-   "k": "금·은 선물 강세 속 은 관련 광산주 동반 상승",
-   "k_en": "Silver miners rose alongside stronger gold and silver futures"
-  },
-  "SLVR": {
-   "d": "2026-11-27",
-   "k": "은 선물 +9% 급등에 은 광산주 동반 급등",
-   "k_en": "Silver miners surged with silver futures up ~9%"
-  },
-  "SILJ": {
-   "d": "2026-11-27",
-   "k": "은 선물 +9% 급등에 주니어 은 광산주 강세",
-   "k_en": "Junior silver miners rose with silver futures up ~9%"
-  },
-  "GDXJ": {
-   "d": "2026-11-25",
-   "k": "금값 상승 속 중소형 금광주 강세",
-   "k_en": "Small/mid gold miners firmed as gold rose"
-  },
-  "CEFS": {
-   "d": "2026-11-25",
-   "k": "뚜렷한 뉴스 확인 안 됨, 헤지형 CEF 전략 급락",
-   "k_en": "No specific news found; hedged CEF strategy fell sharply"
-  },
-  "NVDY": {
-   "d": "2026-11-25",
-   "k": "엔비디아 -3.9% 약세 영향, 옵션인컴 ETF 하락",
-   "k_en": "Option-income ETF fell on Nvidia's ~3.9% drop"
-  },
-  "NVII": {
-   "d": "2026-11-25",
-   "k": "엔비디아 -3.9% 약세 영향으로 하락",
-   "k_en": "Fell on Nvidia's ~3.9% drop"
-  },
-  "2828.HK": {
-   "d": "2026-11-26",
-   "k": "전일 급락 후 반등, H주 전반 상승",
-   "k_en": "Rebounded after prior-day drop; H-shares broadly higher"
-  },
-  "513050.SS": {
-   "d": "2026-11-26",
-   "k": "전일 급락 후 반등, 해외상장 중국 인터넷주 강세",
-   "k_en": "Rebounded after prior-day drop; US-listed China internet stocks firmer"
-  },
-  "159920.SZ": {
-   "d": "2026-11-26",
-   "k": "전일 급락 후 반등, 항셍지수 동반 상승",
-   "k_en": "Rebounded after prior-day drop with the Hang Seng"
-  },
-  "2800.HK": {
-   "d": "2026-11-26",
-   "k": "전일 급락 후 반등, 항셍지수 동반 상승",
-   "k_en": "Rebounded after prior-day drop with the Hang Seng"
-  },
-  "515030.SS": {
-   "d": "2026-11-26",
-   "k": "신에너지차 포함 성장·기술 테마 전반 급락",
-   "k_en": "Growth/tech themes incl. new-energy vehicles fell broadly"
-  },
-  "NIFTYIETF.NS": {
-   "d": "2026-11-27",
-   "k": "Nifty 50 -1.1%, IT·자동차 약세와 이익실현",
-   "k_en": "Nifty 50 fell ~1.1% on IT and auto weakness and profit-taking"
-  },
-  "NIFTYBEES.NS": {
-   "d": "2026-11-27",
-   "k": "Nifty 50 -1.1%, IT·자동차 약세와 이익실현",
-   "k_en": "Nifty 50 fell ~1.1% on IT and auto weakness and profit-taking"
+   "d": "2026-12-07",
+   "k": "뚜렷한 개별 뉴스 없이 보합",
+   "k_en": "Flat with no specific news found"
   },
   "3147.HK": {
    "d": "2026-12-04",
    "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
    "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
   },
-  "159865.SZ": {
-   "d": "2026-11-26",
-   "k": "뚜렷한 개별 뉴스 없이 양돈 업종 약세",
-   "k_en": "Hog sector weak with no specific news"
-  },
   "510880.SS": {
    "d": "2026-11-30",
    "k": "기술주 급등장에서 배당주 소외, 개별 뉴스 미확인",
    "k_en": "Dividend stocks lagged in tech-led rally; no news found"
-  },
-  "INDA": {
-   "d": "2026-11-27",
-   "k": "Nifty 50 -1.1%, IT·민간은행 약세 영향",
-   "k_en": "Fell with Nifty 50 (-1.1%) on IT and private-bank weakness"
-  },
-  "CNYA": {
-   "d": "2026-11-27",
-   "k": "상하이 +3.7%, 중국 본토 증시 2년 만의 최대 상승",
-   "k_en": "Shanghai +3.7%, mainland stocks' biggest gain in two years"
-  },
-  "3033.HK": {
-   "d": "2026-11-27",
-   "k": "A주 기술주 급반등 분위기 속 상승, 개별 뉴스 미확인",
-   "k_en": "Rose with the A-share tech rebound; no specific news"
-  },
-  "GOVZ": {
-   "d": "2026-11-27",
-   "k": "12월 Fed 인상 전망 속 30년물 금리 상승으로 하락",
-   "k_en": "Fell as 30-year yield rose on December Fed hike expectations"
-  },
-  "KTEC": {
-   "d": "2026-11-27",
-   "k": "항셍테크지수 6%대 급등에 동반 상승",
-   "k_en": "Rose as Hang Seng Tech jumped over 6%"
-  },
-  "TAIL": {
-   "d": "2026-11-27",
-   "k": "주식 급반등으로 변동성 헤지 상품 하락(VIX -15%대)",
-   "k_en": "Volatility hedge fell as stocks rebounded (VIX -15%)"
   },
   "159611.SZ": {
    "d": "2026-11-30",
@@ -428,20 +323,10 @@
    "k": "RBI 결정 앞두고 센섹스 -263p, 美 상장 인도 ETF 약세",
    "k_en": "US-listed India ETF fell as Sensex dropped before RBI decision"
   },
-  "LYTE": {
-   "d": "2026-11-27",
-   "k": "광학·포토닉스주 급등(Coherent +14%, Lumentum +8%) 따라 상승",
-   "k_en": "Photonics rallied (Coherent +14%, Lumentum +8%)"
-  },
   "AMDW": {
    "d": "2026-12-03",
    "k": "AMD 단일종목 상품, 기초주 연동 상승(원인 뉴스 미확인)",
    "k_en": "Single-stock AMD product; tracked underlying (cause unconfirmed)"
-  },
-  "2801.HK": {
-   "d": "2026-11-25",
-   "k": "항셍테크 -2.6% 등 홍콩 증시 약세 동반",
-   "k_en": "Weak with Hong Kong stocks (Hang Seng Tech -2.6%)"
   },
   "512800.SS": {
    "d": "2026-12-04",
@@ -449,24 +334,14 @@
    "k_en": "Banks edged up as a defensive play in a falling market"
   },
   "159928.SZ": {
-   "d": "2026-12-04",
-   "k": "백주 등 방어 소비주가 하락장에 역행 상승",
-   "k_en": "Defensive consumer names, led by baijiu, rose against the market"
+   "d": "2026-12-07",
+   "k": "방어주 순환매 속 필수소비재 강세",
+   "k_en": "Consumer staples rose in a defensive rotation"
   },
   "511260.SS": {
    "d": "2026-12-04",
    "k": "국채 보합, 위험회피 속 안정",
    "k_en": "Govt bonds flat amid risk-off"
-  },
-  "EDV": {
-   "d": "2026-11-27",
-   "k": "장기 국채금리 상승(30년물 5.3%대)에 장기채 가격 하락",
-   "k_en": "Long Treasuries fell as 30-year yield hit 5.3%"
-  },
-  "ZROZ": {
-   "d": "2026-11-27",
-   "k": "장기 국채금리 상승에 제로쿠폰 장기채 약세",
-   "k_en": "Zero-coupon long bonds weak as long yields rose"
   },
   "159915.SZ": {
    "d": "2026-12-04",
@@ -599,9 +474,9 @@
    "k_en": "Robotics fell on profit-taking after recent surge"
   },
   "159949.SZ": {
-   "d": "2026-12-04",
-   "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
-   "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
+   "d": "2026-12-07",
+   "k": "AI 칩주 급락 여파로 창업판 기술주 약세",
+   "k_en": "ChiNext tech fell as the AI-chip rout weighed"
   },
   "EPI": {
    "d": "2026-12-03",
@@ -627,6 +502,16 @@
    "d": "2026-12-04",
    "k": "홍콩 대표지수 소폭 상승, 개별 뉴스 미확인",
    "k_en": "Hong Kong index edged up; no specific news confirmed"
+  },
+  "512170.SS": {
+   "d": "2026-12-07",
+   "k": "칩주 급락 속 방어주 선호로 의료 강세",
+   "k_en": "Healthcare rose as investors rotated to defensives from chips"
+  },
+  "512660.SS": {
+   "d": "2026-12-07",
+   "k": "뚜렷한 개별 뉴스 없이 군수 업종 약세",
+   "k_en": "Defense fell with no clear stock-specific news"
   }
  },
  "sources": [
@@ -645,6 +530,18 @@
   {
    "title": "Bitcoin plunges as quantum security fears shake crypto (Khaleej Times)",
    "url": "https://www.khaleejtimes.com/business/bitcoin-plunges-10-as-quantum-security-fears-shake-crypto"
+  },
+  {
+   "title": "China (Shanghai) Markets Closing Report, Dec 7 2026",
+   "url": "https://thelibraryestate.com/china-shanghai-markets-closing-report-ai-chip-rout-weighed-on-technology-shares-dec-7-2026/"
+  },
+  {
+   "title": "Market close report Dec 7 2026: Nifty, Sensex (HDFC Sky)",
+   "url": "https://hdfcsky.com/news/market-close-report-today-december-7-2026-nifty-sensex-extend-gains-as-asia-slide-inspires-it"
+  },
+  {
+   "title": "Daily Precious Metals Market Report Dec 7 2026 (USAGOLD)",
+   "url": "https://www.usagold.com/daily-precious-metals-market-report-december-7-2026/"
   }
  ]
 }
