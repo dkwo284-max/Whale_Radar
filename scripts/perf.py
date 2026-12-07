@@ -308,6 +308,29 @@ def download(tickers: list[str], start: str) -> dict[str, Series]:
     return out
 
 
+def since_filing(per: dict[str, list[dict]], tickers: dict[str, str | None], px: dict[str, "Series"], today: str) -> dict:
+    """대가별 최신 분기(분기말·공시일)와, 그 분기 상위 종목의 분기말·공시일·지금 종가. 화면에서 '공시 후 +x%'로 쓴다."""
+    inv, need = {}, {}
+    for iid, qs in per.items():
+        if not qs:
+            continue
+        q = qs[-1]
+        inv[iid] = {"period": q["period"], "filed": q["filed"]}
+        for c in sorted(q["h"], key=lambda c: q["h"][c]["v"], reverse=True)[:TOP_N]:
+            t = tickers.get(c)
+            if t:
+                need.setdefault(t, set()).update((q["period"], q["filed"]))
+    out_px = {}
+    for t, days in sorted(need.items()):
+        se = px.get(t)
+        if not se or not se.p:
+            continue
+        at = {d: round(v, 4) for d in sorted(days) if (v := se.at(d)) is not None}
+        if at:
+            out_px[t] = {"now": round(se.p[-1], 4), "at": at}
+    return {"as_of": today, "inv": inv, "px": out_px}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
@@ -355,6 +378,10 @@ def main(argv: list[str] | None = None) -> int:
         mine = {i["id"] for i in out["investors"]}
         out["investors"] += [i for i in old.get("investors", []) if i["id"] not in mine]
     write_json(DATA / "performance.json", out)
+    try:  # 공시 지연 보정: 최신 13F 종목의 '분기말 → 공시일 → 지금' 주가 (13F 는 분기말 보유를 약 45일 뒤 공시)
+        write_json(DATA / "since-filing.json", since_filing(per, tickers, px, today))
+    except Exception as e:  # noqa: BLE001
+        log.warning("since-filing failed: %s", e)
     log.info("performance: %d investors, as of %s", len(out["investors"]), today)
     if not args.only:  # 대가 조합(하이브리드) 전략 시뮬레이션 — 같은 13F·시세로 계산
         try:

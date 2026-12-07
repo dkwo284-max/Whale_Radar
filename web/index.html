@@ -74,6 +74,8 @@
 .fl-ev li { display: grid; grid-template-columns: 46px 1fr; gap: 6px; } .fl-ev small { color: var(--muted); }
 .fl-ev a { color: inherit; }
 @media (max-width: 420px) { .fl-cons { grid-template-columns: 1fr; } .fl-styles { grid-template-columns: 1fr; } }
+.mine-b{font-size:.7rem;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--accent,#2563eb) 14%,transparent);margin:0 4px}
+.sf{display:inline-block;margin-top:2px} .sf-note{font-size:.76rem;margin:8px 2px 0}
 </style>
 <style>
 /* Layout: 폰 우선 단일 컬럼 — 상단 고정 바(검색), 하단 탭바, 종목은 바텀시트. 결론(브리핑) → 근거(차트·목록) 순서 */
@@ -1060,7 +1062,7 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
       </div>
     </div>
     <section id="watch-hold-sec">
-      <h2>관심 종목</h2>
+      <h2>관심·보유 종목</h2>
       <p class="sub">최신 13F 기준으로 누가 사고 팔았나. 누르면 상세가 열립니다.</p>
       <div class="list" id="watch-hold"></div>
     </section>
@@ -2051,10 +2053,26 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
   }
 
   /* ---------- 관심 ---------- */
+  // 공시 지연 보정 데이터(주 1회 갱신): 분기말·공시일·지금 종가
+  let SF = null, sfReq = null;
+  const ensureSF = () => { if (!sfReq) sfReq = fetch("data/since-filing.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null).then((d) => { SF = d; if (d && D && current() === "watch") renderWatch(); }); return sfReq; };
+  /** 이 종목의 '분기말 이후 · 공시일 이후' 주가 변화 (보유 대가들의 가장 최근 공시 기준) */
+  function sfLine(t) {
+    const x = SF && SF.px && SF.px[t];
+    if (!x) return "";
+    const hs = (T[t] ? T[t].holders : []).map((h) => SF.inv[h.inv.id]).filter(Boolean).sort((a, b) => b.filed.localeCompare(a.filed));
+    const q = hs[0]; if (!q) return "";
+    const pc = (a) => (a ? `${x.now / a >= 1 ? "+" : ""}${((x.now / a - 1) * 100).toFixed(1)}%` : "—");
+    const md = (d) => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
+    const rf = x.at[q.filed] ? x.now / x.at[q.filed] - 1 : null;
+    return `<br><small class="sf">📅 분기말(${md(q.period)}) 이후 <b>${pc(x.at[q.period])}</b> · 공시(${md(q.filed)}) 이후 <b class="${rf == null ? "" : rf >= 0 ? "b" : "s"}">${pc(x.at[q.filed])}</b> <span class="muted">(${md(SF.as_of)} 종가)</span></small>`;
+  }
+  /** My Hub 프로필의 보유 종목 (같은 주소라 이 기기 저장소를 함께 씀) */
+  const myHold = () => { try { return ((JSON.parse(store.get("hub.profile") || "{}") || {}).tickers || []).filter(isTicker); } catch (e) { return []; } };
   function renderWatch() {
-    ensureStrat();
+    ensureStrat(); ensureSF();
     {
-      const tks = watch.terms.filter(isTicker), pick = S && S.recommend && S.recommend.pick, port = pick ? (S.bases.follow.now.portfolios[pick] || []) : [];
+      const tks = [...new Set([...myHold(), ...watch.terms.filter(isTicker)])], pick = S && S.recommend && S.recommend.pick, port = pick ? (S.bases.follow.now.portfolios[pick] || []) : [];
       const inP = tks.map((t) => port.find((h) => h.t === t)).filter(Boolean);
       const buys = tks.filter((t) => T[t] && T[t].holders.some((h) => h.p.signal === "BUY")).length, sells = tks.filter((t) => T[t] && T[t].holders.some((h) => h.p.signal === "SELL")).length;
       tabLine("watch-line", tks.length || watch.investors.length ? [`⭐ 관심 종목 ${tks.length}개 · 관심 투자자 ${watch.investors.length}명`,
@@ -2067,7 +2085,8 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
       `<span class="tag">${isTicker(t) ? `<b class="tk">${esc(t)}</b>` : esc(t)}<button type="button" data-unwatch="${esc(t)}" aria-label="${esc(t)} 삭제">×</button></span>`).join("")
       || `<span class="muted" style="font-size:.84rem">아직 없어요. 예: NVDA, OXY, AI, 금리</span>`;
 
-    const tickers = watch.terms.filter(isTicker);
+    const mine = myHold();
+    const tickers = [...new Set([...mine, ...watch.terms.filter(isTicker)])];
     const kw = watch.terms.filter((t) => !isTicker(t)).map((t) => t.toLowerCase());
     $("#watch-hold-sec").hidden = !tickers.length;
     $("#watch-hold").innerHTML = tickers.map((t) => {
@@ -2075,15 +2094,15 @@ details.ovfold[open] > summary::after { content: " 접기 ▴"; }
       const acts = o ? o.holders : [];
       const b = acts.filter((h) => h.p.signal === "BUY").length, s = acts.filter((h) => h.p.signal === "SELL").length;
       return `<div class="item" data-ticker="${esc(t)}" role="button" tabindex="0">${av(t)}
-        <div class="l1"><span class="tk">${esc(t)}</span><span class="name">${esc(o?.issuer || "")}</span></div>
+        <div class="l1"><span class="tk">${esc(t)}</span>${mine.includes(t) ? `<span class="mine-b" title="My Hub 프로필의 보유 종목">💼 보유</span>` : ""}<span class="name">${esc(o?.issuer || "")}</span></div>
         <div class="r">${acts.length ? `<small><span class="b">매수 ${b}</span> · <span class="s">매도 ${s}</span></small>` : ""}</div>
         <div class="l2">${acts.length ? `보유 투자자 ${acts.length}명` : "추적 중인 투자자의 상위 보유종목에 없음"}${o?.news.length ? ` · 뉴스 언급 ${o.news.length}건` : ""}${(() => {
           // 누가 샀나·팔았나 (이번 분기 13F, 금액 큰 순 최대 3명)
           const nm = (arr) => arr.sort((x, y) => Math.abs(y.p.flow || 0) - Math.abs(x.p.flow || 0)).slice(0, 3).map((h) => `${esc(h.inv.name)}(${esc(h.p.label)})`).join(", ");
           const by = acts.filter((h) => h.p.signal === "BUY" && !h.inv.stale), sl = acts.filter((h) => h.p.signal === "SELL" && !h.inv.stale);
           return (by.length ? `<br><span class="b">산 대가</span> ${nm(by)}${by.length > 3 ? ` 외 ${by.length - 3}명` : ""}` : "") + (sl.length ? `<br><span class="s">판 대가</span> ${nm(sl)}${sl.length > 3 ? ` 외 ${sl.length - 3}명` : ""}` : "");
-        })()}</div></div>`;
-    }).join("");
+        })()}${acts.length ? sfLine(t) : ""}</div></div>`;
+    }).join("") + (tickers.length ? `<p class="muted sf-note">13F 는 분기말 보유를 약 45일 뒤에 공시해요. '공시 이후'가 대가를 따라 산 사람이 실제로 얻은 변화에 가까워요.${mine.length ? " 💼 = My Hub 프로필의 보유 종목." : ""}</p>` : "");
 
     if (!watch.investors.length && !watch.terms.length) {
       $("#watch-feed").innerHTML = `<div class="list"><div class="empty">관심 투자자나 종목을 추가하면 관련 공시와 뉴스가 여기에 모입니다.</div></div>`;
