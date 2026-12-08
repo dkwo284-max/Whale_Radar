@@ -1,38 +1,23 @@
 {
- "generated_at": "2026-12-08T11:09:29+13:00",
+ "generated_at": "2026-12-09T09:00:00+13:00",
  "as_of": {
-  "us-us": "2026-12-04",
-  "cn-us": "2026-12-04",
-  "in-us": "2026-12-04",
-  "cn-local": "2026-12-07",
-  "in-local": "2026-12-07"
+  "us-us": "2026-12-07",
+  "cn-us": "2026-12-07",
+  "in-us": "2026-12-07",
+  "cn-local": "2026-12-08",
+  "in-local": "2026-12-08"
  },
  "summary": {
-  "us": "OpenAI 매출 부진 보도와 11월 고용 감소로 기술·AI 인프라주가 급락했고 비트코인은 약 10% 폭락한 반면 금광주는 올랐습니다.",
-  "cn": "AI 칩주 급락으로 기술주가 약세였고 백주·의료·필수소비재 등 방어주와 금 ETF만 올랐습니다.",
-  "in": "아시아 AI 약세 속 IT가 4.6% 급등해 지수를 이끌었고, 은행·부동산은 약세로 상승폭을 제한했습니다."
+  "us": "크립토 약세 속 XRP는 반등했고, AI·양자 보안 우려로 사이버보안 ETF 강세가 이어졌습니다. 테슬라 옵션형 ETF는 급락했습니다.",
+  "cn": "뚜렷한 단일 재료는 확인되지 않았고 비철금속·방산·석탄이 올랐으며 창업판·기술주는 약세였습니다.",
+  "in": "IT 업종이 반등했고 금·은 ETF가 올랐습니다. 은행·제약 등 나머지는 보합권이었습니다."
  },
  "summary_en": {
-  "us": "Tech and AI-infrastructure ETFs sank on a report of OpenAI revenue shortfalls and a November jobs decline; bitcoin fell ~10% while gold miners rose.",
-  "cn": "Tech fell as an AI-chip rout weighed; only defensives such as liquor, healthcare and staples, plus gold ETFs, rose.",
-  "in": "Nifty IT jumped 4.6% as a relative haven amid Asian AI weakness, while banks and realty capped gains."
+  "us": "XRP rebounded within a weak crypto market, and cybersecurity ETFs stayed strong on AI/quantum-security worries; Tesla option-income ETFs dropped sharply.",
+  "cn": "No single catalyst confirmed; nonferrous metals, defense and coal rose while ChiNext and tech funds lagged.",
+  "in": "IT rebounded and gold/silver ETFs rose; banks, pharma and most others were roughly flat."
  },
  "notes": {
-  "XBCI": {
-   "d": "2026-12-04",
-   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
-   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
-  },
-  "XRPZ": {
-   "d": "2026-12-04",
-   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
-   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
-  },
-  "XRPC": {
-   "d": "2026-12-04",
-   "k": "비트코인 약 10% 급락, 양자컴퓨팅 보안 우려 확산",
-   "k_en": "Bitcoin fell ~10% on quantum-computing security fears"
-  },
   "NCLD": {
    "d": "2026-12-04",
    "k": "OpenAI 매출 부진 보도에 AI 인프라주 급락",
@@ -53,11 +38,6 @@
    "k": "금 현물 +1.4% 반등에 금광주 강세",
    "k_en": "Gold miners rose as spot gold gained 1.4%"
   },
-  "GDMN": {
-   "d": "2026-12-04",
-   "k": "금 현물 +1.4% 반등에 금광주 강세",
-   "k_en": "Gold miners rose as spot gold gained 1.4%"
-  },
   "GDX": {
    "d": "2026-12-04",
    "k": "금 현물 +1.4% 반등에 금광주 강세",
@@ -68,17 +48,7 @@
    "k": "증시 급락 속 시장중립·저베타 전략 상대 강세",
    "k_en": "Market-neutral, low-beta strategy held up as stocks sold off"
   },
-  "CNXT": {
-   "d": "2026-12-04",
-   "k": "창업판 급락 영향으로 중국 기술주 ETF 약세",
-   "k_en": "Fell with the ChiNext tech selloff"
-  },
   "CQQQ": {
-   "d": "2026-12-04",
-   "k": "미국 기술주 급락 여파로 미 상장 중국 기술주 약세",
-   "k_en": "US-listed China tech fell with the US tech selloff"
-  },
-  "KSTR": {
    "d": "2026-12-04",
    "k": "미국 기술주 급락 여파로 미 상장 중국 기술주 약세",
    "k_en": "US-listed China tech fell with the US tech selloff"
@@ -98,65 +68,20 @@
    "k": "아시아장 초반 금값 강세(11/18 이후 고점)에 금 ETF 상승",
    "k_en": "Gold ETF rose as bullion hit its highest since Nov 18 in early Asia"
   },
-  "2840.HK": {
-   "d": "2026-12-07",
-   "k": "아시아장 초반 금값 강세(11/18 이후 고점)에 금 ETF 상승",
-   "k_en": "Gold ETF rose as bullion hit its highest since Nov 18 in early Asia"
-  },
   "512100.SS": {
    "d": "2026-12-03",
    "k": "뚜렷한 개별 뉴스 없이 중소형주 소폭 상승",
    "k_en": "Small caps edged up with no clear specific news"
-  },
-  "512400.SS": {
-   "d": "2026-12-04",
-   "k": "비철금속 업종 하락, 뚜렷한 개별 뉴스 미확인",
-   "k_en": "Nonferrous metals fell; no specific news confirmed"
   },
   "512010.SS": {
    "d": "2026-12-04",
    "k": "뚜렷한 뉴스 없이 의약 업종 소폭 강세",
    "k_en": "Healthcare edged up with no clear news"
   },
-  "PSUBNKBEES.NS": {
-   "d": "2026-12-07",
-   "k": "뚜렷한 개별 뉴스 없이 은행주 약보합",
-   "k_en": "Little changed with banks; no specific news found"
-  },
-  "BANKBEES.NS": {
-   "d": "2026-12-07",
-   "k": "코탁마힌드라 등 은행주 약세, 금리 인상 부담 지속",
-   "k_en": "Banks slipped led by Kotak; RBI hike worries lingered"
-  },
-  "SETFNIFBK.NS": {
-   "d": "2026-12-04",
-   "k": "RBI 50bp 인상 후 반등, 국영은행 지수 +1.95%",
-   "k_en": "Banks rebounded after RBI 50bp hike; PSU bank index +1.95%"
-  },
   "METALIETF.NS": {
    "d": "2026-12-03",
    "k": "증시 약세 속 금속 업종 하락",
    "k_en": "Metals fell with the weak Indian market"
-  },
-  "ITBEES.NS": {
-   "d": "2026-12-07",
-   "k": "아시아 AI 약세 속 인도 IT가 상대 피난처로 부각, IT지수 +4.6%",
-   "k_en": "Nifty IT +4.6% as India IT drew haven bids amid Asian AI selloff"
-  },
-  "SILVERBEES.NS": {
-   "d": "2026-12-07",
-   "k": "뚜렷한 원인 뉴스 미확인, 은·금 ETF 동반 상승",
-   "k_en": "Silver ETF rose with gold; no clear driver found"
-  },
-  "GOLDBEES.NS": {
-   "d": "2026-12-07",
-   "k": "금 ETF 상승, 아시아장 초반 금값 강세 반영",
-   "k_en": "Gold ETF rose, tracking early-Asia bullion strength"
-  },
-  "PVTBANIETF.NS": {
-   "d": "2026-12-07",
-   "k": "코탁마힌드라 등 은행주 약세, 지수 상승 제한",
-   "k_en": "Private banks lagged, led by Kotak Mahindra"
   },
   "MODEFENCE.NS": {
    "d": "2026-12-04",
@@ -168,45 +93,15 @@
    "k": "뚜렷한 뉴스 없이 필수소비재 방어주 강세",
    "k_en": "Staples rose with no clear specific news"
   },
-  "BUG": {
-   "d": "2026-12-03",
-   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
-   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
-  },
-  "WCBR": {
-   "d": "2026-12-03",
-   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
-   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
-  },
-  "HACK": {
-   "d": "2026-12-03",
-   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
-   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
-  },
-  "IHAK": {
-   "d": "2026-12-03",
-   "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
-   "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
-  },
   "CIBR": {
    "d": "2026-12-03",
    "k": "NSA 양자내성암호 전환 권고에 빅테크 지지, 사이버보안주 급등",
    "k_en": "Cyber stocks surged after NSA post-quantum guidance backed by big tech"
   },
-  "PDBC": {
-   "d": "2026-12-03",
-   "k": "연말 분배락 영향 가능성(미확인), 유가도 약세",
-   "k_en": "Possible year-end distribution effect (unconfirmed); oil also weaker"
-  },
   "MSTW": {
    "d": "2026-12-03",
    "k": "비트코인 급락에 MSTR -15%대 동반 급락",
    "k_en": "Fell with MSTR (-15%) as bitcoin plunged"
-  },
-  "MSTY": {
-   "d": "2026-12-03",
-   "k": "MSTR 급락·비트코인 하락에 동반 약세",
-   "k_en": "Fell as MSTR and bitcoin tumbled"
   },
   "MSBT": {
    "d": "2026-12-03",
@@ -263,16 +158,6 @@
    "k": "미중 칩 긴장·AI 불안에 항셍테크 -1.3%",
    "k_en": "HS Tech -1.3% on US-China chip tension and AI jitters"
   },
-  "HEALTHIETF.NS": {
-   "d": "2026-12-07",
-   "k": "제약주 강세(닥터레디스 등)에 헬스케어 상승",
-   "k_en": "Healthcare rose on pharma strength led by Dr Reddy's"
-  },
-  "PHARMABEES.NS": {
-   "d": "2026-12-07",
-   "k": "제약주 강세(닥터레디스 등), 의약 지수 1%대 상승",
-   "k_en": "Pharma index gained over 1%; Dr Reddy's among top gainers"
-  },
   "LOWVOLIETF.NS": {
    "d": "2026-12-03",
    "k": "약세장 속 방어적 성격으로 소폭 상승",
@@ -298,11 +183,6 @@
    "k": "센섹스 -1%, 美 금리·RBI 인상 우려로 하락",
    "k_en": "Sensex -1% on US yields and RBI hike fears"
   },
-  "CPSEETF.NS": {
-   "d": "2026-12-07",
-   "k": "뚜렷한 개별 뉴스 없이 보합",
-   "k_en": "Flat with no specific news found"
-  },
   "3147.HK": {
    "d": "2026-12-04",
    "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
@@ -327,11 +207,6 @@
    "d": "2026-12-03",
    "k": "AMD 단일종목 상품, 기초주 연동 상승(원인 뉴스 미확인)",
    "k_en": "Single-stock AMD product; tracked underlying (cause unconfirmed)"
-  },
-  "512800.SS": {
-   "d": "2026-12-04",
-   "k": "은행주가 하락장 속 방어적으로 상승",
-   "k_en": "Banks edged up as a defensive play in a falling market"
   },
   "159928.SZ": {
    "d": "2026-12-07",
@@ -383,11 +258,6 @@
    "k": "코인베이스 연계 ETF 약세, 크립토 관련주 부진",
    "k_en": "Coinbase-linked ETF fell as crypto-related shares lagged"
   },
-  "GLNK": {
-   "d": "2026-11-30",
-   "k": "WLFI 토큰 급락 등 크립토 약세 속 하락",
-   "k_en": "Fell as crypto weakened; WLFI token plunged over weekend"
-  },
   "ALPHA.NS": {
    "d": "2026-12-01",
    "k": "뚜렷한 개별 뉴스 확인 안 됨, 알파 종목군 상승",
@@ -397,11 +267,6 @@
    "d": "2026-12-01",
    "k": "미드캡 -0.4% 속 보합, 뚜렷한 뉴스 없음",
    "k_en": "Flat as midcaps slipped; no specific news"
-  },
-  "AUTOBEES.NS": {
-   "d": "2026-12-04",
-   "k": "금리 인상에 따른 대출 부담 우려로 자동차주 -0.6%",
-   "k_en": "Autos fell 0.6% on higher borrowing-cost worries"
   },
   "PALL": {
    "d": "2026-12-02",
@@ -428,20 +293,10 @@
    "k": "기술주 매도 속 헬스케어 쪽으로 순환매",
    "k_en": "Healthcare caught a bid as money rotated out of tech"
   },
-  "NRR": {
-   "d": "2026-12-02",
-   "k": "뚜렷한 개별 뉴스 확인 안 됨, 변동성 큰 종목",
-   "k_en": "No specific news found; a volatile name"
-  },
   "BITA": {
    "d": "2026-12-02",
    "k": "비트코인 약세에 연동돼 하락",
    "k_en": "Slipped alongside weaker bitcoin"
-  },
-  "HYPG": {
-   "d": "2026-12-02",
-   "k": "크립토 약세 속 하락, 개별 뉴스 미확인",
-   "k_en": "Fell with crypto; no specific news found"
   },
   "512200.SS": {
    "d": "2026-12-01",
@@ -452,11 +307,6 @@
    "d": "2026-12-01",
    "k": "뚜렷한 개별 뉴스 없이 고배당 선호 속 상승",
    "k_en": "Rose on defensive dividend demand; no specific news"
-  },
-  "515220.SS": {
-   "d": "2026-12-01",
-   "k": "뚜렷한 개별 뉴스 없이 석탄 업종 상승",
-   "k_en": "Coal sector gained with no specific news found"
   },
   "512980.SS": {
    "d": "2026-12-01",
@@ -472,11 +322,6 @@
    "d": "2026-12-01",
    "k": "로봇주 약세, 직전 급등 후 차익실현",
    "k_en": "Robotics fell on profit-taking after recent surge"
-  },
-  "159949.SZ": {
-   "d": "2026-12-07",
-   "k": "AI 칩주 급락 여파로 창업판 기술주 약세",
-   "k_en": "ChiNext tech fell as the AI-chip rout weighed"
   },
   "EPI": {
    "d": "2026-12-03",
@@ -508,40 +353,219 @@
    "k": "칩주 급락 속 방어주 선호로 의료 강세",
    "k_en": "Healthcare rose as investors rotated to defensives from chips"
   },
-  "512660.SS": {
+  "CONY": {
    "d": "2026-12-07",
-   "k": "뚜렷한 개별 뉴스 없이 군수 업종 약세",
-   "k_en": "Defense fell with no clear stock-specific news"
+   "k": "코인 관련주 반등과 함께 옵션인컴 ETF 상승",
+   "k_en": "Rose with a rebound in Coinbase-linked shares (option-income ETF)"
+  },
+  "XRP": {
+   "d": "2026-12-07",
+   "k": "지난주 급락 뒤 XRP 가격 반등세",
+   "k_en": "XRP rebounded after last week's sharp selloff"
+  },
+  "GXRP": {
+   "d": "2026-12-07",
+   "k": "지난주 급락 뒤 XRP 가격 반등세",
+   "k_en": "XRP rebounded after last week's sharp selloff"
+  },
+  "XRPC": {
+   "d": "2026-12-07",
+   "k": "지난주 급락 뒤 XRP 가격 반등세",
+   "k_en": "XRP rebounded after last week's sharp selloff"
+  },
+  "XRPZ": {
+   "d": "2026-12-07",
+   "k": "지난주 급락 뒤 XRP 가격 반등세",
+   "k_en": "XRP rebounded after last week's sharp selloff"
+  },
+  "TSLW": {
+   "d": "2026-12-07",
+   "k": "테슬라 약세 반영, 옵션인컴형이라 낙폭 확대",
+   "k_en": "Tesla weakness, magnified by its option-income structure"
+  },
+  "NRR": {
+   "d": "2026-12-07",
+   "k": "뚜렷한 개별 뉴스 없이 큰 폭 하락",
+   "k_en": "Sharp drop with no clear company-specific news found"
+  },
+  "TSLY": {
+   "d": "2026-12-07",
+   "k": "테슬라 약세 반영, 옵션인컴형이라 낙폭 확대",
+   "k_en": "Tesla weakness, magnified by its option-income structure"
+  },
+  "GLNK": {
+   "d": "2026-12-07",
+   "k": "크립토 약세 지속 속 체인링크 신탁 하락",
+   "k_en": "Chainlink trust fell as crypto weakness persisted"
+  },
+  "HYPG": {
+   "d": "2026-12-07",
+   "k": "크립토 약세 지속 속 하이퍼리퀴드 신탁 하락",
+   "k_en": "Hyperliquid trust fell as crypto weakness persisted"
+  },
+  "IHAK": {
+   "d": "2026-12-07",
+   "k": "AI·양자 보안 우려로 사이버보안주 강세 지속",
+   "k_en": "Cybersecurity stocks stayed strong on AI/quantum-security concerns"
+  },
+  "BUG": {
+   "d": "2026-12-07",
+   "k": "AI·양자 보안 우려로 사이버보안주 강세 지속",
+   "k_en": "Cybersecurity stocks stayed strong on AI/quantum-security concerns"
+  },
+  "GDMN": {
+   "d": "2026-12-07",
+   "k": "금 가격 강세에 따른 금 관련 ETF 상승",
+   "k_en": "Gold-linked ETF rose with higher gold prices"
+  },
+  "XBCI": {
+   "d": "2026-12-07",
+   "k": "비트코인 급락의 영향으로 레버리지형 비트코인 ETF 하락",
+   "k_en": "Boosted bitcoin ETF fell with the bitcoin selloff"
+  },
+  "PDBC": {
+   "d": "2026-12-07",
+   "k": "뚜렷한 개별 뉴스 없이 원자재 지수 약세",
+   "k_en": "Commodity index weakness; no clear specific driver found"
+  },
+  "MSTY": {
+   "d": "2026-12-07",
+   "k": "비트코인·MSTR 급락 여파로 옵션인컴 ETF 하락",
+   "k_en": "Option-income ETF fell with the bitcoin/MSTR selloff"
+  },
+  "WCBR": {
+   "d": "2026-12-07",
+   "k": "사이버보안주 강세 지속",
+   "k_en": "Cybersecurity stocks stayed strong"
+  },
+  "HACK": {
+   "d": "2026-12-07",
+   "k": "사이버보안주 강세 지속",
+   "k_en": "Cybersecurity stocks stayed strong"
+  },
+  "BITO": {
+   "d": "2026-12-07",
+   "k": "비트코인 급락 여파로 하락",
+   "k_en": "Fell with the bitcoin selloff"
+  },
+  "3188.HK": {
+   "d": "2026-12-08",
+   "k": "하루 17%대 급등, 원인 미확인(데이터 확인 필요)",
+   "k_en": "Up ~17% in a day; cause unconfirmed (data needs checking)"
+  },
+  "512400.SS": {
+   "d": "2026-12-08",
+   "k": "뚜렷한 개별 뉴스 없이 비철금속 업종 강세",
+   "k_en": "Nonferrous metals rose; no clear specific news found"
+  },
+  "512660.SS": {
+   "d": "2026-12-08",
+   "k": "뚜렷한 개별 뉴스 없이 방산 업종 강세",
+   "k_en": "Defense stocks rose; no clear specific news found"
+  },
+  "515220.SS": {
+   "d": "2026-12-08",
+   "k": "뚜렷한 개별 뉴스 없이 석탄 업종 강세",
+   "k_en": "Coal stocks rose; no clear specific news found"
+  },
+  "2840.HK": {
+   "d": "2026-12-08",
+   "k": "금값 강세 흐름에 금 ETF 상승",
+   "k_en": "Gold ETF rose as gold prices stayed firm"
+  },
+  "KSTR": {
+   "d": "2026-12-07",
+   "k": "중국 기술주 약세, 최근 한 주 낙폭 이어짐",
+   "k_en": "China tech weakness extended last week's decline"
+  },
+  "CNXT": {
+   "d": "2026-12-07",
+   "k": "창업판 성장주 약세 지속",
+   "k_en": "ChiNext growth stocks kept sliding"
+  },
+  "159949.SZ": {
+   "d": "2026-12-08",
+   "k": "창업판 성장주 약세 지속",
+   "k_en": "ChiNext growth stocks kept sliding"
+  },
+  "512800.SS": {
+   "d": "2026-12-08",
+   "k": "뚜렷한 개별 뉴스 없이 은행주 약세",
+   "k_en": "Bank stocks dipped; no clear specific news found"
+  },
+  "CNYA": {
+   "d": "2026-12-07",
+   "k": "A주 전반 소폭 약세",
+   "k_en": "A-shares slipped modestly"
+  },
+  "ITBEES.NS": {
+   "d": "2026-12-08",
+   "k": "직전 약세 뒤 IT주 반등",
+   "k_en": "IT stocks rebounded after earlier weakness"
+  },
+  "SILVERBEES.NS": {
+   "d": "2026-12-08",
+   "k": "은 가격 상승 반영",
+   "k_en": "Tracked higher silver prices"
+  },
+  "GOLDBEES.NS": {
+   "d": "2026-12-08",
+   "k": "금 가격 상승 반영",
+   "k_en": "Tracked higher gold prices"
+  },
+  "SETFNIFBK.NS": {
+   "d": "2026-12-04",
+   "k": "은행주 강세(12/4 기준 최신값)",
+   "k_en": "Banks firmed (latest value is Dec 4)"
+  },
+  "AUTOBEES.NS": {
+   "d": "2026-12-08",
+   "k": "자동차 업종 소폭 상승",
+   "k_en": "Auto sector edged higher"
+  },
+  "CPSEETF.NS": {
+   "d": "2026-12-08",
+   "k": "국영기업주 보합, 최근 한 주는 약세",
+   "k_en": "PSU stocks flat; weak over the past week"
+  },
+  "BANKBEES.NS": {
+   "d": "2026-12-08",
+   "k": "은행주 보합",
+   "k_en": "Bank stocks flat"
+  },
+  "PVTBANIETF.NS": {
+   "d": "2026-12-08",
+   "k": "민간은행주 보합",
+   "k_en": "Private banks flat"
+  },
+  "HEALTHIETF.NS": {
+   "d": "2026-12-08",
+   "k": "헬스케어 소폭 상승",
+   "k_en": "Healthcare edged up"
+  },
+  "PHARMABEES.NS": {
+   "d": "2026-12-08",
+   "k": "제약주 소폭 상승, 7일 기준 강세",
+   "k_en": "Pharma edged up; firm over seven days"
+  },
+  "PSUBNKBEES.NS": {
+   "d": "2026-12-08",
+   "k": "30일 기준 국영은행주 강세 지속",
+   "k_en": "PSU banks led the 30-day gains"
   }
  },
  "sources": [
   {
-   "title": "Stocks fall as OpenAI report revives payoff fears (Bloomberg via Swissinfo)",
-   "url": "https://www.swissinfo.ch/eng/stocks-fall-as-openai-report-revives-payoff-fears:-markets-wrap/92485213"
+   "title": "Cointelegraph – Crypto stocks plunge, cybersecurity shares rally on AI security fears",
+   "url": "https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears"
   },
   {
-   "title": "A股收评 2026-12-04 (同花顺)",
-   "url": "https://news.10jqka.com.cn/20261204/c682548004.shtml"
+   "title": "The Coin Republic – XRP price recovery in focus as Ripple puts quantum defenses on 2027 agenda",
+   "url": "https://www.thecoinrepublic.com/2026/12/04/xrp-price-recovery-in-focus-as-ripple-puts-quantum-defenses-on-2027-agenda/"
   },
   {
-   "title": "Closing Bell Dec 4: Sensex, Nifty snap 3-day losing streak (DSIJ)",
-   "url": "https://insights.dsij.in/hi/dsijarticledetail/closing-bell-sensex-nifty-50-snap-3-day-losing-streak-psu-banks-and-it-lead-rally-60789"
-  },
-  {
-   "title": "Bitcoin plunges as quantum security fears shake crypto (Khaleej Times)",
-   "url": "https://www.khaleejtimes.com/business/bitcoin-plunges-10-as-quantum-security-fears-shake-crypto"
-  },
-  {
-   "title": "China (Shanghai) Markets Closing Report, Dec 7 2026",
-   "url": "https://thelibraryestate.com/china-shanghai-markets-closing-report-ai-chip-rout-weighed-on-technology-shares-dec-7-2026/"
-  },
-  {
-   "title": "Market close report Dec 7 2026: Nifty, Sensex (HDFC Sky)",
-   "url": "https://hdfcsky.com/news/market-close-report-today-december-7-2026-nifty-sensex-extend-gains-as-asia-slide-inspires-it"
-  },
-  {
-   "title": "Daily Precious Metals Market Report Dec 7 2026 (USAGOLD)",
-   "url": "https://www.usagold.com/daily-precious-metals-market-report-december-7-2026/"
+   "title": "Kotak Neo – Closing Bell, 2 December 2026",
+   "url": "https://www.kotakneo.com/news/market-news/sensex-nifty-close-lower-for-second-day/"
   }
  ]
 }
