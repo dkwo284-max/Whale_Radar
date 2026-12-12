@@ -1,28 +1,23 @@
 {
- "generated_at": "2026-12-12T11:09:41+13:00",
+ "generated_at": "2026-12-13T11:09:46+13:00",
  "as_of": {
-  "us-us": "2026-12-10",
-  "cn-us": "2026-12-10",
-  "in-us": "2026-12-10",
+  "us-us": "2026-12-11",
+  "cn-us": "2026-12-11",
+  "in-us": "2026-12-11",
   "cn-local": "2026-12-11",
   "in-local": "2026-12-11"
  },
  "summary": {
-  "us": "연준 금리 인상 직후 S&P 500이 2.9% 급락하며 전 업종이 하락했고, 금·은 급락 여파로 금광 ETF가 크게 밀렸다. 천연가스는 LNG 수요로 급등했다.",
-  "cn": "미 기술주 급락과 엔비디아 약세로 반도체 ETF가 3%대 하락하고 금 ETF도 약세를 보였으나, 소비 부양 기대 속 소비 테마는 올랐다.",
-  "in": "브렌트유 하락과 은행·자동차주 매수로 센섹스가 765포인트 반등했다. 미 상장 인도 ETF는 미 증시 급락에 약세, 은 ETF는 하락했다."
+  "us": "AI 자금조달 우려로 급락한 전일 뒤 반도체가 4% 반등해 나스닥이 올랐고, 유가는 중동 긴장 완화 기대에 6% 급락했다.",
+  "cn": "AI 인프라 자금조달 우려로 본토 반도체·클라우드 ETF가 3%대 하락하고 금 ETF도 약세, 미 상장 중국 ETF는 반등했다.",
+  "in": "유가 급락 속 은행·자동차주 매수로 센섹스가 765포인트 반등했고, 연준 인상 우려에 금·은 ETF는 하락했다."
  },
  "summary_en": {
-  "us": "The S&P 500 fell 2.9% a day after the Fed's rate hike, with every sector lower; gold and silver slumps hit gold-miner ETFs. Natural gas jumped on LNG demand.",
-  "cn": "Chip ETFs fell over 3% after the US tech selloff and Nvidia's drop, and gold ETFs slid, while consumption themes rose on stimulus hopes.",
-  "in": "Sensex rebounded ~765 points on lower Brent crude and bank and auto buying. US-listed India ETFs fell with Wall Street, and silver ETFs dropped."
+  "us": "Chips rebounded 4% after a sharp AI-financing-driven drop, lifting the Nasdaq, while oil fell 6% on Middle East de-escalation hopes.",
+  "cn": "Mainland chip and cloud ETFs fell 3%+ on renewed AI infrastructure financing worries and gold ETFs slipped, while US-listed China ETFs rebounded.",
+  "in": "With oil sharply lower, bank and auto buying lifted the Sensex 765 points; gold and silver ETFs fell on Fed rate-hike fears."
  },
  "notes": {
-  "NCLD": {
-   "d": "2026-12-04",
-   "k": "OpenAI 매출 부진 보도에 AI 인프라주 급락",
-   "k_en": "AI infrastructure names sank on report of OpenAI revenue miss"
-  },
   "NVDW": {
    "d": "2026-12-04",
    "k": "OpenAI 매출 부진 보도 속 AI 반도체주 약세 연동",
@@ -37,11 +32,6 @@
    "d": "2026-12-04",
    "k": "금 현물 +1.4% 반등에 금광주 강세",
    "k_en": "Gold miners rose as spot gold gained 1.4%"
-  },
-  "CQQQ": {
-   "d": "2026-12-04",
-   "k": "미국 기술주 급락 여파로 미 상장 중국 기술주 약세",
-   "k_en": "US-listed China tech fell with the US tech selloff"
   },
   "512100.SS": {
    "d": "2026-12-03",
@@ -58,11 +48,6 @@
    "k": "비트코인 급락에 현물 ETF 동반 하락",
    "k_en": "Spot bitcoin product fell with bitcoin's drop"
   },
-  "516510.SS": {
-   "d": "2026-12-02",
-   "k": "STAR 50 강세 속 컴퓨팅 파워 테마 급등",
-   "k_en": "Surged with the computing-power theme as STAR board rallied"
-  },
   "515070.SS": {
    "d": "2026-12-02",
    "k": "컴퓨팅 파워·AI 테마 강세 동조",
@@ -72,11 +57,6 @@
    "d": "2026-12-02",
    "k": "컴퓨팅 파워·AI 테마 강세 동조",
    "k_en": "Rose with strong computing-power and AI themes"
-  },
-  "KWEB": {
-   "d": "2026-12-03",
-   "k": "미중 칩 마찰·부양책 불확실 속 중국 ADR 약세(개별 뉴스 미확인)",
-   "k_en": "China ADRs fell on US-China chip friction, stimulus doubts (no specific news)"
   },
   "3067.HK": {
    "d": "2026-12-02",
@@ -98,11 +78,6 @@
    "k": "센섹스 -1%, 美 금리·RBI 인상 우려로 하락",
    "k_en": "Sensex -1% on US yields and RBI hike fears"
   },
-  "510880.SS": {
-   "d": "2026-11-30",
-   "k": "기술주 급등장에서 배당주 소외, 개별 뉴스 미확인",
-   "k_en": "Dividend stocks lagged in tech-led rally; no news found"
-  },
   "511260.SS": {
    "d": "2026-12-04",
    "k": "국채 보합, 위험회피 속 안정",
@@ -112,36 +87,6 @@
    "d": "2026-12-04",
    "k": "창업판 -4.5%, 算力 하드웨어주 급락 주도",
    "k_en": "ChiNext fell 4.5% led by computing-hardware stocks"
-  },
-  "EGGY": {
-   "d": "2026-11-30",
-   "k": "뚜렷한 개별 뉴스 확인 안 됨, 소형 인컴 ETF 급등",
-   "k_en": "No specific news found; small income ETF jumped"
-  },
-  "GOOW": {
-   "d": "2026-11-30",
-   "k": "알파벳 추종 위클리페이 ETF, 기술주 반등 속 급등",
-   "k_en": "Alphabet-linked WeeklyPay ETF jumped in tech rebound"
-  },
-  "DRAM": {
-   "d": "2026-11-30",
-   "k": "SK하이닉스·마이크론 급등 등 메모리 반등 가속",
-   "k_en": "Memory rebound extended as SK Hynix, Micron surged"
-  },
-  "DISK": {
-   "d": "2026-11-30",
-   "k": "메모리·스토리지주 반등 따라 동반 급등",
-   "k_en": "Rose with the memory and storage stock rebound"
-  },
-  "LAZR": {
-   "d": "2026-11-30",
-   "k": "AI 반도체 반등 속 광학·포토닉스주 강세",
-   "k_en": "Photonics names rose in the AI-chip rebound"
-  },
-  "COIW": {
-   "d": "2026-11-30",
-   "k": "코인베이스 연계 ETF 약세, 크립토 관련주 부진",
-   "k_en": "Coinbase-linked ETF fell as crypto-related shares lagged"
   },
   "MOM100.NS": {
    "d": "2026-12-01",
@@ -343,16 +288,6 @@
    "k": "뚜렷한 뉴스 없이 의약 업종 약세",
    "k_en": "Pharma weakness with no clear single catalyst"
   },
-  "ALPHA.NS": {
-   "d": "2026-12-09",
-   "k": "뚜렷한 뉴스 없이 중소형·모멘텀주 강세",
-   "k_en": "Momentum and mid-cap names firmer, no clear news"
-  },
-  "GOLDBEES.NS": {
-   "d": "2026-12-09",
-   "k": "Fed 결정 앞두고 귀금속 약세",
-   "k_en": "Gold weak ahead of the Fed decision"
-  },
   "FMCGIETF.NS": {
    "d": "2026-12-09",
    "k": "뚜렷한 뉴스 없이 FMCG 약세",
@@ -433,11 +368,6 @@
    "k": "뚜렷한 뉴스 없이 소폭 하락",
    "k_en": "Slight dip with no clear news"
   },
-  "FXI": {
-   "d": "2026-12-09",
-   "k": "뚜렷한 개별 뉴스 없이 대형주 소폭 약세",
-   "k_en": "Large caps slipped slightly with no clear news"
-  },
   "FLCH": {
    "d": "2026-12-09",
    "k": "뚜렷한 개별 뉴스 없이 소폭 약세",
@@ -447,11 +377,6 @@
    "d": "2026-12-10",
    "k": "금 가격 소폭 약세에 연동",
    "k_en": "Eased slightly with gold"
-  },
-  "CNXT": {
-   "d": "2026-12-09",
-   "k": "뚜렷한 뉴스 없이 소폭 하락",
-   "k_en": "Slight dip with no clear news"
   },
   "PSUBNKBEES.NS": {
    "d": "2026-12-10",
@@ -472,16 +397,6 @@
    "d": "2026-12-09",
    "k": "시장 약세 속 은행지수 보합",
    "k_en": "Bank index flat in a weak market"
-  },
-  "ITBEES.NS": {
-   "d": "2026-12-10",
-   "k": "연준 인상·매파 발언에 IT주 매도",
-   "k_en": "IT sold off on Fed hike, hawkish comments"
-  },
-  "METALIETF.NS": {
-   "d": "2026-12-10",
-   "k": "JSW스틸·힌달코 약세로 금속 하락",
-   "k_en": "Metals fell on JSW Steel, Hindalco declines"
   },
   "MID150BEES.NS": {
    "d": "2026-12-10",
@@ -533,11 +448,6 @@
    "k": "금·은 급락과 달러 강세에 중소 금광주 급락",
    "k_en": "Junior gold miners plunged with gold, silver and a firmer dollar"
   },
-  "AMDW": {
-   "d": "2026-12-10",
-   "k": "기술주 급락 속 AMD 단일종목 레버리지형 하락",
-   "k_en": "Single-stock AMD fund fell in the tech selloff"
-  },
   "GDMN": {
    "d": "2026-12-10",
    "k": "금·은 급락에 금광주 전략 펀드 동반 급락",
@@ -568,40 +478,10 @@
    "k": "뚜렷한 개별 뉴스 없이 전력 업종 소폭 상승",
    "k_en": "Power utilities edged up; no clear specific news"
   },
-  "588000.SS": {
-   "d": "2026-12-11",
-   "k": "미 기술주 급락과 반도체 약세 여파로 STAR 50 하락",
-   "k_en": "STAR 50 fell with chip weakness after US tech drop"
-  },
-  "518880.SS": {
-   "d": "2026-12-11",
-   "k": "금 현물 4% 급락(3,700달러 하회)에 금 ETF 하락",
-   "k_en": "Gold ETF fell as spot gold dropped ~4% below $3,700"
-  },
   "EWH": {
    "d": "2026-12-10",
    "k": "미 증시 급락 여파로 미 상장 홍콩 ETF 하락",
    "k_en": "US-listed HK ETF fell with the US market selloff"
-  },
-  "512760.SS": {
-   "d": "2026-12-11",
-   "k": "엔비디아 -5%대 영향에 반도체 급락(SMIC -6%)",
-   "k_en": "Chips slid after Nvidia's 5% drop (SMIC -6%)"
-  },
-  "159995.SZ": {
-   "d": "2026-12-11",
-   "k": "엔비디아 급락·선행 급등 후 차익 매물에 반도체 하락",
-   "k_en": "Chips fell on Nvidia slump and profit-taking after rally"
-  },
-  "AUTOBEES.NS": {
-   "d": "2026-12-11",
-   "k": "브렌트유 4.5% 하락 등 유가 안정에 자동차주 강세",
-   "k_en": "Autos rose as Brent fell ~4.5% to a 3-month low"
-  },
-  "PVTBANIETF.NS": {
-   "d": "2026-12-11",
-   "k": "은행주 매수세로 시장 반등을 주도",
-   "k_en": "Private banks led the market rebound on buying"
   },
   "CONSUMBEES.NS": {
    "d": "2026-12-11",
@@ -618,52 +498,190 @@
    "k": "은행주 매수세로 센섹스 765포인트 반등 견인",
    "k_en": "Banks helped lift Sensex ~765 pts"
   },
-  "INDY": {
-   "d": "2026-12-10",
-   "k": "미 증시·기술주 급락 여파로 미 상장 인도 ETF 하락",
-   "k_en": "US-listed India ETF fell with the US selloff"
-  },
-  "INDA": {
-   "d": "2026-12-10",
-   "k": "미 증시 급락 여파로 미 상장 인도 ETF 하락",
-   "k_en": "US-listed India ETF fell with the US selloff"
-  },
   "EPI": {
    "d": "2026-12-10",
    "k": "미 증시 급락 여파로 미 상장 인도 ETF 하락",
    "k_en": "US-listed India ETF fell with the US selloff"
   },
+  "SOXQ": {
+   "d": "2026-12-11",
+   "k": "전일 4.7% 급락 뒤 반도체 반등, 브로드컴 급등",
+   "k_en": "Chips rebounded after Thursday's 4.7% drop; Broadcom surged"
+  },
+  "LYTE": {
+   "d": "2026-12-11",
+   "k": "반도체·AI 하드웨어 반등에 동반 상승",
+   "k_en": "Rose with the rebound in chips and AI hardware"
+  },
+  "HUMN": {
+   "d": "2026-12-11",
+   "k": "기술주 반등 속 AI·로봇 테마 동반 상승",
+   "k_en": "AI/robotics theme rose with the tech rebound"
+  },
+  "AMDW": {
+   "d": "2026-12-11",
+   "k": "반도체 반등 따라 AMD 연동 상승",
+   "k_en": "Rose as AMD tracked the chip rebound"
+  },
+  "SOXX": {
+   "d": "2026-12-11",
+   "k": "필라델피아 반도체지수 4.2% 반등",
+   "k_en": "PHLX Semiconductor index rebounded 4.2%"
+  },
+  "BWET": {
+   "d": "2026-12-11",
+   "k": "유가 6% 급락·중동 긴장 완화 기대에 급락",
+   "k_en": "Plunged as oil fell 6% on Mideast de-escalation hopes"
+  },
+  "ZCSH": {
+   "d": "2026-12-11",
+   "k": "뚜렷한 개별 뉴스 없이 크립토 약세 속 하락",
+   "k_en": "Fell with weak crypto, no clear specific news"
+  },
+  "NCLD": {
+   "d": "2026-12-11",
+   "k": "AI 인프라 자금조달 우려 재부각에 하락",
+   "k_en": "Fell as AI infrastructure financing worries resurfaced"
+  },
+  "WGMI": {
+   "d": "2026-12-11",
+   "k": "채굴 수익성 사상 최저 우려에 채굴주 급락",
+   "k_en": "Miners sold off on record-low mining revenue concerns"
+  },
+  "NUDG": {
+   "d": "2026-12-11",
+   "k": "뚜렷한 개별 뉴스 없이 하락",
+   "k_en": "Declined with no clear specific news"
+  },
+  "KWEB": {
+   "d": "2026-12-11",
+   "k": "홍콩 테크지수 상승, 메이퇀 등 인터넷주 강세",
+   "k_en": "HK tech index rose; Meituan and other internet names gained"
+  },
+  "CQQQ": {
+   "d": "2026-12-11",
+   "k": "미 기술주 반등 속 중국 기술주 ETF 상승",
+   "k_en": "China tech ETF rose amid the US tech rebound"
+  },
+  "FXI": {
+   "d": "2026-12-11",
+   "k": "미 증시 반등 속 중국 대형주 ETF 상승",
+   "k_en": "China large-cap ETF rose amid the US rebound"
+  },
+  "CNXT": {
+   "d": "2026-12-11",
+   "k": "미 기술주 반등 속 차이넥스트 ETF 상승",
+   "k_en": "ChiNext ETF rose amid the US tech rebound"
+  },
+  "MCHI": {
+   "d": "2026-12-11",
+   "k": "미 증시 반등 속 중국 대표지수 ETF 상승",
+   "k_en": "China benchmark ETF rose amid the US rebound"
+  },
+  "159995.SZ": {
+   "d": "2026-12-11",
+   "k": "미 AI 자금조달 우려 재부각, 반도체지수 4%대 하락",
+   "k_en": "Chip index fell over 4% as US AI financing worries resurfaced"
+  },
+  "512760.SS": {
+   "d": "2026-12-11",
+   "k": "AI 자금조달 우려에 반도체주 동반 약세",
+   "k_en": "Chip stocks fell on AI financing worries"
+  },
+  "518880.SS": {
+   "d": "2026-12-11",
+   "k": "연준 인상 우려에 금값 하락, 금 ETF 약세",
+   "k_en": "Gold ETF fell as gold slid on Fed hike fears"
+  },
+  "588000.SS": {
+   "d": "2026-12-11",
+   "k": "AI 우려에 STAR50 3%대 하락, 부양 기대 약화",
+   "k_en": "STAR50 fell 3%+ on AI worries; stimulus hopes faded"
+  },
+  "516510.SS": {
+   "d": "2026-12-11",
+   "k": "AI 인프라 자금조달 우려에 클라우드주 하락",
+   "k_en": "Cloud names fell on AI infrastructure financing worries"
+  },
+  "INDY": {
+   "d": "2026-12-11",
+   "k": "유가 급락·은행·자동차 매수에 센섹스 765p 반등",
+   "k_en": "Sensex rebounded 765 pts on oil drop and bank/auto buying"
+  },
   "FLIN": {
-   "d": "2026-12-10",
-   "k": "미 증시 급락 여파로 미 상장 인도 ETF 하락",
-   "k_en": "US-listed India ETF fell with the US selloff"
+   "d": "2026-12-11",
+   "k": "유가 급락·금융주 강세에 인도 증시 반등",
+   "k_en": "India rebounded on oil drop and strong financials"
+  },
+  "AUTOBEES.NS": {
+   "d": "2026-12-11",
+   "k": "유가 급락 수혜 기대에 자동차주 상승",
+   "k_en": "Auto stocks rose on the sharp fall in crude"
+  },
+  "INDA": {
+   "d": "2026-12-11",
+   "k": "인도 증시 반등에 대표지수 ETF 상승",
+   "k_en": "Benchmark India ETF rose with the market rebound"
+  },
+  "PVTBANIETF.NS": {
+   "d": "2026-12-11",
+   "k": "민간은행 매수세, 액시스·코탁 2%대 상승",
+   "k_en": "Private banks gained; Axis, Kotak up 2%+"
   },
   "SILVERBEES.NS": {
    "d": "2026-12-11",
-   "k": "은 현물 8%대 급락에 인도 은 ETF 하락",
-   "k_en": "India silver ETF fell as spot silver dropped over 8%"
+   "k": "연준 인상 우려·달러 강세에 은값 급락",
+   "k_en": "Silver slid on Fed hike fears and a stronger dollar"
+  },
+  "GOLDBEES.NS": {
+   "d": "2026-12-11",
+   "k": "연준 인상 우려·달러 강세에 금값 하락",
+   "k_en": "Gold fell on Fed hike fears and a stronger dollar"
+  },
+  "ALPHA.NS": {
+   "d": "2026-12-11",
+   "k": "IT 등 일부 업종 약세에 알파 50 하락",
+   "k_en": "Alpha 50 fell with weakness in IT and select sectors"
+  },
+  "ITBEES.NS": {
+   "d": "2026-12-11",
+   "k": "IT 대형주 약세 지속, 인포시스 1.6% 하락",
+   "k_en": "IT stayed weak; Infosys fell 1.6%"
+  },
+  "METALIETF.NS": {
+   "d": "2026-12-11",
+   "k": "금속 업종 하락 마감, 뚜렷한 개별 뉴스 없음",
+   "k_en": "Metals closed lower, no clear specific news"
   }
  },
  "sources": [
   {
-   "title": "Portfolio Terminal: Stock Market Close Dec 10, 2026",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-10-2026"
+   "title": "Stocks close mixed: chips jump 4.2%, oil sinks 6% (Company Chronicle)",
+   "url": "https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026"
   },
   {
-   "title": "Rio Times: Gold falls 3.2% and silver 8.6% as dollar jumps",
-   "url": "https://www.riotimesonline.com/gold-silver-precious-metals-thursday-december-10-2026/"
+   "title": "China blue-chips head for weekly loss as AI jitters hit tech (Business Recorder)",
+   "url": "https://www.brecorder.com/news/40453153/china-blue-chips-head-for-weekly-loss-as-ai-jitters-hit-tech"
   },
   {
-   "title": "BOE Report: US natgas prices hit 10-month high as LNG flows, demand rise",
-   "url": "https://boereport.com/2026/12/10/us-natgas-prices-hit-10-month-high-as-lng-flows-demand-rise/"
+   "title": "Hong Kong Stocks Close (Dec 11) (Longbridge)",
+   "url": "https://longbridge.com/en/news/308452582"
   },
   {
-   "title": "HDFC Sky: Market close Dec 11, 2026 - Sensex, Nifty recovery",
+   "title": "Sensex Rallies 760 Points, Nifty Reclaims 25,900 (HDFC Sky)",
    "url": "https://hdfcsky.com/news/market-close-report-today-december-11-2026-sensex-nifty-stage-strong-recovery-amid-ai-rotation-oil-slide"
   },
   {
-   "title": "Longbridge: A-Share Market Close (Dec 11)",
-   "url": "https://longbridge.com/en/news/308443315"
+   "title": "Gold, silver slide sharply on fears of further US rate hikes (Business Standard)",
+   "url": "https://www.business-standard.com/markets/commodities/gold-silver-slide-sharply-on-fears-of-further-us-interest-rate-hikes-126121100331_1.html"
+  },
+  {
+   "title": "Oil prices sink as Iran war hopes rise (Boston Report)",
+   "url": "https://thebostonreport.com/2026/12/11/oil-prices-fall-iran-hopes-iea-cuts-2027-supply-forecast"
+  },
+  {
+   "title": "Bitcoin miners face revenue squeeze as hashprice falls (The Block)",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729"
   }
  ]
 }
