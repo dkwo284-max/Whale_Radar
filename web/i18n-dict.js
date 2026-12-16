@@ -1056,6 +1056,15 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "TCI Fund Management · 집중 투자": "TCI Fund Management · concentrated",
 "집중 투자": "concentrated",
 "Gardner Russo & Quinn · 가치투자": "Gardner Russo & Quinn · value",
-"워런 버핏이 2026년 12월 1일 별세했어요. 버크셔의 13F 는 같은 명의로 계속 나오고, 2025년까지의 성적은 버핏 시절 기록이에요.": "Warren Buffett died on 1 December 2026. Berkshire's 13F continues under the same filer, and performance through 2025 is from the Buffett era."
+"워런 버핏이 2026년 12월 1일 별세했어요. 버크셔의 13F 는 같은 명의로 계속 나오고, 2025년까지의 성적은 버핏 시절 기록이에요.": "Warren Buffett died on 1 December 2026. Berkshire's 13F continues under the same filer, and performance through 2025 is from the Buffett era.",
+"섹터 비중 변화": "Sector weight change",
+"섹터 비중은 지난 분기와 거의 같아요.": "Sector weights are almost unchanged from last quarter.",
+"가장 크게 늘어난 섹터:": "Biggest increase:",
+"가장 크게 줄어든 섹터:": "Biggest decrease:",
+"섹터별 비중 변화, 지난 분기 대비": "Sector weight change vs last quarter",
+"비중 변화에는 사고판 것뿐 아니라 그 사이 주가 변동도 함께 들어 있어요.": "Weight changes include price moves as well as buying and selling.",
+"보고 종목이 많아 화면에 받은 상위 종목 기준으로 계산했어요.": "Calculated from the top holdings shown here (the filing lists more).",
+"막대 색: 섹터": "Bar colour: sector",
+"기타 섹터": "Other sectors"
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"감축": 1, "곡선": 1, "달리": 1, "대기": 1, "드러": 1, "로브": 1, "로빈": 1, "루": 1, "루소": 1, "배": 1, "버리": 1, "부터": 1, "분기": 1, "비교": 1, "수익": 1, "스미스": 1, "아이": 1, "아인": 1, "애크": 1, "에이블": 1, "엔": 1, "외": 1, "우드": 1, "원": 1, "일째": 1, "전후": 1, "점": 1, "주": 1, "주가": 1, "클라": 1, "톤": 1, "할보": 1, "혼": 1});
