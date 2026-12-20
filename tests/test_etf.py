@@ -219,3 +219,16 @@ def test_home_subset_keeps_top_and_bottom_per_country():
     rows.append({"t": "N", "y": "N", "n": "x", "c": "us", "l": "us", "th": "a", "r": [None, 1.0]})
     h = build_etf.home_subset({"generated_at": "g", "rows": rows})
     assert h["home"] and [r["t"] for r in h["rows"]] == ["T9", "T8", "T7", "T0", "T1", "T2"] and h["rows"][0]["r"] == [9.0]
+
+
+def test_merge_info_keeps_old_values_when_yahoo_returns_nothing():
+    from datetime import date
+    from build_etf import merge_info
+    today = date(2026, 12, 20)
+    good = {"fam": "iShares", "aum": 1e9, "er": 0.2, "cat": "", "nm": "X", "inc": None, "hold": [["A", "a", 5.0]]}
+    empty = {"fam": "", "aum": None, "er": None, "cat": "", "nm": "", "inc": None, "hold": []}
+    assert merge_info({"fam": "old", "at": "2026-11-01"}, good, today, 14) == {**good, "at": "2026-12-20"}
+    kept = merge_info({**good, "at": "2026-11-01"}, empty, today, 14)
+    assert kept["fam"] == "iShares" and kept["aum"] == 1e9 and kept["at"] == "2026-12-08"   # 이틀 뒤 다시 시도
+    first = merge_info(None, empty, today, 14)
+    assert first["at"] == "2026-12-08" and first["fam"] == ""

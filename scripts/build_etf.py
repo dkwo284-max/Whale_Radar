@@ -162,6 +162,15 @@ def fetch_info(sym: str) -> dict:
     return info
 
 
+def merge_info(old: dict | None, got: dict, today: date, ttl_days: int) -> dict:
+    """새로 받은 상세정보를 캐시에 넣는다. Yahoo 가 빈 값만 주면(일시 장애일 수 있음) 예전 값을 지우지 않고
+    이틀 뒤 다시 받도록 날짜만 당겨 둔다."""
+    if any(v for k, v in got.items() if k != "at"):
+        return {**got, "at": today.isoformat()}
+    keep = {k: v for k, v in (old or {}).items() if k != "at"}
+    return {**(keep or got), "at": (today - timedelta(days=max(0, ttl_days - 2))).isoformat()}
+
+
 def normalize_er(er):
     """보수율을 % 로 (yfinance 는 0.09 = 0.09% 또는 0.0009 = 0.09% 를 섞어 준다)."""
     if er is None:
@@ -231,7 +240,7 @@ def build(cfg: dict, limit: int = 0) -> tuple[dict, dict]:
         need = [y for y in sorted(rank_union(rows, int(cfg.get("top_n", 20)) + 5) | div_union(rows)) if icache.get(y, {}).get("at", "") < ttl]
         for y in need[:budget]:
             try:
-                icache[y] = {**fetch_info(y), "at": today.isoformat()}
+                icache[y] = merge_info(icache.get(y), fetch_info(y), today, int(cfg.get("info_ttl_days", 14)))
             except Exception as e:  # noqa: BLE001
                 log.warning("info %s: %s", y, e)
             time.sleep(0.4)
