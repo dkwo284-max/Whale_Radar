@@ -1,0 +1,136 @@
+# 마켓 레이더 'NZ 주식' 탭 대상 (scripts/build_nz.py). Yahoo 티커 = t + ".NZ".
+# - 2026-12 기준 NZX 메인보드에서 거래되는 뉴질랜드 기업 중 1개월 평균 거래대금이 NZ$1.5만 이상인 종목.
+#   호주 은행(ANZ·WBC, 이중 상장)과 Fonterra 조합원 주식(FCG, 농가만 거래)은 뺐고, Fonterra는 일반 투자자가 사는 FSF로 넣었습니다.
+# - s: 업종(화면 필터), d: 하는 일(한 줄). 한 줄 추가로 종목을 늘릴 수 있습니다.
+# - g: '세계 경쟁력' 편집 목록 — 해외 매출 비중이 크거나 세계 시장에서 경쟁하는 기업. w/w_en: 고른 이유(회사 공개 자료 기준).
+
+index: { y: "^NZ50", n: "S&P/NZX 50" }
+min_turnover_rank: 50000   # '수익률 상위' 순위에 넣을 60일 평균 거래대금 하한(NZ$). 그보다 작으면 '거래 적음'
+min_rows: 50               # 받은 종목이 이보다 적으면 지난 파일을 덮어쓰지 않음
+
+stocks:
+  # 전력·유틸리티
+  - { t: CEN, s: 전력·유틸리티, d: 전력 생산·판매, e: "Power generation and retail" }
+  - { t: MEL, s: 전력·유틸리티, d: 수력·풍력 발전·전력 판매, e: "Hydro and wind generation, power retail" }
+  - { t: MCY, s: 전력·유틸리티, d: 수력·지열·풍력 발전·전력 판매, e: "Hydro, geothermal and wind generation, power retail" }
+  - { t: GNE, s: 전력·유틸리티, d: 발전·전력·가스 판매, e: "Generation, power and gas retail" }
+  - { t: VCT, s: 전력·유틸리티, d: 오클랜드 전력 배전망, e: "Auckland electricity lines" }
+  # 통신
+  - { t: SPK, s: 통신, d: 이동·유선 통신, e: "Mobile and fixed telecoms" }
+  - { t: CNU, s: 통신, d: 광통신망 도매, e: "Wholesale fibre network" }
+  # 인프라·운송
+  - { t: AIA, s: 인프라·운송, d: 오클랜드 공항, e: "Auckland Airport" }
+  - { t: IFT, s: 인프라·운송, d: 인프라 투자(데이터센터·통신·재생에너지), e: "Infrastructure investor (data centres, telecoms, renewables)" }
+  - { t: POT, s: 인프라·운송, d: 타우랑가 항만, e: "Port of Tauranga" }
+  - { t: NPH, s: 인프라·운송, d: 네이피어 항만, e: "Napier port" }
+  - { t: SPN, s: 인프라·운송, d: 사우스랜드 항만, e: "Southland port" }
+  - { t: CHI, s: 인프라·운송, d: 연료 수입 터미널, e: "Fuel import terminal" }
+  - { t: AIR, s: 인프라·운송, d: 항공사, e: "Airline" }
+  - { t: MFT, s: 인프라·운송, d: 국제 물류(육상·항공·해상), e: "Global logistics (road, air, sea)" }
+  - { t: FRW, s: 인프라·운송, d: 택배·문서 보관, e: "Courier and document storage" }
+  # 부동산
+  - { t: KPG, s: 부동산, d: 쇼핑몰·복합 부동산, e: "Shopping centres and mixed-use property" }
+  - { t: PCT, s: 부동산, d: 도심 오피스 부동산, e: "CBD office property" }
+  - { t: ARG, s: 부동산, d: 산업·오피스 부동산, e: "Industrial and office property" }
+  - { t: SPG, s: 부동산, d: 부동산 투자·운용, e: "Property investment and management" }
+  - { t: PFI, s: 부동산, d: 산업용 부동산, e: "Industrial property" }
+  - { t: IPL, s: 부동산, d: 대형 마트 부동산, e: "Large-format retail property" }
+  - { t: VHP, s: 부동산, d: 병원·의료 시설 부동산, e: "Hospital and healthcare property" }
+  - { t: NZL, s: 부동산, d: 농지 임대, e: "Farmland leasing" }
+  # 헬스케어
+  - { t: FPH, s: 헬스케어, d: 호흡 치료 의료기기, e: "Respiratory care devices" }
+  - { t: EBO, s: 헬스케어, d: 의약품·동물용품 유통, e: "Pharmaceutical and animal care distribution" }
+  - { t: PEB, s: 헬스케어, d: 방광암 진단 검사, e: "Bladder cancer diagnostics" }
+  - { t: AFT, s: 헬스케어, d: 의약품(진통제 등), e: "Pharmaceuticals (painkillers and more)" }
+  - { t: GXH, s: 헬스케어, d: 약국·1차 진료, e: "Pharmacies and primary care" }
+  # 은퇴 마을·요양
+  - { t: SUM, s: 은퇴 마을, d: 은퇴 마을·요양, e: "Retirement villages and aged care" }
+  - { t: RYM, s: 은퇴 마을, d: 은퇴 마을·요양, e: "Retirement villages and aged care" }
+  - { t: OCA, s: 은퇴 마을, d: 은퇴 마을·요양, e: "Retirement villages and aged care" }
+  # 소비재·소매
+  - { t: HLG, s: 소비재·소매, d: 의류 소매, e: "Apparel retail" }
+  - { t: BGP, s: 소비재·소매, d: 생활용품·스포츠 소매, e: "Homeware and sporting goods retail" }
+  - { t: WHS, s: 소비재·소매, d: 할인 소매, e: "Discount retail" }
+  - { t: MHJ, s: 소비재·소매, d: 보석 소매, e: "Jewellery retail" }
+  - { t: KMD, s: 소비재·소매, d: 아웃도어·서핑 브랜드, e: "Outdoor and surf brands" }
+  - { t: MFB, s: 소비재·소매, d: 밀키트 배달, e: "Meal kit delivery" }
+  - { t: BRW, s: 소비재·소매, d: 카펫 제조, e: "Carpet maker" }
+  # 식품·농업
+  - { t: ATM, s: 식품·농업, d: a2 우유·분유, e: "a2 milk and infant formula" }
+  - { t: FSF, s: 식품·농업, d: Fonterra 수익 지분 펀드, e: "Fonterra shareholders fund" }
+  - { t: SAN, s: 식품·농업, d: 수산물, e: "Seafood" }
+  - { t: NZK, s: 식품·농업, d: 연어 양식, e: "Salmon farming" }
+  - { t: SEK, s: 식품·농업, d: 키위 등 과일, e: "Kiwifruit and other fruit" }
+  - { t: DGL, s: 식품·농업, d: 와인, e: "Wine" }
+  - { t: CVT, s: 식품·농업, d: 마누카 꿀, e: "Manuka honey" }
+  - { t: SML, s: 식품·농업, d: 유제품·분유, e: "Dairy and infant formula" }
+  - { t: PGW, s: 식품·농업, d: 농자재·농업 서비스, e: "Rural supplies and services" }
+  - { t: SCL, s: 식품·농업, d: 사과·식품 원료, e: "Apples and food ingredients" }
+  # 산업재·건설
+  - { t: FBU, s: 산업재·건설, d: 건설·건자재, e: "Construction and building materials" }
+  - { t: SKL, s: 산업재·건설, d: 산업용 고무·폴리머 부품, e: "Industrial rubber and polymer products" }
+  - { t: VSL, s: 산업재·건설, d: 철강 유통, e: "Steel distribution" }
+  - { t: STU, s: 산업재·건설, d: 철강 유통, e: "Steel distribution" }
+  - { t: MPG, s: 산업재·건설, d: 건축 유리, e: "Architectural glass" }
+  - { t: SCT, s: 산업재·건설, d: 산업 자동화 장비, e: "Industrial automation" }
+  # IT
+  - { t: VGL, s: IT, d: 영화관 운영 소프트웨어, e: "Cinema management software" }
+  - { t: GTK, s: IT, d: 전력·수도 회사용 요금 소프트웨어, e: "Utility billing software" }
+  - { t: SKO, s: IT, d: 출장 예약 소프트웨어, e: "Business travel software" }
+  - { t: ERD, s: IT, d: 차량 관제·도로세 기록, e: "Vehicle telematics and road-user charges" }
+  - { t: IKE, s: IT, d: 전신주 측량 장비·소프트웨어, e: "Utility pole surveying tools" }
+  - { t: AOF, s: IT, d: 냉장 기기 원격 관리, e: "Connected refrigeration" }
+  # 금융
+  - { t: HGH, s: 금융, d: 은행·대출, e: "Banking and lending" }
+  - { t: TWR, s: 금융, d: 보험, e: "Insurance" }
+  - { t: NZX, s: 금융, d: 증권거래소, e: "Stock exchange operator" }
+  - { t: TRA, s: 금융, d: 중고차 판매·금융, e: "Used cars and finance" }
+  # 미디어·레저
+  - { t: SKT, s: 미디어·레저, d: 유료 방송, e: "Pay TV" }
+  - { t: NZM, s: 미디어·레저, d: 신문·라디오, e: "Newspapers and radio" }
+  - { t: SKC, s: 미디어·레저, d: 카지노·호텔, e: "Casinos and hotels" }
+  - { t: THL, s: 미디어·레저, d: 캠퍼밴 렌털·제조, e: "Campervan rental and manufacturing" }
+  # 상장 투자회사 (Fisher Funds 운용)
+  - { t: KFL, s: 투자회사, d: NZ 주식 투자회사, e: "NZ shares investment company" }
+  - { t: BRM, s: 투자회사, d: 호주 주식 투자회사, e: "Australian shares investment company" }
+  - { t: MLN, s: 투자회사, d: 세계 주식 투자회사, e: "Global shares investment company" }
+
+# 참고용 ETF (Smartshares). 순위·배당 목록에는 넣지 않고 비교 기준으로만 보여 줌
+etfs:
+  - { t: FNZ, d: NZ 상위 50, e: "NZ top 50" }
+  - { t: TNZ, d: NZ 상위 10, e: "NZ top 10" }
+  - { t: MDZ, d: NZ 중형주, e: "NZ mid caps" }
+  - { t: DIV, d: NZ 고배당, e: "NZ dividend" }
+
+# 세계 경쟁력 편집 목록 (순서 = 화면 순서)
+global:
+  FPH: { w: "병원·가정용 호흡 치료 장비(고유량 비강 산소, 수면무호흡 마스크)를 만들어 매출 대부분을 해외에서 냅니다.",
+         w_en: "Makes hospital and home respiratory care devices (high-flow nasal oxygen, sleep apnoea masks); most revenue comes from overseas." }
+  MFT: { w: "뉴질랜드에서 시작해 호주·미주·유럽·아시아에 지점을 둔 국제 물류 회사입니다.",
+         w_en: "Logistics company that grew from NZ to branches across Australia, the Americas, Europe and Asia." }
+  FSF: { w: "세계 최대 유제품 수출 기업 중 하나인 Fonterra의 수익에 투자하는 펀드입니다(조합원 주식과 같은 배당).",
+         w_en: "Fund giving exposure to Fonterra, one of the world's largest dairy exporters (same dividends as co-op shares)." }
+  ATM: { w: "a2 단백질 우유·분유 브랜드로 중국·호주·미국에서 팝니다.",
+         w_en: "a2-protein milk and infant formula brand sold in China, Australia and the US." }
+  IFT: { w: "호주 데이터센터(CDC), 통신(One NZ), 해외 재생에너지 개발사 등에 투자하는 인프라 투자 회사입니다.",
+         w_en: "Infrastructure investor in Australian data centres (CDC), telecoms (One NZ) and overseas renewable developers." }
+  VGL: { w: "영화관 운영·티켓 판매 소프트웨어를 만들어 여러 나라 대형 극장 체인에 공급합니다.",
+         w_en: "Cinema management and ticketing software used by large cinema chains in many countries." }
+  GTK: { w: "전력·가스·수도 회사용 요금·고객관리 소프트웨어로 영국·호주 등 해외 고객이 많습니다.",
+         w_en: "Billing and customer software for energy and water utilities, with many customers in the UK and Australia." }
+  SKO: { w: "출장 예약·경비 관리 소프트웨어(Zeno)를 만들고 Booking.com과 손잡고 북미·유럽으로 넓히고 있습니다.",
+         w_en: "Business travel booking software (Zeno), expanding into North America and Europe with Booking.com." }
+  SKL: { w: "산업용 고무·폴리머 부품과 착유기 부품을 만들어 여러 나라에 팝니다.",
+         w_en: "Makes industrial rubber and polymer parts and milking-machine components sold in many countries." }
+  AFT: { w: "진통제 Maxigesic 등을 개발해 여러 나라에 라이선스로 팝니다.",
+         w_en: "Develops medicines such as the Maxigesic painkiller and licenses them in many countries." }
+  KMD: { w: "Rip Curl(서핑)·Kathmandu(아웃도어)·Oboz(신발) 브랜드를 여러 나라에서 팝니다.",
+         w_en: "Owns Rip Curl (surf), Kathmandu (outdoor) and Oboz (footwear), sold in many countries." }
+  THL: { w: "캠퍼밴 렌털·제조 회사로 뉴질랜드·호주·북미·영국에서 영업합니다.",
+         w_en: "Campervan rental and manufacturing in NZ, Australia, North America and the UK." }
+  DGL: { w: "Oyster Bay 등 와인을 만들어 대부분 해외로 수출합니다.",
+         w_en: "Winemaker (Oyster Bay and others) that exports most of its wine." }
+  CVT: { w: "마누카 꿀·건강식품 회사로 중국·북미 등에 수출합니다.",
+         w_en: "Manuka honey and wellness products exported to China, North America and elsewhere." }
+  SCT: { w: "육가공·광산 시료 처리 등 산업 자동화 장비를 만들어 해외에 많이 팝니다.",
+         w_en: "Builds industrial automation equipment (meat processing, mining sample handling) with large overseas sales." }
