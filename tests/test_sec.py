@@ -1,3 +1,5 @@
+import re
+
 from sec import clean_name, compare, event_from_13dg, events, parse_form4, parse_index_parties, parse_infotable, parse_stake, same_company, stake_event
 
 INFO = """<?xml version="1.0" encoding="UTF-8"?>
@@ -99,6 +101,27 @@ def test_parse_stake_reads_new_forms_and_old_pages():
     assert parse_stake(D13) == {"pct": 14.1, "sh": 12345678}
     old = "<html><p>PERCENT OF CLASS REPRESENTED BY AMOUNT IN ROW (9)</p><p>7.25%</p><p>TYPE OF REPORTING PERSON</p></html>"
     assert parse_stake(old)["pct"] == 7.25 and parse_stake("<html>nothing</html>") == {"pct": None, "sh": None}
+
+
+def test_parse_stake_does_not_read_dates_as_percent():
+    """글렌뷰의 정리 신고: 넷째 항목 칸에 문장을 적음 → 'June 30' 의 30 을 지분율로 읽으면 안 된다."""
+    said = "<item4><classPercent>As of June 30, 2026, each Reporting Person may be deemed to own approximately {}% of the Shares.</classPercent></item4></formData>"
+    doc = G13.replace("41000000.00", "0").replace("1000000<", "0<").replace(">6.3<", ">0<").replace(">0.2<", ">0.0<")
+    assert parse_stake(doc.replace("</formData>", said.format("0"))) == {"pct": 0.0, "sh": 0}
+    only = re.sub(r"<classPercent>[\d.]+</classPercent>", "", G13).replace("</formData>", said.format("7.5"))
+    assert parse_stake(only)["pct"] == 7.5
+    assert parse_stake(doc.replace(">0.0<", ">8.38<")) == {"pct": 8.38, "sh": None}                     # 0주인데 8.38% → 주식 수는 모르는 것으로
+
+
+def test_stake_percent_moves_without_a_trade():
+    """아이칸의 CVI: 주식 수는 그대로인데 회사가 주식을 더 발행해 비율만 낮아짐 → 매도가 아니다."""
+    s = {"name": "Cvr Energy Inc", "cik": 1}
+    ev = stake_event("SCHEDULE 13D/A", s, {"pct": 58.0, "sh": 71201875}, {"pct": 64.1, "sh": 71201875, "d": "2026-11-06"})
+    assert ev["signal"] is None and ev["same_sh"] and ev["title"].endswith("64.1% → 58%") and "주식 수는 그대로" in ev["detail"]
+    assert stake_event("SCHEDULE 13D/A", s, {"pct": 9.8, "sh": 64}, {"pct": 8.7, "sh": 57, "d": "x"})["signal"] == "BUY"
+    assert stake_event("SCHEDULE 13D/A", s, {"pct": 6.0, "sh": 10}, {"pct": 5.0, "sh": 100, "d": "x"})["signal"] is None   # 병합처럼 방향이 엇갈리면 말하지 않는다
+    assert stake_event("SCHEDULE 13G/A", s, {"pct": 0.0, "sh": 0}, None)["signal"] == "SELL"
+    assert "지분 거의 모두 정리 (6.67% → 0%)" in stake_event("SCHEDULE 13G/A", s, {"pct": 0.0, "sh": 611}, {"pct": 6.67, "sh": 7119390, "d": "x"})["title"]
 
 
 def test_stake_event_shows_the_change():

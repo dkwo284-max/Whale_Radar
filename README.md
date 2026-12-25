@@ -70,6 +70,7 @@ https://dkwo284-max.github.io/Whale_Radar/
 ## 알림 · 가벼운 첫 화면
 
 - **알림(선택, 기본 꺼짐)**: 새 13F 가 도착하거나 새 Form 4·13D/G 가 올라오면 텔레그램·이메일로 알립니다(`scripts/notify.py`, 이전 수집과 비교해 새로 생긴 것만). `config.yaml` 의 `notify` 에서 `enabled: true` 로 켜고, 이 저장소 Settings → Secrets 에 `TELEGRAM_BOT_TOKEN`·`TELEGRAM_CHAT_ID`(또는 `SMTP_USER`·`SMTP_PASSWORD`·`EMAIL_TO`)를 넣으세요. `investors` 로 대가를, `forms` 로 공시 종류를 고릅니다.
+- **주 1회 카카오톡 요약**: 매일 수집할 때 최근 7일 새 공시를 200자 안의 글로 만들어 `web/data/weekly.json` 에 둡니다(`scripts/weekly.py`, AI 안 씀). 일요일 아침(뉴질랜드) Claude 예약 작업이 `messages` 를 그대로 나에게 보냅니다. 새 공시가 없는 주에는 보내지 않습니다. 추천 조합이 새 13F 로 바뀐 주와 13F 마감이 있는 주에는 한 건을 더 보냅니다. 보유·관심 종목은 기기에만 있어 여기에 넣지 않습니다.
 - **첫 화면 데이터 줄이기**: 홈은 `dashboard.json` 과 작은 `news-home.json`(약 90KB)이 오면 바로 그리고, 전체 `news.json`(약 1.9MB)은 뉴스 탭·검색·종목 상세를 열 때, `etf.json`(약 1.1MB)은 ETF 탭·검색을 열 때, `performance.json`(약 0.6MB)은 대가 탭을 열 때, `stock-history.json` 은 종목 상세를 열 때 받습니다. 받지 못한 파일이 있어도 나머지 화면은 그대로 열립니다.
 
 ## 투자자 추가·변경

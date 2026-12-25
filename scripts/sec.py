@@ -210,28 +210,43 @@ def parse_index_parties(page: str) -> dict:
 
 _PCT_TAG = re.compile(r"^(percentOfClass|classPercent|percentOfClassRepresented\w*)$", re.I)
 _SH_TAG = re.compile(r"^(aggregateAmountOwned|reportingPersonBeneficiallyOwnedAggregateNumberOfShares|aggregateAmountBeneficiallyOwned)$", re.I)
+_NUM = re.compile(r"^\s*(?:less than|approximately|approx\.?|<|~)?\s*(\d[\d,]*(?:\.\d+)?)\s*%?\s*$", re.I)
 _PCT_HTML = re.compile(r"percent\s+of\s+class\s+represented[\s\S]{0,260}?(\d{1,3}(?:\.\d+)?)\s*%", re.I)
+
+
+def stake_cells(doc: str) -> list[tuple[bool, str]]:
+    """정해진 양식(XML)에서 지분율 칸(True)과 주식 수 칸(False)의 글."""
+    return [(bool(_PCT_TAG.match(el.tag)), el.text or "") for el in _strip_ns(doc).iter() if _PCT_TAG.match(el.tag) or _SH_TAG.match(el.tag)]
+
+
+def _is_form(doc: str) -> bool:
+    return doc.lstrip()[:5].lower().startswith("<?xml") or "<edgarsubmission" in doc[:2000].lower()
 
 
 def parse_stake(doc: str) -> dict:
     """13D·13G 본문에서 지분율(%)과 주식 수. 2024-12 부터 정해진 양식(XML)으로 내고, 그 전 문서는 글에서 찾는다.
-    여러 명이 함께 낸 신고는 가장 큰 값(모회사·대표자)을 쓴다. 못 찾으면 None."""
+    여러 명이 함께 낸 신고는 가장 큰 값(모회사·대표자)을 쓴다. 못 찾으면 None.
+    같은 칸에 숫자 대신 문장을 적은 신고가 있다('As of June 30, 2026 … 0%') → 숫자만 적힌 칸을 먼저 믿고, 없을 때만 문장 속 'N%' 를 쓴다."""
     pct: list[float] = []
     sh: list[float] = []
-    if doc.lstrip()[:5].lower().startswith("<?xml") or "<edgarsubmission" in doc[:2000].lower():
-        for el in _strip_ns(doc).iter():
-            m = re.search(r"\d[\d,]*(?:\.\d+)?", el.text or "")
+    said: list[float] = []
+    if _is_form(doc):
+        for is_pct, text in stake_cells(doc):
+            m = _NUM.match(text)
             if not m:
+                said += [float(x) for x in re.findall(r"(\d{1,3}(?:\.\d+)?)\s*%", text)] if is_pct else []
                 continue
-            v = float(m.group(0).replace(",", ""))
-            if _PCT_TAG.match(el.tag) and v <= 100:
-                pct.append(v)
-            elif _SH_TAG.match(el.tag):
+            v = float(m.group(1).replace(",", ""))
+            if not is_pct:
                 sh.append(v)
+            elif v <= 100:
+                pct.append(v)
+        pct = pct or [x for x in said if x <= 100]
     else:
         text = html.unescape(re.sub(r"<[^>]+>", " ", doc))
         pct = [float(x) for x in _PCT_HTML.findall(text) if float(x) <= 100]
-    return {"pct": max(pct) if pct else None, "sh": round(max(sh)) if sh else None}
+    top, n = max(pct) if pct else None, round(max(sh)) if sh else None
+    return {"pct": top, "sh": None if top and n == 0 else n}   # 지분은 있는데 0주라고 적힌 칸은 믿지 않는다
 
 
 def stake_event(form: str, subject: dict, now: dict, before: dict | None) -> dict:
@@ -241,8 +256,13 @@ def stake_event(form: str, subject: dict, now: dict, before: dict | None) -> dic
     ev = {"issuer": name, "pct": pct, "prev_pct": was, "signal": None}
     if now.get("sh") is not None:
         ev["sh"] = now["sh"]
+    gone = "지분 모두 정리"
+    if pct == 0 and now.get("sh"):   # 비율은 0% 로 적었지만 몇 주가 남은 신고
+        ev["left"], gone = True, "지분 거의 모두 정리"
     if was is None:
-        if form.endswith("/A"):
+        if pct == 0:
+            ev.update(signal="SELL", title=f"{name} {gone} (0%)")
+        elif form.endswith("/A"):
             ev["title"] = f"{name} 지분 {pct:g}% 신고"
         else:
             ev.update(signal="BUY", title=f"{name} 지분 {pct:g}% 취득")
@@ -250,12 +270,18 @@ def stake_event(form: str, subject: dict, now: dict, before: dict | None) -> dic
         return ev
     d = round(pct - was, 2)
     if pct == 0:
-        ev.update(signal="SELL", title=f"{name} 지분 모두 정리 ({was:g}% → 0%)")
+        ev.update(signal="SELL", title=f"{name} {gone} ({was:g}% → 0%)")
     elif abs(d) < 0.1:
         ev["title"] = f"{name} 지분 {pct:g}% 유지"
     else:
-        ev.update(signal="BUY" if d > 0 else "SELL", title=f"{name} 지분 {was:g}% → {pct:g}%")
-    ev["detail"] = f"{kind} · 직전 신고 {before['d']}" + (f" · {d:+.1f}%p" if abs(d) >= 0.1 else "")
+        # 비율은 회사가 주식을 더 찍거나 자사주를 사도 움직인다. 주식 수가 함께 움직였을 때만 산 것·판 것으로 본다.
+        r = now["sh"] / before["sh"] - 1 if now.get("sh") and before.get("sh") else None
+        ev["title"] = f"{name} 지분 {was:g}% → {pct:g}%"
+        if r is None or r * d > 0 and abs(r) >= 0.005:
+            ev["signal"] = "BUY" if d > 0 else "SELL"
+        elif abs(r) < 0.005:
+            ev["same_sh"] = True
+    ev["detail"] = f"{kind} · 직전 신고 {before['d']}" + (f" · {d:+.1f}%p" if abs(d) >= 0.1 else "") + (" · 주식 수는 그대로" if ev.get("same_sh") else "")
     return ev
 
 
@@ -284,11 +310,13 @@ def read_stake(sec: SEC, cik: int, f: dict, seen: dict) -> dict | None:
         row = {"d": f["filingDate"], "f": f["form"], "s": subj["cik"] if subj else None, "n": subj["name"] if subj else "", "pct": None, "sh": None}
         if subj and subj["cik"] != cik:   # 투자자 회사 자체에 대한 남의 신고는 본문을 읽지 않는다
             try:
-                row.update(parse_stake(sec.text(doc_url(cik, f))))
+                doc = sec.text(doc_url(cik, f))
+                row.update(parse_stake(doc))
+                if row["pct"] is None or row["pct"] and row["sh"] is None:   # 양식이 바뀌었거나 드문 신고 — 원문 칸을 기록에 남겨 확인한다
+                    log.info("stake %s (%s) %s: pct %s, shares %s %s", acc, f["form"], row["n"], row["pct"], row["sh"],
+                             [("%" if p else "sh") + "=" + " ".join(x.split())[:110] for p, x in stake_cells(doc)][:14] if _is_form(doc) else "no form")
             except Exception as e:  # noqa: BLE001 — 본문을 못 읽어도 신고 자체는 보여 준다
                 log.warning("stake %s: %s", acc, e)
-            if row["pct"] is None:
-                log.info("stake %s (%s, %s): percent not found", acc, f["form"], f.get("primaryDocument"))
         seen[acc] = row
     row = seen[acc]
     return row if row["s"] and row["s"] != cik else None

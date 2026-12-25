@@ -239,6 +239,12 @@ def main(argv: list[str] | None = None) -> int:
         from news import home_slice
 
         write_json(out_dir / "news-home.json", home_slice(news_now, date.today()))
+    try:   # 주 1회 카카오톡으로 보낼 짧은 글 (보내는 일은 예약 작업이 함)
+        from weekly import write_weekly
+
+        write_weekly(out_dir, dashboard)
+    except Exception as e:  # noqa: BLE001
+        log.warning("weekly failed: %s", e)
     log.info("done: %d investors, %d timeline, %d consensus", len(investors), len(timeline), len(consensus))
     from status import write_status
 

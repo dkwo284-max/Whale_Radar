@@ -96,7 +96,7 @@ def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date
 
     since = (today - timedelta(days=45)).isoformat()
     f4 = [{"d": t["date"], "t": t.get("ticker"), "f": t.get("form", ""), "sig": t.get("signal"), "x": t.get("detail", ""), "u": t.get("url", ""),
-           **({"pct": t["pct"], "prev_pct": t.get("prev_pct")} if t.get("pct") is not None else {})}
+           **({"pct": t["pct"], "prev_pct": t.get("prev_pct"), **{k: True for k in ("same_sh", "left") if t.get(k)}} if t.get("pct") is not None else {})}
           for t in timeline if t.get("investor") == inv["id"] and t.get("form") != "13F-HR" and not t.get("own") and t.get("date", "") >= since][:3]
     nsince = (today - timedelta(days=21)).isoformat()
     nw = [{"d": n.get("date"), "t": n.get("title_ko") or n.get("title"), "u": n.get("url"), "k": n.get("kind", ""),

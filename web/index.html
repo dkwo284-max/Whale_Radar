@@ -1587,9 +1587,10 @@ h2 + .today-line { margin-top: 8px; }
   /** 13D·13G 지분율: '14.2% → 21.4%' 와 증감 */
   function stakeText(t) {
     const p = (v) => +(+v).toFixed(2) + "%", d = t.prev_pct == null ? 0 : t.pct - t.prev_pct;
-    const chg = Math.abs(d) >= 0.1 ? ` <b class="pp ${d > 0 ? "up" : "dn"}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}%p</b>` : "";
-    const txt = t.prev_pct == null ? (t.signal === "BUY" ? L(`지분 ${p(t.pct)} 취득`, `took a ${p(t.pct)} stake`) : L(`지분 ${p(t.pct)} 신고`, `reported a ${p(t.pct)} stake`))
-      : t.pct === 0 ? L(`지분 모두 정리 (${p(t.prev_pct)} → 0%)`, `sold its whole stake (${p(t.prev_pct)} → 0%)`)
+    const chg = Math.abs(d) >= 0.1 ? ` <b class="pp ${t.same_sh ? "" : d > 0 ? "up" : "dn"}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}%p</b>${t.same_sh ? ` <span class="muted">${L("(주식 수는 그대로)", "(share count unchanged)")}</span>` : ""}` : "";
+    const gone = t.left ? L("지분 거의 모두 정리", "sold nearly its whole stake") : L("지분 모두 정리", "sold its whole stake");
+    const txt = t.prev_pct == null ? (t.pct === 0 ? `${gone} (0%)` : t.signal === "BUY" ? L(`지분 ${p(t.pct)} 취득`, `took a ${p(t.pct)} stake`) : L(`지분 ${p(t.pct)} 신고`, `reported a ${p(t.pct)} stake`))
+      : t.pct === 0 ? `${gone} (${p(t.prev_pct)} → 0%)`
       : Math.abs(d) < 0.1 ? L(`지분 ${p(t.pct)} 유지`, `stake unchanged at ${p(t.pct)}`) : L(`지분 ${p(t.prev_pct)} → ${p(t.pct)}`, `stake ${p(t.prev_pct)} → ${p(t.pct)}`);
     return `<b class="pp">${txt}</b>${chg}`;
   }
@@ -1783,7 +1784,7 @@ h2 + .today-line { margin-top: 8px; }
     const inv = F.investors.filter((r) => !r.stale).map((r) => {
       const smx = Math.max(10, ...r.sectors.map((x) => Math.max(x.now, x.prev)));
       const sw = r.sectors.slice(0, 6).map((x) => `<span>${esc(x.s)}</span><span class="tr"><i style="width:${x.now / smx * 100}%"></i><b style="left:calc(${x.prev / smx * 100}% - 1px)" title="지난 분기 ${x.prev}%"></b></span><span class="d ${cl(x.d)}">${x.d > 0 ? "+" : ""}${x.d}%p</span>`).join("");
-      const ev = [...r.form4.map((f) => `<li><small>${esc(f.d.slice(5).replace("-", "/"))}</small><span>${esc(f.f || "공시")} · ${f.t && f.t !== "N/A" ? `<b>${esc(f.t)}</b> ` : ""}${f.pct != null ? stakeText({ pct: f.pct, prev_pct: f.prev_pct, signal: f.sig }) : esc(f.x)} ${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">공시</a>` : ""}</span></li>`),
+      const ev = [...r.form4.map((f) => `<li><small>${esc(f.d.slice(5).replace("-", "/"))}</small><span>${esc(f.f || "공시")} · ${f.t && f.t !== "N/A" ? `<b>${esc(f.t)}</b> ` : ""}${f.pct != null ? stakeText({ pct: f.pct, prev_pct: f.prev_pct, signal: f.sig, same_sh: f.same_sh, left: f.left }) : esc(f.x)} ${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">공시</a>` : ""}</span></li>`),
         ...r.news.map((n) => `<li><small>${esc((n.d || "").slice(5).replace("-", "/"))}</small><span>${n.u ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>` : esc(n.t)}${n.s ? `<br><small>${esc(n.s)}</small>` : ""}</span></li>`)].join("");
       const line = ai && ai.investors && ai.investors[r.id] ? ai.investors[r.id] : r.line.replace(/^[^—]+— /, "");
       return `<details class="fl-inv"><summary><div class="top"><span class="nm">${esc(r.name)}</span><span class="fl-tag ${TAG_CLS[r.tag] || "t4"}">${esc(r.tag)}</span><span class="np ${cl(r.net)}">${r.net_pct > 0 ? "+" : ""}${r.net_pct}%</span></div><div class="ln">${esc(line)}</div></summary>
