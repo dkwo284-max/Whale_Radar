@@ -10,7 +10,7 @@
  "summary": {
   "us": "크리스마스이브 단축장, 미중 무역휴전 6개월 연장과 대형주 강세로 3대 지수 상승. 크립토·로봇 ETF는 급등, 가스·휘발유는 약세.",
   "cn": "미중 휴전 연장에 홍콩·미 상장 중국 기술주는 반등했으나, 12/25 A주는 창업판 -2.2% 등 광범위 조정으로 반도체·AI·로봇 약세.",
-  "in": "미 금리 장기 고착 우려에 센섹스 -0.95%, 니프티 -0.96%. IT·FMCG·자동차 약세, 금·은 ETF와 은행주는 상대적 강세."
+  "in": "미 금리 장기 고착 우려에 센섹스 -0.95%, 니프티 -0.96%. IT·FMCG·자동차 약세, 금·은 ETF와 은행 ETF는 상대적 강세."
  },
  "summary_en": {
   "us": "Shortened Christmas Eve session: Dow, S&P 500 and Nasdaq rose as the US-China trade truce was extended 6 months. Crypto and robotics ETFs jumped; gas and gasoline slid.",
@@ -120,8 +120,8 @@
   },
   "SILVERBEES.NS": {
    "d": "2026-12-24",
-   "k": "금·은 강세 속 은 ETF 상승(국제 은값 연동)",
-   "k_en": "Silver ETF rose as gold and silver climbed"
+   "k": "뚜렷한 개별 뉴스 없이 증시 약세 속 은 ETF 상승",
+   "k_en": "Silver ETF rose against a weak market; no clear catalyst"
   },
   "HEALTHIETF.NS": {
    "d": "2026-12-18",
@@ -215,8 +215,8 @@
   },
   "159819.SZ": {
    "d": "2026-12-25",
-   "k": "12/25 AI·로봇 테마 차익실현 속 하락",
-   "k_en": "AI/robotics themes fell on Dec 25 as stocks hit limit-down"
+   "k": "12/25 A주 급락, 로봇주 하한가 속 AI 약세",
+   "k_en": "AI fell as A-shares slid and robot stocks hit limit-down"
   },
   "515070.SS": {
    "d": "2026-12-17",
@@ -400,18 +400,18 @@
   },
   "159995.SZ": {
    "d": "2026-12-25",
-   "k": "12/25 창업판 2%대 급락 속 반도체 약세",
-   "k_en": "Chips fell as ChiNext dropped over 2% on Dec 25"
+   "k": "12/25 A주 전반 급락 속 반도체 동반 하락",
+   "k_en": "Chip shares fell in the broad Dec 25 A-share selloff"
   },
   "512760.SS": {
    "d": "2026-12-25",
-   "k": "12/25 A주 급락·미 칩 수출 규제 부담에 약세",
-   "k_en": "Chips fell in the Dec 25 selloff amid US chip-curb worries"
+   "k": "12/25 창업판 2%대 급락 속 반도체 약세",
+   "k_en": "Chips fell as ChiNext dropped over 2% on Dec 25"
   },
   "GOLDBEES.NS": {
    "d": "2026-12-24",
-   "k": "국제 금값 상승(약 0.8%)에 연동",
-   "k_en": "Tracked gold's ~0.8% rise"
+   "k": "증시 약세 속 금 ETF 상승",
+   "k_en": "Gold ETF rose while equities fell"
   },
   "FMCGIETF.NS": {
    "d": "2026-12-24",
@@ -420,8 +420,8 @@
   },
   "MODEFENCE.NS": {
    "d": "2026-12-24",
-   "k": "센섹스 -0.95% 약세장에서 방산주 차익실현",
-   "k_en": "Defence stocks fell with the Sensex down 0.95%"
+   "k": "센섹스 -0.95% 약세장에서 방산 ETF도 하락",
+   "k_en": "Defence ETF fell with the Sensex down 0.95%"
   }
  },
  "sources": [
