@@ -15,6 +15,7 @@ import math
 from datetime import date, timedelta
 
 from perf import BENCH, STALE_DAYS, Series
+from sec import same_company
 from strategy import ALIAS, live_track
 
 MIN_W = 0.01            # 신규 편입으로 치는 최소 비중
@@ -52,9 +53,12 @@ def events(qs: list[dict], tickers: dict) -> list[dict]:
     out = []
     for i in range(1, len(qs)):
         cur, prev = ws[i], ws[i - 1]
+        renamed = {_tick(tickers, c) or c for c in same_company(qs[i]["h"], qs[i - 1]["h"], "n")}   # 회사 번호만 바뀐 종목
         names = {(_tick(tickers, c) or c): x["n"] for c, x in qs[i]["h"].items()}
         for t, w in cur.items():
             pw = prev.get(t, 0)
+            if t in renamed:
+                continue
             if pw == 0 and w >= MIN_W:
                 held_before = any(t in ws[j] for j in range(max(0, i - 1 - LOOKBACK_Q), i - 1))
                 kind = "reentry" if held_before else "new"

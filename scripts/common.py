@@ -21,6 +21,12 @@ def load_config(path: Path | None = None) -> dict:
     return yaml.safe_load((path or ROOT / "config.yaml").read_text(encoding="utf-8"))
 
 
+def is_own(inv: dict, issuer: str) -> bool:
+    """투자자가 세운 회사 자체의 주식인가 (config.yaml 의 own = 회사 이름 앞부분). 산 것도 판 것도 투자 판단이 아니라서 흐름·추천에서 뺀다."""
+    own = (inv.get("own") or "").lower()
+    return bool(own) and (issuer or "").lower().startswith(own)
+
+
 class SEC:
     """data.sec.gov / www.sec.gov 요청. SEC 공정 접근 정책: 연락처가 담긴 User-Agent, 초당 10회 이하."""
 

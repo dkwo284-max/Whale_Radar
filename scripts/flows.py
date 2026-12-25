@@ -10,6 +10,10 @@ import re
 from collections import defaultdict
 from datetime import date, timedelta
 
+RULES = 2   # 계산 규칙 판 번호. 바뀌면 옛 규칙으로 쓴 AI 해설을 버리고 다시 만든다 (2 = 자기 회사 주식 제외, 번호 바뀐 종목 잇기)
+SECTOR_EN = {"IT": "IT", "커뮤니케이션": "Communication", "경기소비재": "Consumer discretionary", "필수소비재": "Consumer staples", "헬스케어": "Healthcare",
+             "금융": "Financials", "산업재": "Industrials", "에너지": "Energy", "소재": "Materials", "유틸리티": "Utilities", "부동산": "Real estate", "ETF·기타": "ETFs/other"}
+
 STYLES = [
     ("가치투자", ["buffett", "klarman", "lilu", "einhorn", "miller", "burry", "fundsmith", "russo"]),
     ("행동주의", ["ackman", "icahn", "loeb", "tci"]),
@@ -33,10 +37,23 @@ def _sector_weights(positions: list[dict], key: str) -> dict[str, float]:
     return {s: v / tot * 100 for s, v in w.items()} if tot else {}
 
 
+def _name(p: dict) -> str:
+    """종목 기호, 없으면 회사 이름의 앞 낱말들 (낱말 중간에서 자르지 않는다)."""
+    if p.get("ticker"):
+        return p["ticker"]
+    words, out = (p.get("issuer") or "").split(), ""
+    for w in words:
+        if out and len(out) + 1 + len(w) > 22:
+            break
+        out = f"{out} {w}".strip()
+    return out
+
+
 def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date) -> dict:
-    ps = inv.get("positions") or []
+    own = [p for p in inv.get("positions") or [] if p.get("own")]
+    ps = [p for p in inv.get("positions") or [] if not p.get("own")]   # 자기 회사 주식은 매수·매도로 세지 않는다
     prev_total = sum(p.get("prev_value") or 0 for p in ps)
-    total = inv.get("total_value") or sum(p.get("value") or 0 for p in ps)
+    total = (inv.get("total_value") - sum(p.get("value") or 0 for p in own)) if inv.get("total_value") else sum(p.get("value") or 0 for p in ps)
     buy = sum(p["flow"] for p in ps if (p.get("flow") or 0) > 0)
     sell = -sum(p["flow"] for p in ps if (p.get("flow") or 0) < 0)
     net = buy - sell
@@ -59,13 +76,13 @@ def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date
     shifts = sorted([r for r in sector_rows if abs(r["d"]) >= 1], key=lambda r: -abs(r["d"]))[:2]
 
     def mv(p):
-        return {"t": p.get("ticker") or p.get("issuer", "")[:12], "n": p.get("issuer", ""), "l": p.get("label", ""),
+        return {"t": _name(p), "n": p.get("issuer", ""), "l": p.get("label", ""),
                 "f": round(p.get("flow") or 0), "c": p.get("change_pct")}
 
     buys = [mv(p) for p in sorted(ps, key=lambda p: -(p.get("flow") or 0)) if (p.get("flow") or 0) > 0][:3]
     sells = [mv(p) for p in sorted(ps, key=lambda p: (p.get("flow") or 0)) if (p.get("flow") or 0) < 0][:3]
-    new = [p.get("ticker") or p.get("issuer") for p in sorted(ps, key=lambda p: -(p.get("value") or 0)) if p.get("label") == "신규 편입"][:5]
-    exits = [p.get("ticker") or p.get("issuer") for p in sorted(ps, key=lambda p: -(p.get("prev_value") or 0)) if p.get("label") == "전량 매도"][:5]
+    new = [_name(p) for p in sorted(ps, key=lambda p: -(p.get("value") or 0)) if p.get("label") == "신규 편입"][:5]
+    exits = [_name(p) for p in sorted(ps, key=lambda p: -(p.get("prev_value") or 0)) if p.get("label") == "전량 매도"][:5]
 
     bits = []
     if shifts:
@@ -78,8 +95,9 @@ def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date
     line = f"{tag} — " + ", ".join(bits)
 
     since = (today - timedelta(days=45)).isoformat()
-    f4 = [{"d": t["date"], "t": t.get("ticker"), "sig": t.get("signal"), "x": t.get("detail", ""), "u": t.get("url", "")}
-          for t in timeline if t.get("investor") == inv["id"] and t.get("form") != "13F-HR" and t.get("date", "") >= since][:3]
+    f4 = [{"d": t["date"], "t": t.get("ticker"), "f": t.get("form", ""), "sig": t.get("signal"), "x": t.get("detail", ""), "u": t.get("url", ""),
+           **({"pct": t["pct"], "prev_pct": t.get("prev_pct")} if t.get("pct") is not None else {})}
+          for t in timeline if t.get("investor") == inv["id"] and t.get("form") != "13F-HR" and not t.get("own") and t.get("date", "") >= since][:3]
     nsince = (today - timedelta(days=21)).isoformat()
     nw = [{"d": n.get("date"), "t": n.get("title_ko") or n.get("title"), "u": n.get("url"), "k": n.get("kind", ""),
            "s": (n.get("summary") or [""])[0] if isinstance(n.get("summary"), list) else (n.get("summary") or ""),
@@ -93,7 +111,8 @@ def investor_flow(inv: dict, timeline: list[dict], news: list[dict], today: date
             "buy": round(buy), "sell": round(sell), "net": round(net), "net_pct": round(net_pct, 1), "turnover": round(turnover, 1),
             "total": round(total), "prev_total": round(prev_total),
             "n_now": sum(1 for p in ps if (p.get("value") or 0) > 0), "n_prev": sum(1 for p in ps if (p.get("prev_value") or 0) > 0),
-            "buys": buys, "sells": sells, "new": new, "exits": exits, "sectors": sector_rows[:8], "form4": f4, "news": nw}
+            "buys": buys, "sells": sells, "new": new, "exits": exits, "sectors": sector_rows[:8], "form4": f4, "news": nw,
+            **({"own": [{"t": _name(p), "v": round(p.get("value") or 0)} for p in own if p.get("value")]} if any(p.get("value") for p in own) else {})}
 
 
 def build_flows(dashboard: dict, news: dict | None, old: dict | None = None, today: date | None = None) -> dict:
@@ -109,9 +128,10 @@ def build_flows(dashboard: dict, news: dict | None, old: dict | None = None, tod
     for inv in invs:
         if inv.get("stale"):
             continue
-        base = sum(p.get("prev_value") or 0 for p in inv.get("positions", [])) or inv.get("total_value") or 1
+        ps = [p for p in inv.get("positions", []) if not p.get("own")]
+        base = sum(p.get("prev_value") or 0 for p in ps) or inv.get("total_value") or 1
         hs: dict[str, float] = defaultdict(float)
-        for p in inv.get("positions", []):
+        for p in ps:
             f = p.get("flow") or 0
             sec_net[p.get("sector") or "기타"] += f
             hs[p.get("sector") or "기타"] += f
@@ -121,7 +141,7 @@ def build_flows(dashboard: dict, news: dict | None, old: dict | None = None, tod
 
     cons = dashboard.get("consensus", [])
     def c(o):
-        return {"t": o.get("ticker") or o.get("issuer", "")[:10], "n": o.get("issuer", ""), "sec": o.get("sector", ""),
+        return {"t": _name(o), "n": o.get("issuer", ""), "sec": o.get("sector", ""),
                 "b": [x["investor"] for x in o.get("buyers", [])], "s": [x["investor"] for x in o.get("sellers", [])]}
     agree_buy = [c(o) for o in cons if len(o.get("buyers", [])) >= 3 and len(o.get("sellers", [])) <= 1][:6]
     agree_sell = [c(o) for o in cons if len(o.get("sellers", [])) >= 3 and len(o.get("buyers", [])) <= 1][:6]
@@ -159,19 +179,19 @@ def build_flows(dashboard: dict, news: dict | None, old: dict | None = None, tod
     qe = f"Q{int(period[5:7]) // 3} {period[:4]}" if len(period) >= 7 else "the latest quarter"
     parts_en = [f"Based on {qe} 13F filings, of {len(live)} tracked investors {nb} bought aggressively, {ns} trimmed, {nsw} switched and {nh} held."]
     if inflow or outflow:
-        parts_en.append("Most money went into " + (", ".join(f"{r['s']} ({_usd(r['f'])})" for r in inflow) or "none")
-                        + "; most left " + (", ".join(f"{r['s']} ({_usd(r['f'])})" for r in outflow) or "none") + ".")
+        en = lambda rs: ", ".join(f"{SECTOR_EN.get(r['s'], r['s'])} ({_usd(r['f'])})" for r in rs) or "none"  # noqa: E731
+        parts_en.append(f"Most money went into {en(inflow)}; most left {en(outflow)}.")
     if agree_buy:
         parts_en.append("Stocks bought by several gurus: " + ", ".join(x["t"] for x in agree_buy[:3]) + ".")
     if split:
         parts_en.append("Stocks where buyers and sellers split: " + ", ".join(x["t"] for x in split[:3]) + ".")
-    out = {"generated_at": dashboard.get("generated_at"), "period": period, "lead": " ".join(parts), "lead_en": " ".join(parts_en),
+    out = {"generated_at": dashboard.get("generated_at"), "rules": RULES, "period": period, "lead": " ".join(parts), "lead_en": " ".join(parts_en),
            "counts": {"buy": nb, "sell": ns, "switch": nsw, "hold": nh, "n": len(live)},
            "sectors": sectors, "heat": {"cols": hcols, "rows": [{"id": r["id"], "name": r["name"], "v": [heat.get(r["id"], {}).get(s, 0) for s in hcols]} for r in live]},
            "agree_buy": agree_buy, "agree_sell": agree_sell, "split": split, "styles": styles,
            "investors": sorted(rows, key=lambda r: (r["stale"], -abs(r["net_pct"])))}
-    # 이전 AI 해설은 같은 분기면 유지
-    if old and (old.get("ai") or {}).get("period") == period and (old.get("ai") or {}).get("market_en"):   # 영어판이 없으면 한 번 다시 만듦
+    # 이전 AI 해설은 같은 분기·같은 계산 규칙이면 유지
+    if old and old.get("rules") == RULES and (old.get("ai") or {}).get("period") == period and (old.get("ai") or {}).get("market_en"):   # 영어판이 없으면 한 번 다시 만듦
         out["ai"] = old["ai"]
     return out
 

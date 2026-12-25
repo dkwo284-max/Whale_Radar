@@ -1,5 +1,5 @@
 from meta import sic_sector
-from news import parse_feed, skip_ai_this_run, summarize
+from news import home_slice, parse_feed, skip_ai_this_run, summarize
 
 RSS = """<?xml version="1.0"?><rss version="2.0"><channel>
 <item><title>Buffett's Berkshire trims Apple stake again - Reuters</title><link>https://news.google.com/a</link>
@@ -63,8 +63,44 @@ def test_season_lists_arrived_and_waiting():
     inv = [{"id": "x", "period": "2026-09-30", "filed": "2026-11-10", "stale": False}, {"id": "y", "period": "2026-06-30", "filed": "2026-08-14", "stale": False},
            {"id": "z", "period": "2025-09-30", "filed": "2025-11-03", "stale": True}]
     s = build.season(inv, date(2026, 11, 10))
-    assert s["period"] == "2026-09-30" and s["deadline"] == "2026-11-14" and s["days_left"] == 4
+    assert s["period"] == "2026-09-30" and s["deadline"] == "2026-11-16" and s["days_left"] == 6   # 45일째(11/14)가 토요일이라 월요일로
     assert [a["id"] for a in s["arrived"]] == ["x"] and s["waiting"] == ["y"]
+    assert s["next"]["period"] == "2026-12-31"
+
+
+def test_13f_deadline_moves_to_the_next_business_day():
+    from datetime import date
+    import build
+    due = lambda y, m, d: build.due_date(date(y, m, d)).isoformat()  # noqa: E731
+    assert due(2026, 12, 31) == "2027-02-16"   # 2/14 일요일, 2/15 대통령의 날
+    assert due(2025, 12, 31) == "2026-02-17"   # 2/14 토요일, 2/16 대통령의 날
+    assert due(2024, 12, 31) == "2025-02-14" and due(2026, 3, 31) == "2026-05-15" and due(2026, 6, 30) == "2026-08-14"
+    s = build.season([], date(2026, 12, 25))
+    assert s["period"] == "2026-09-30" and s["next"] == {"period": "2026-12-31", "deadline": "2027-02-16", "days_left": 53}
+    assert build.season([], date(2026, 12, 31))["next"]["period"] == "2026-12-31"
+
+
+def test_sector_lookup_retries_and_uses_known_foreign_stocks(monkeypatch, tmp_path):
+    import meta
+    monkeypatch.setattr(meta, "CACHE", tmp_path)
+
+    class S:
+        def __init__(self):
+            self.n = 0
+
+        def json(self, url):
+            if "company_tickers" in url:
+                return {"0": {"ticker": "MCO", "cik_str": 1}, "1": {"ticker": "GLD", "cik_str": 2}}
+            self.n += 1
+            return {"sic": "7323"}
+    sec = S()
+    m = meta.Meta(sec, client=object())
+    m.sector = {"MCO": "ETF·기타", "GLD": "ETF·기타"}                       # 예전에 조회가 실패해 기타로 남은 값
+    assert m.sector_for("MCO", "Moodys Corp") == "금융" and m.sector_for("MCO", "Moodys Corp") == "금융" and sec.n == 1
+    assert m.sector_for("GLD", "Spdr Gold Tr") == "ETF·기타" and sec.n == 1   # 펀드는 다시 찾지 않는다
+    assert m.sector_for(None, "Heineken Holding Nv", "N39338194") == "필수소비재" and m.sector_for(None, "?", "x") == "ETF·기타"
+    m.cusip = {"M8769Q102": None, "881624209": "TEVAN", "x": "WBD*"}
+    assert m.tickers_for({"M8769Q102", "881624209", "x"}) == {"M8769Q102": "TEVA", "881624209": "TEVA", "x": "WBD"}
 
 
 def test_notify_diff_only_new_filings():
@@ -105,3 +141,19 @@ def test_llm_picks_model_by_role(monkeypatch):
     g = Gemini(cfg, httpx.Client(transport=httpx.MockTransport(handler)))
     g.json_call("s", "u", {}); g.json_call("s", "u", {}, task="insight")
     assert seen == ["gemini-3.8-flash", "gemini-4-hydrogen"]                  # 실제 실행: 수집 Flash, 요약·인사이트 Hydrogen
+
+
+def test_home_slice_keeps_newest_calls_and_each_investor():
+    from datetime import date, timedelta
+    today = date(2026, 12, 25)
+    day = lambda n: (today - timedelta(days=n)).isoformat()  # noqa: E731
+    items = [{"id": f"n{i:03d}", "investor": "buffett", "date": day(i // 5), "calls": []} for i in range(60)]
+    items += [{"id": "old1", "investor": "burry", "date": day(50), "calls": []}, {"id": "old2", "investor": "burry", "date": day(51), "calls": []}]
+    items += [{"id": "c1", "investor": "buffett", "date": day(20), "calls": [{"ticker": "OXY"}, {"ticker": "OXY"}, {"ticker": "KO"}]},
+              {"id": "c2", "investor": "buffett", "date": day(40), "calls": [{"ticker": "OXY"}]}]
+    h = home_slice({"generated_at": "g", "ai": "gemini", "items": items}, today, top=10)
+    got = [x["id"] for x in h["items"]]
+    assert len(got) == 10 + 2 + 2 and {"old1", "old2", "c1", "c2"} <= set(got)
+    assert got[0] == "n004" and h["total"] == 64                     # 같은 날은 번호가 큰 것부터 (원래 정렬과 같음)
+    assert h["tk"] == {"KO": 1, "OXY": 1}                            # 기사마다 한 번, 30일 안만
+    assert sum(len(v) for v in h["ids"].values()) == 61 and day(50) not in h["ids"]

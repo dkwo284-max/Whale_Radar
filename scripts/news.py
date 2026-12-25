@@ -238,6 +238,29 @@ def skip_ai_this_run(n_new: int, first_of_day: bool, min_new: int) -> bool:
     return n_new > 0 and not first_of_day and n_new < min_new
 
 
+def home_slice(news: dict, today: date, days: int = 30, top: int = 40, calls: int = 12, each: int = 3) -> dict:
+    """첫 화면용 작은 뉴스 파일(news-home.json). 전체(news.json)는 약 2MB라 뉴스 탭·검색·상세 화면을 열 때만 받는다.
+
+    items = 최신 top 건 + 종목 논조가 담긴 최신 calls 건 + 투자자마다 최신 each 건,
+    ids = 새 기사 수를 세기 위한 최근 days 일 치 {날짜: [번호…]}, tk = 그 기간에 종목마다 언급된 기사 수."""
+    items = sorted(news.get("items", []), key=lambda x: (x["date"], x["id"]), reverse=True)
+    since = (today - timedelta(days=days)).isoformat()
+    keep = {x["id"] for x in items[:top]} | {x["id"] for x in [x for x in items if x.get("calls")][:calls]}
+    seen: dict[str, int] = {}
+    ids: dict[str, list[str]] = {}
+    tk: dict[str, int] = {}
+    for x in items:
+        seen[x["investor"]] = seen.get(x["investor"], 0) + 1
+        if seen[x["investor"]] <= each:
+            keep.add(x["id"])
+        if x["date"] >= since:
+            ids.setdefault(x["date"], []).append(x["id"])
+            for t in {c["ticker"] for c in x.get("calls", []) if c.get("ticker")}:
+                tk[t] = tk.get(t, 0) + 1
+    return {"generated_at": news.get("generated_at"), "ai": news.get("ai"), "total": len(items), "days": days,
+            "ids": ids, "tk": dict(sorted(tk.items(), key=lambda kv: (-kv[1], kv[0]))), "items": [x for x in items if x["id"] in keep]}
+
+
 def update_news(cfg: dict, old: dict, llm: Gemini, client: httpx.Client | None = None, first_of_day: bool = True) -> dict:
     own = client is None
     client = client or httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (compatible; WhaleRadar/1.0)"})

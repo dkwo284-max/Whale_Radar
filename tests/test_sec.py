@@ -1,4 +1,4 @@
-from sec import compare, event_from_13dg, parse_form4, parse_index_parties, parse_infotable
+from sec import clean_name, compare, event_from_13dg, events, parse_form4, parse_index_parties, parse_infotable, parse_stake, same_company, stake_event
 
 INFO = """<?xml version="1.0" encoding="UTF-8"?>
 <ns1:informationTable xmlns:ns1="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -60,3 +60,78 @@ def test_parse_index_parties_and_event():
     assert p["Subject"] == {"name": "Uber Technologies, Inc", "cik": 1543151} and p["Filed by"]["cik"] == 1336528
     assert event_from_13dg("SC 13D", p["Subject"])["title"] == "Uber Technologies, Inc 5% 이상 지분 취득(경영 참여 가능)"
     assert event_from_13dg("SCHEDULE 13G/A", p["Subject"])["signal"] is None
+
+
+# ── 이름 정리 · 회사 번호 변경 · 지분율 (2026-12) ─────────────
+
+def test_clean_name_unescapes_and_drops_state_suffix():
+    assert clean_name("TELEPHONE &amp; DATA SYSTEMS INC /DE/") == "Telephone & Data Systems Inc"
+    assert clean_name("TELEPHONE &amp;amp; DATA SYSTEMS INC /DE/") == "Telephone & Data Systems Inc"
+    assert clean_name("VERISIGN INC/CA") == "Verisign Inc" and clean_name("Pershing Square SPARC Holdings, Ltd./DE") == "Pershing Square Sparc Holdings, Ltd."
+    assert clean_name("MCDONALD'S CORP") == "Mcdonald's Corp" and clean_name("QUAD/GRAPHICS, INC.") == "Quad/Graphics, Inc."
+    idx = IDX.replace("UBER TECHNOLOGIES, INC", "TELEPHONE &amp; DATA SYSTEMS INC /DE/")
+    assert parse_index_parties(idx)["Subject"]["name"] == "Telephone & Data Systems Inc"
+
+
+def test_compare_joins_a_company_whose_number_changed():
+    """테바: ADR 이 없어지고 보통주로 바뀌어 번호가 달라짐 — '새로 삼 + 전부 팖'이 아니라 비중 변화로."""
+    prev = {"881624209": {"issuer": "Teva Pharmaceutical Inds Ltd", "value": 3400, "shares": 100}, "116794108": {"issuer": "Bruker Corp", "value": 1000, "shares": 25}}
+    cur = {"M8769Q102": {"issuer": "Teva Pharmaceutical Inds Ltd", "value": 5940, "shares": 150}, "116794207": {"issuer": "Bruker Corp", "value": 1300, "shares": 5}}
+    got = {p["cusip"]: p for p in compare(cur, prev, 5)}
+    assert set(got) == {"M8769Q102", "116794108", "116794207"}
+    assert (got["M8769Q102"]["label"], got["M8769Q102"]["change_pct"], got["M8769Q102"]["prev_value"]) == ("비중 확대", 50.0, 3400)
+    assert got["116794207"]["label"] == "신규 편입" and got["116794108"]["label"] == "전량 매도"   # 보통주 → 우선주는 다른 종목(한 주 값이 크게 다름)
+    assert same_company({"a": {"issuer": "X Corp"}, "b": {"issuer": "X Inc"}}, {"c": {"issuer": "X Ltd"}}) == {}   # 짝이 하나로 정해지지 않으면 잇지 않는다
+
+
+G13 = """<?xml version="1.0" encoding="UTF-8"?><edgarSubmission xmlns="http://www.sec.gov/edgar/schedule13g"><formData>
+ <coverPageHeaderReportingPersonDetails><reportingPersonName>A</reportingPersonName>
+  <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>41000000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares><classPercent>6.3</classPercent></coverPageHeaderReportingPersonDetails>
+ <coverPageHeaderReportingPersonDetails><reportingPersonName>B</reportingPersonName>
+  <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>1000000</reportingPersonBeneficiallyOwnedAggregateNumberOfShares><classPercent>0.2</classPercent></coverPageHeaderReportingPersonDetails>
+</formData></edgarSubmission>"""
+D13 = """<?xml version="1.0" encoding="UTF-8"?><edgarSubmission xmlns="http://www.sec.gov/edgar/schedule13D"><formData><reportingPersons><reportingPersonInfo>
+ <aggregateAmountOwned>12,345,678.00</aggregateAmountOwned><percentOfClass>14.1</percentOfClass></reportingPersonInfo></reportingPersons></formData></edgarSubmission>"""
+
+
+def test_parse_stake_reads_new_forms_and_old_pages():
+    assert parse_stake(G13) == {"pct": 6.3, "sh": 41000000}
+    assert parse_stake(D13) == {"pct": 14.1, "sh": 12345678}
+    old = "<html><p>PERCENT OF CLASS REPRESENTED BY AMOUNT IN ROW (9)</p><p>7.25%</p><p>TYPE OF REPORTING PERSON</p></html>"
+    assert parse_stake(old)["pct"] == 7.25 and parse_stake("<html>nothing</html>") == {"pct": None, "sh": None}
+
+
+def test_stake_event_shows_the_change():
+    s = {"name": "Uber Technologies, Inc", "cik": 1}
+    ev = stake_event("SCHEDULE 13G/A", s, {"pct": 7.4, "sh": 10}, {"pct": 6.1, "d": "2026-08-14"})
+    assert (ev["signal"], ev["title"]) == ("BUY", "Uber Technologies, Inc 지분 6.1% → 7.4%") and "+1.3%p" in ev["detail"] and "2026-08-14" in ev["detail"]
+    assert stake_event("SCHEDULE 13D/A", s, {"pct": 0.0, "sh": 0}, {"pct": 9.0, "d": "2026-08-14"})["signal"] == "SELL"
+    assert stake_event("SCHEDULE 13G/A", s, {"pct": 5.0, "sh": 1}, {"pct": 5.05, "d": "x"})["title"].endswith("5% 유지")
+    first = stake_event("SCHEDULE 13G", s, {"pct": 5.2, "sh": 1}, None)
+    assert first["signal"] == "BUY" and first["title"].endswith("지분 5.2% 취득")
+    assert stake_event("SCHEDULE 13G/A", s, {"pct": 5.2, "sh": 1}, None)["signal"] is None   # 직전 신고를 모르면 방향을 말하지 않는다
+
+
+class FakeSEC:
+    def __init__(self, pages):
+        self.pages, self.calls = pages, []
+
+    def text(self, url):
+        self.calls.append(url)
+        return next(v for k, v in self.pages.items() if url.endswith(k))
+
+
+def test_events_compares_with_the_previous_filing_and_reads_each_once():
+    from datetime import date, timedelta
+    day = lambda n: (date.today() - timedelta(days=n)).isoformat()  # noqa: E731
+    row = lambda acc, n, form: {"accessionNumber": acc, "filingDate": day(n), "form": form, "primaryDocument": "xslSCHEDULE_13G_X01/primary_doc.xml"}  # noqa: E731
+    rows = [row("0-26-3", 3, "SCHEDULE 13G/A"), row("0-26-2", 200, "SCHEDULE 13G/A"), row("0-25-1", 400, "SCHEDULE 13G")]
+    pages = {"0-26-3-index.htm": IDX, "0-26-2-index.htm": IDX, "0-25-1-index.htm": IDX,
+             "0263/primary_doc.xml": G13, "0262/primary_doc.xml": G13.replace("6.3", "5.1"), "0251/primary_doc.xml": G13.replace("6.3", "9.9")}
+    sec, seen = FakeSEC(pages), {}
+    evs = events(sec, 1336528, rows, 180, 10, {1543151: "UBER"}, seen, budget=[5])
+    assert len(evs) == 1 and evs[0]["title"] == "Uber Technologies, Inc 지분 5.1% → 6.3%" and evs[0]["ticker"] == "UBER" and evs[0]["form"] == "SC 13G/A"
+    n = len(sec.calls)
+    assert set(seen) == {"0-26-3", "0-26-2"} and n == 4                                   # 바로 앞 신고까지만 읽는다
+    assert events(sec, 1336528, rows, 180, 10, {}, seen, budget=[5])[0]["prev_pct"] == 5.1 and len(sec.calls) == n   # 두 번째 실행은 다시 받지 않는다
+    assert events(FakeSEC(pages), 1336528, rows, 180, 10, {}, {}, budget=[0])[0]["title"].endswith("지분 6.3% 신고")   # 이번 몫을 다 쓰면 다음 실행에서

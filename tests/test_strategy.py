@@ -50,6 +50,32 @@ def test_pick_rules():
     assert set(new) == {"B"} and st.new_buys(q("2024-06-30", {"A": 1}), None, TK, 0.01) == {}
 
 
+def test_ties_are_cut_by_weight_not_by_name(monkeypatch):
+    """한 표짜리 종목이 많을 때 알파벳 뒤쪽 종목(SPY, TSLA …)이 이유 없이 빠지지 않아야 한다."""
+    monkeypatch.setattr(st, "MAX_NAMES", 3)
+    ws = {"a": {"AA": .05, "B": .04}, "b": {"Z": .4, "C": .02}, "c": {"Y": .3, "Z": .2}}
+    got = st.pick_conviction(ws, 2)
+    assert set(got) == {"Z", "Y", "AA"} and got["Z"] == .5              # 두 표를 받은 Z, 그다음 담은 비중이 큰 Y·AA
+    assert set(st.norm({"A": .25, "B": .25, "Y": .25, "Z": .25}, 2, {"Z": .9, "Y": .5, "A": .1})) == {"Z", "Y"}
+    assert set(st.mix([{"A": .5, "Z": .5}, {"B": .5, "Y": .5}], 2, {"Z": 1, "Y": 1})) == {"Y", "Z"}
+
+
+def test_a_changed_company_number_is_not_a_new_buy():
+    cur, prev = q("2024-06-30", {"NEWNO": 60, "X": 40}), q("2024-03-31", {"OLDNO": 60, "Y": 40})
+    cur["h"]["NEWNO"]["n"] = prev["h"]["OLDNO"]["n"] = "Teva Pharmaceutical Inds Ltd"
+    assert set(st.new_buys(cur, prev, {"NEWNO": "TEVA", "OLDNO": None, "X": "X", "Y": "Y"}, 0.01)) == {"X"}
+
+
+def test_live_track_starts_a_new_leg_when_the_rules_change():
+    per, px, today = world()
+    out = st.build(per, TK, px, today, {})
+    old = {"legs": [{"start": "2026-01-10", "pick": st.recommended(out)[0], "period": st.recommended(out)[2], "w": {"A": 1.0}}]}   # 규칙 번호가 없던 때의 기록
+    ledger, live = st.live_track(old, *st.recommended(out), px, "2026-03-01")
+    assert len(ledger["legs"]) == 2 and ledger["legs"][0]["w"] == {"A": 1.0} and ledger["legs"][1]["rules"] == st.RULES
+    assert [g["rules"] for g in live["legs"]] == [1, st.RULES]
+    assert len(st.live_track(ledger, *st.recommended(out), px, "2026-03-05")[0]["legs"]) == 2
+
+
 def test_build_end_to_end_momentum_follows_the_winner():
     per, px, today = world()
     out = st.build(per, TK, px, today, {"win": "승자", "mid": "중간", "lose": "패자"})

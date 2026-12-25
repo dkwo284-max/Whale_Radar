@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 import yaml
 
 from common import CACHE, DATA, ROOT, log, read_json, write_json
-from etf import PERIODS, div_union, drop_stale, exclusion_reason, make_row, market_as_of, rank_union, us_listed_country
+from etf import PERIODS, div_union, drop_stale, exclusion_reason, fund_name, make_row, market_as_of, one_per_asset, rank_union, us_listed_country
 
 SYMDIR = "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt"
 EXCH = {"Q": "NASDAQ", "N": "NYSE", "P": "NYSE Arca", "Z": "Cboe BZX", "A": "NYSE American", "V": "IEX"}
@@ -54,7 +54,7 @@ def us_universe(cfg: dict, warnings: list[str]) -> tuple[list[dict], dict]:
             sym = f[ix["Symbol"]]
             if not sym or any(ch in sym for ch in "$^ ") or len(sym) > 6:
                 continue
-            listing[sym] = {"n": f[ix["Security Name"]].strip(), "x": EXCH.get(f[ix["Listing Exchange"]], f[ix["Listing Exchange"]])}
+            listing[sym] = {"n": fund_name(f[ix["Security Name"]]), "x": EXCH.get(f[ix["Listing Exchange"]], f[ix["Listing Exchange"]])}
     else:
         listing = cached.get("listing", {})
     excl = {"leveraged": 0, "inverse": 0, "vix": 0, "manual": 0, "other_country": 0}
@@ -62,6 +62,9 @@ def us_universe(cfg: dict, warnings: list[str]) -> tuple[list[dict], dict]:
     manual = set(cfg.get("exclude") or [])
     force_inc = set(cfg.get("force_include") or [])
     force_c = cfg.get("force_country") or {}
+    for sym, nm in (cfg.get("names") or {}).items():
+        if sym in listing:
+            listing[sym]["n"] = nm
     for sym, m in sorted(listing.items()):
         y = sym.replace(".", "-")
         if y in manual:
@@ -338,12 +341,12 @@ def home_subset(data: dict, n: int = 3) -> dict:
     rows = []
     for c in ("us", "cn", "in"):
         pool = [r for r in data.get("rows", []) if r.get("c") == c and r.get("r") and r["r"][0] is not None]
-        pick = sorted(pool, key=lambda r: -r["r"][0])[:n] + sorted(pool, key=lambda r: r["r"][0])[:n]
+        pick = one_per_asset(sorted(pool, key=lambda r: -r["r"][0]), n) + one_per_asset(sorted(pool, key=lambda r: r["r"][0]), n)
         seen = set()
         for r in pick:
             if r["y"] not in seen:
                 seen.add(r["y"])
-                rows.append({k: r[k] for k in ("t", "y", "n", "c", "l", "th") if k in r} | {"r": r["r"][:1]})
+                rows.append({k: r[k] for k in ("t", "y", "n", "c", "l", "th", "g", "tv") if k in r} | {"r": r["r"][:1]})
     return {"generated_at": data.get("generated_at"), "home": True, "rows": rows}
 
 

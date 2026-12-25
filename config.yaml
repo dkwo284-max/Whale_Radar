@@ -9,7 +9,8 @@ sec:
   threshold_pct: 5           # 직전 분기 대비 보유 수량 ±5% 이상이면 BUY/SELL, 사이는 HOLD
   top_positions: 50          # 투자자별로 보여줄 종목 수 (평가액 큰 순, 전량 매도 포함)
   timeline_days: 180         # Form 4·13D/G 를 몇 일치 모을지
-  max_event_filings: 12      # 투자자별로 내용까지 읽을 최근 Form 4·13D/G 수
+  max_event_filings: 40      # 투자자별로 내용까지 읽을 최근 Form 4·13D/G 수 (13D/G 는 한 번 읽으면 cache/stakes.json 에 남김)
+  stake_history_reads: 120   # 직전 13D/G 를 찾느라 한 번 실행에 새로 읽을 옛 신고 수 (나머지는 다음 날 이어서)
   stale_days: 200            # 마지막 13F 기준일이 이보다 오래되면 '최근 공시 없음'
 
 news:
@@ -42,19 +43,20 @@ notify:
   forms: ["13F", "4", "13DG", "strategy"]    # 알릴 종류 (strategy = 추천 조합이 새 분기 13F 로 다시 짜였을 때)
 
 # 추적할 투자자 — cik 는 SEC 기관 번호(https://www.sec.gov/cgi-bin/browse-edgar 에서 검색)
+# own 은 '자기 회사' 이름의 앞부분. 그 회사 주식은 보유 목록에는 보이지만 순매수·함께 산 종목·따라 하기 조합·성적에는 넣지 않습니다.
 # news 는 Google 뉴스 검색어. 실행할 때 SEC 등록 이름과 맞는지 확인해 경고를 남깁니다(expect).
 investors:
   # 워런 버핏 별세(2026-12-01). 13F 는 버크셔 명의(같은 CIK)로 계속 나와서 id 는 그대로 두고 이름만 바꿈 — 과거 성적·보유 기록 유지
   - { id: buffett,      name: "그렉 에이블",      firm: "Berkshire Hathaway · 버핏 후계 CEO · 가치투자", cik: 1067983, expect: "BERKSHIRE HATHAWAY", news: '"Berkshire Hathaway" OR "Greg Abel"', note: "워런 버핏이 2026년 12월 1일 별세했어요. 버크셔의 13F 는 같은 명의로 계속 나오고, 2025년까지의 성적은 버핏 시절 기록이에요." }
   # 2026-06 분기부터 13F 를 상장 모회사(Pershing Square Inc., CIK 2026053) 명의로 냄 — 이전 분기는 prev_ciks 에서 읽는다
-  - { id: ackman,       name: "빌 애크먼",        firm: "Pershing Square · 행동주의",        cik: 2026053, prev_ciks: [1336528], expect: "PERSHING SQUARE",    news: '"Bill Ackman" OR "Pershing Square"' }
+  - { id: ackman,       name: "빌 애크먼",        firm: "Pershing Square · 행동주의",        cik: 2026053, prev_ciks: [1336528], expect: "PERSHING SQUARE",    news: '"Bill Ackman" OR "Pershing Square"', own: "Pershing Square" }
   - { id: burry,        name: "마이클 버리",      firm: "Scion Asset Management · 역발상",   cik: 1649339, expect: "SCION ASSET",        news: '"Michael Burry"', note: "2025-09 분기 이후 13F 를 내지 않고 있어요(운용사 등록 해제 보도). 뉴스·인터뷰만 계속 모읍니다." }
   - { id: druckenmiller, name: "스탠리 드러켄밀러", firm: "Duquesne Family Office · 매크로",  cik: 1536411, expect: "DUQUESNE",           news: '"Stanley Druckenmiller" OR "Druckenmiller"' }
   - { id: tepper,       name: "데이비드 테퍼",    firm: "Appaloosa · 이벤트 드리븐",         cik: 1656456, expect: "APPALOOSA",          news: '"David Tepper" Appaloosa' }
   - { id: dalio,        name: "레이 달리오",      firm: "Bridgewater Associates · 매크로",   cik: 1350694, expect: "BRIDGEWATER",        news: '"Ray Dalio" OR "Bridgewater Associates"' }
-  - { id: loeb,         name: "댄 로브",          firm: "Third Point · 행동주의",            cik: 1040273, expect: "THIRD POINT",        news: '"Dan Loeb" OR "Third Point"' }
+  - { id: loeb,         name: "댄 로브",          firm: "Third Point · 행동주의",            cik: 1040273, expect: "THIRD POINT",        news: '"Dan Loeb" OR "Third Point"', own: "Third Point" }
   - { id: klarman,      name: "세스 클라먼",      firm: "Baupost Group · 가치투자",          cik: 1061768, expect: "BAUPOST",            news: '"Seth Klarman" OR "Baupost"' }
-  - { id: icahn,        name: "칼 아이칸",        firm: "Icahn Capital · 행동주의",          cik: 921669,  expect: "ICAHN",              news: '"Carl Icahn"' }
+  - { id: icahn,        name: "칼 아이칸",        firm: "Icahn Capital · 행동주의",          cik: 921669,  expect: "ICAHN",              news: '"Carl Icahn"', own: "Icahn Enterprises" }
   - { id: wood,         name: "캐시 우드",        firm: "ARK Invest · 혁신 성장주",          cik: 1697748, expect: "ARK INVESTMENT",     news: '"Cathie Wood" OR "ARK Invest"' }
   - { id: lilu,         name: "리 루",            firm: "Himalaya Capital · 가치투자",       cik: 1709323, expect: "HIMALAYA",           news: '"Li Lu" Himalaya Capital' }
   # 2024 년부터 13F 를 DME Capital Management(CIK 1489933) 명의로 냄 — 이전 분기는 prev_ciks(Greenlight Capital Inc)

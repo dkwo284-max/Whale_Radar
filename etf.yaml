@@ -20,6 +20,8 @@ exclude: [SVIX, SVOL, UVIX, UVXY, VIXY, VIXM, VXX, VXZ, SQQQ, TQQQ, SOXL, SOXS, 
 # 이름 규칙으로 잘못 걸러진 ETF 를 되살리기 / 나라를 강제로 지정
 force_include: []
 force_country: {}          # 예: { KWEB: cn }
+# 상장 목록에 이름이 없는 ETF ('Common Shares of Beneficial Interest' 라고만 적힌 것)
+names: { BITW: "Bitwise 10 Crypto Index ETF" }
 
 local:
   cn:   # 상해(.SS)·심천(.SZ)·홍콩(.HK)

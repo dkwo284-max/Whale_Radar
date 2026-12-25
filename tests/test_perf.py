@@ -75,3 +75,63 @@ def test_pick_fuller_prefers_the_complete_filing_for_a_quarter():
     qs = [{"period": "2026-03-31", "total": 5, "h": {"a": 1}}, {"period": "2026-03-31", "total": 900, "h": {"b": 1}}, {"period": "2025-12-31", "total": 7, "h": {"c": 1}}]
     out = perf.pick_fuller(qs)
     assert [q["period"] for q in out] == ["2025-12-31", "2026-03-31"] and out[1]["total"] == 900
+
+
+def test_split_ratio_only_picks_real_splits():
+    assert perf.split_ratio(10.04) == 10 and perf.split_ratio(2.01) == 2 and perf.split_ratio(1.51) == 1.5
+    assert perf.split_ratio(1 / 8 * 1.01) == 1 / 8                      # 8:1 병합
+    assert perf.split_ratio(1.0) == perf.split_ratio(1.02) == perf.split_ratio(1.281) == 1   # 배당·분사는 분할이 아님
+    assert perf.split_ratio(0.001) == 1 and perf.split_ratio(0) == 1    # 단위가 잘못된 값
+
+
+def _q(period, h, total=None):
+    return {"period": period, "filed": period, "total": total or sum(v for v, _ in h.values()),
+            "h": {c: {"v": v, "n": c, "s": s} for c, (v, s) in h.items()}}
+
+
+def test_stock_history_new_buy_exit_and_split():
+    P = ["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+    tick = {"A": "AAA", "B": "BBB", "Z": "ZZZ"}
+    per = {"x": [_q(P[0], {"Z": (1000, 10)}), _q(P[1], {"A": (400_000, 1000), "Z": (600_000, 10)}),
+                 _q(P[2], {"A": (420_000, 10_000), "Z": (580_000, 10)}), _q(P[3], {"A": (880_000, 20_000)})],   # A: 4월에 10:1 분할, 3분기에 두 배로
+           "y": [_q(P[0], {"B": (50, 5)}), _q(P[1], {"A": (400, 1), "B": (600, 60)}), _q(P[2], {"B": (1000, 100)}), _q(P[3], {"B": (900, 90)})]}
+    px = {"AAA": perf.Series(P, [38, 40, 42, 44]), "BBB": perf.Series(P, [10, 10, 10, 10])}
+    out = perf.stock_history(per, tick, px)
+    assert out["q"] == P
+    a = out["t"]["AAA"]
+    assert a["x"][0] == 1 and a["x"][1] == [40, 42, 100]
+    assert a["x"][2] == [10, 10, 20]                                   # 천 주, 분할 뒤 기준: 그대로 → 두 배
+    assert a["y"] == [1, [40, 0, 0], [0.01, 0, 0]]                     # 예전에 들고 있던 대가도 나온다
+    assert out["t"]["ZZZ"]["x"][1][-1] == 0                            # 이번 분기에 다 판 종목
+    assert out["t"]["BBB"]["y"][2] == [0.005, 0.06, 0.1, 0.09]
+
+
+def test_stock_history_unknown_when_list_is_full():
+    full = {f"F{i}": (100, 1) for i in range(perf.KEEP - 1)}
+    P = ["2026-06-30", "2026-09-30"]
+    per = {"x": [_q("2026-03-31", {"A": (500, 5), **full}), _q(P[0], {"B": (100, 1), **full}), _q(P[1], {"A": (500, 5), **full})],
+           "y": [_q(P[1], {"A": (10, 1)})]}
+    out = perf.stock_history(per, {"A": "AAA", "B": "BBB"}, {})
+    assert out["t"]["AAA"]["x"][2] == [0.005, None, 0.005]             # 상위 60종목이 꽉 찬 분기에 안 보이면 '모름'
+    assert out["t"]["AAA"]["y"][0] == 2
+
+
+def test_holdings_rereads_old_cache_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(perf, "CACHE13F", tmp_path)
+    row = {"accessionNumber": "0001-26-000001", "filingDate": "2026-11-14", "reportDate": "2026-09-30"}
+    perf.write_json(tmp_path / "7" / "0001-26-000001.json", {"period": "2026-09-30", "filed": "2026-11-14", "total": 10, "h": {"A": {"v": 10, "n": "Acme"}}})
+    calls = []
+    monkeypatch.setattr(perf, "find_infotable", lambda *a: calls.append(a) or "u")
+    monkeypatch.setattr(perf, "parse_infotable", lambda *a: {"A": {"value": 10.0, "issuer": "Acme", "shares": 5.0}})
+
+    class S:
+        def text(self, url):
+            return ""
+    assert perf.holdings(S(), 7, row)["h"]["A"]["s"] == 5
+    assert perf.holdings(S(), 7, row)["h"]["A"]["s"] == 5 and len(calls) == 1
+
+    def boom(*a):
+        raise RuntimeError("503")
+    perf.write_json(tmp_path / "7" / "0001-26-000001.json", {"period": "2026-09-30", "filed": "2026-11-14", "total": 10, "h": {"A": {"v": 10, "n": "Acme"}}})
+    monkeypatch.setattr(perf, "find_infotable", boom)
+    assert perf.holdings(S(), 7, row)["total"] == 10                    # 다시 읽기에 실패하면 예전 파일을 그대로 쓴다

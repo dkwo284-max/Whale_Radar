@@ -1,4 +1,4 @@
-"""Whale Radar 파이프라인: SEC 공시 + 뉴스 → web/data/dashboard.json, web/data/news.json
+"""Whale Radar 파이프라인: SEC 공시 + 뉴스 → web/data/dashboard.json, web/data/news.json(전체), web/data/news-home.json(첫 화면용)
 
     python scripts/build.py              # 전체 (SEC + 뉴스 + AI 요약)
     python scripts/build.py --no-news    # SEC 공시만
@@ -12,7 +12,7 @@ import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-from common import DATA, ROOT, SEC, load_config, log, read_json, write_json
+from common import CACHE, DATA, ROOT, SEC, is_own, load_config, log, read_json, write_json
 from meta import Meta
 from sec import BROWSE, SUBMISSIONS, compare, events, filings, latest_13f
 
@@ -51,12 +51,15 @@ def investor_block(sec: SEC, inv: dict, cfg: dict, warnings: list[str]) -> tuple
             for p in positions:
                 p.update(signal="HOLD", label="유지", change_pct=None, flow=0)
             warnings.append(f"{inv['name']}: 직전 분기 13F 가 없어 변화 비교를 못 했습니다.")
+        for p in positions:
+            if is_own(inv, p["issuer"]):
+                p["own"] = True
         stale_cut = (date.today() - timedelta(days=int(scfg.get("stale_days", 200)))).isoformat()
         block.update(period=cur["reportDate"], prev_period=prev["reportDate"] if prev else None, filed=cur["filingDate"],
                      filing_url=cur["url"], total_value=round(sum(h["value"] for h in cur["holdings"].values())),
                      stale=cur["reportDate"] < stale_cut)
-        buys = sum(1 for p in positions if p["signal"] == "BUY")
-        sells = sum(1 for p in positions if p["signal"] == "SELL")
+        buys = sum(1 for p in positions if p["signal"] == "BUY" and not p.get("own"))
+        sells = sum(1 for p in positions if p["signal"] == "SELL" and not p.get("own"))
         timeline.append({"date": cur["filingDate"], "investor": inv["id"], "form": "13F-HR",
                          "title": f"{cur['reportDate'][:7]} 분기 보유종목 공시", "signal": None, "ticker": None, "issuer": None,
                          "detail": f"신규·확대 {buys} · 축소·매도 {sells}", "url": cur["url"]})
@@ -65,17 +68,30 @@ def investor_block(sec: SEC, inv: dict, cfg: dict, warnings: list[str]) -> tuple
     return block, positions, timeline, rows
 
 
+def due_date(period: date) -> date:
+    """13F 마감: 분기 말 + 45일. 주말이나 미국 공휴일이면 다음 영업일로 밀린다.
+    45일째는 늘 2/14·5/15·8/14·11/14 라서, 그 뒤 며칠 안에 올 수 있는 공휴일은 대통령의 날(2월 셋째 월요일)뿐이다."""
+    d = period + timedelta(days=45)
+    feb1 = date(d.year, 2, 1)
+    presidents = feb1 + timedelta(days=(7 - feb1.weekday()) % 7 + 14)
+    while d.weekday() >= 5 or d == presidents:
+        d += timedelta(days=1)
+    return d
+
+
 def season(investors: list[dict], today: date) -> dict:
-    """13F 시즌: 가장 최근에 끝난 분기와 마감(분기 말 + 45일), 그 분기 공시가 도착한 대가·기다리는 대가.
+    """13F 시즌: 가장 최근에 끝난 분기와 마감, 그 분기 공시가 도착한 대가·기다리는 대가, 다음 분기 마감(next).
     공시가 끊긴(stale) 대가는 기다리는 목록에서 뺀다."""
-    y, m = today.year, today.month
-    q_end = [date(y - 1, 12, 31), date(y, 3, 31), date(y, 6, 30), date(y, 9, 30), date(y, 12, 31)]
+    y = today.year
+    q_end = [date(y - 1, 12, 31), date(y, 3, 31), date(y, 6, 30), date(y, 9, 30), date(y, 12, 31), date(y + 1, 3, 31)]
     period = max(d for d in q_end if d < today)
-    deadline = period + timedelta(days=45)
+    deadline = due_date(period)
+    nxt = min(d for d in q_end if d >= today)
     arrived = [{"id": b["id"], "filed": b["filed"]} for b in investors if b.get("period") == period.isoformat()]
     waiting = [b["id"] for b in investors if not b["stale"] and b.get("period") and b["period"] < period.isoformat()]
     return {"period": period.isoformat(), "deadline": deadline.isoformat(), "days_left": (deadline - today).days,
-            "arrived": sorted(arrived, key=lambda a: a["filed"] or "", reverse=True), "waiting": waiting}
+            "arrived": sorted(arrived, key=lambda a: a["filed"] or "", reverse=True), "waiting": waiting,
+            "next": {"period": nxt.isoformat(), "deadline": due_date(nxt).isoformat(), "days_left": (due_date(nxt) - today).days}}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -97,13 +113,16 @@ def main(argv: list[str] | None = None) -> int:
     meta = Meta(sec)
     warnings: list[str] = []
     investors, all_pos, timeline = [], {}, []
+    stakes: dict = read_json(CACHE / "stakes.json", {})   # 한 번 읽은 13D·13G {접수 번호: 지분율}
+    budget = [int(scfg.get("stake_history_reads", 120))]
 
     cik_ticker = meta.cik_to_ticker()
     for inv in cfg["investors"]:
         try:
             block, positions, tl, sub_rows = investor_block(sec, inv, cfg, warnings)
-            evs = events(sec, inv["cik"], sub_rows, int(scfg.get("timeline_days", 180)), int(scfg.get("max_event_filings", 12)), cik_ticker)
-            tl += [{"investor": inv["id"], **e} for e in evs]
+            evs = events(sec, inv["cik"], sub_rows, int(scfg.get("timeline_days", 180)), int(scfg.get("max_event_filings", 12)), cik_ticker,
+                         stakes, budget=budget)
+            tl += [{"investor": inv["id"], **e, **({"own": True} if is_own(inv, e.get("issuer") or "") else {})} for e in evs]
         except Exception as e:  # noqa: BLE001 — 한 명 실패해도 나머지는 진행
             log.error("investor %s failed: %s", inv["id"], e)
             warnings.append(f"{inv['name']}: 공시를 읽지 못했습니다 ({str(e)[:80]}).")
@@ -121,18 +140,23 @@ def main(argv: list[str] | None = None) -> int:
         ps = all_pos[block["id"]]
         for p in ps:
             p["ticker"] = tickers.get(p["cusip"])
-            p["sector"] = meta.sector_for(p["ticker"], p["issuer"])
-        block["counts"] = {s: sum(1 for p in ps if p["signal"] == s) for s in ("BUY", "HOLD", "SELL")}
+            p["sector"] = meta.sector_for(p["ticker"], p["issuer"], p["cusip"])
+        block["counts"] = {s: sum(1 for p in ps if p["signal"] == s and not p.get("own")) for s in ("BUY", "HOLD", "SELL")}
         ps.sort(key=lambda p: max(p["value"], p["prev_value"]), reverse=True)
         block["positions"] = sorted(ps[:top_n], key=lambda p: (p["value"] == 0, -p["value"], -p["prev_value"]))
     meta.save()
+    if not args.only:
+        old = (date.today() - timedelta(days=800)).isoformat()
+        write_json(CACHE / "stakes.json", {k: v for k, v in sorted(stakes.items()) if v["d"] >= old})
 
-    # 컨센서스·섹터 흐름 (최근 13F 가 있는 투자자만)
+    # 컨센서스·섹터 흐름 (최근 13F 가 있는 투자자만, 자기 회사 주식은 뺀다)
     live = [b for b in investors if not b["stale"]]
     by_tk: dict[str, dict] = {}
     sectors: dict[str, dict] = defaultdict(lambda: {"buy_flow": 0, "sell_flow": 0, "BUY": 0, "SELL": 0, "HOLD": 0})
     for b in live:
         for p in b["positions"]:
+            if p.get("own"):
+                continue
             key = p["issuer"].lower() or p["ticker"] or p["cusip"]  # 같은 회사의 여러 주식(GOOG·GOOGL)은 한 줄로
             o = by_tk.setdefault(key, {"ticker": p["ticker"], "issuer": p["issuer"], "sector": p["sector"],
                                        "buyers": [], "sellers": [], "holders": [], "flow": 0})
@@ -210,6 +234,11 @@ def main(argv: list[str] | None = None) -> int:
                 log.warning("flows AI failed: %s", e)
             if llm.requests:
                 record(out_dir, today, llm.requests, cfg)
+    news_now = read_json(out_dir / "news.json", {})
+    if news_now.get("items"):   # 첫 화면이 큰 뉴스 파일을 기다리지 않게 작은 파일을 따로 둔다
+        from news import home_slice
+
+        write_json(out_dir / "news-home.json", home_slice(news_now, date.today()))
     log.info("done: %d investors, %d timeline, %d consensus", len(investors), len(timeline), len(consensus))
     from status import write_status
 

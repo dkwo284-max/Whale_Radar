@@ -1,6 +1,6 @@
 name: Investor performance (13F clone portfolios)
 
-# 대가별 13F 복제 포트폴리오의 기간별 성적(1·3·5년, 분기별, S&P500 대비)을 계산해 web/data/performance.json 으로 저장합니다.
+# 대가별 13F 복제 포트폴리오의 기간별 성적(1·3·5년, 분기별, S&P500 대비)을 계산해 web/data/performance.json 으로 저장합니다. 종목별 분기 보유 변화(stock-history.json)도 함께 만듭니다.
 # 매주 일요일 한 번(진행 중 분기 수익률·1년 수익률 갱신) + 수동. 과거 13F 는 cache/13f 에 저장돼 새 분기만 받습니다. AI 는 쓰지 않습니다.
 on:
   workflow_dispatch:
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "whale-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data/performance.json web/data/since-filing.json web/data/strategy.json web/data/status.json cache
+          git add web/data/performance.json web/data/since-filing.json web/data/stock-history.json web/data/strategy.json web/data/status.json cache
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: investor performance"
           for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done

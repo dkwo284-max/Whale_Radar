@@ -6,13 +6,14 @@
   · momentum  성적 상위 대가 추종: 직전 4개 분기 복제 수익률 상위 4명의 상위 10종목
   · consensus 컨센서스 종목: 대가 3명 이상이 함께 든 종목, 겹치는 대가 수로 가중
   · conviction 확신 종목: 각 대가의 비중 1·2위 종목을 같은 비중으로
-  · newbuy    신규 편입 추종: 직전 분기에 없다가 새로 산(비중 1% 이상) 종목
+  · newbuy    새로 산 종목 추종: 직전 분기에 없다가 새로 산(비중 1% 이상) 종목
   · blend     위 네 가지를 25% 씩
   · all       (비교용) 모든 대가를 같은 비중으로
 - 두 기준
   · follow 공시일 기준(기본): 분기 말 + 47일(13F 마감 직후)에, 그때까지 '공시된' 13F 만 보고 다시 짠다 — 실제로 따라 할 수 있는 값
   · qe     분기 말 기준(참고): 분기 말 보유를 그날 바로 알았다고 가정 — 실제로는 불가능한 상한선
 - 미래 정보를 쓰지 않는다: 재조정일에 이미 공시된 13F 와 그날까지의 수익률만 사용한다.
+- 자기 회사 주식(애크먼의 PS, 아이칸의 IEP)은 고른 종목이 아니라서 뺀다. 회사 번호만 바뀐 종목은 '새로 산 종목'으로 치지 않는다.
 - 빠진 것: 거래 비용·세금·환율, 13F 에 없는 공매도·현금·해외 주식. 대가 명단 자체가 '지금 유명한 사람'이라 생기는 생존 편향도 있다.
 """
 from __future__ import annotations
@@ -22,6 +23,10 @@ from datetime import date, timedelta
 
 from perf import BENCH, STALE_DAYS, Series, chain, metrics, sample, turnover, window
 from perf import weights as _weights
+from sec import same_company
+
+RULES = 2           # 종목 고르는 규칙의 판 번호. 바뀌면 실제 추적(live_track)을 그날부터 새 구간으로 잇는다
+                    # 2 (2026-12): '확신 종목'과 '혼합'의 동점을 이름 순이 아니라 대가들이 담은 비중 순으로, 자기 회사 주식 제외, 번호만 바뀐 종목은 새 매수가 아님
 
 LAG_DAYS = 47       # 분기 말 → 재조정일 (마감 45일 + 주말 여유)
 LOOKBACK = 4        # 성적 상위 대가를 고를 때 보는 분기 수 (모든 조합이 이만큼 지난 뒤 함께 시작)
@@ -37,7 +42,7 @@ DEFAULTS = {"momentum": {"top": 4, "lookback": LOOKBACK, "per": 10}, "consensus"
 VARIANTS = {"momentum": [{"top": 3}, {"top": 5}, {"lookback": 2}, {"top": 3, "lookback": 2}, {"top": 5, "lookback": 2}],
             "consensus": [{"min_holders": 2}, {"min_holders": 4}], "conviction": [{"top": 1}, {"top": 3}],
             "newbuy": [{"min_w": 0.005}, {"min_w": 0.02}]}
-LABELS = {"momentum": "성적 상위 대가 추종", "consensus": "컨센서스 종목", "conviction": "확신 종목", "newbuy": "신규 편입 추종",
+LABELS = {"momentum": "성적 상위 대가 추종", "consensus": "컨센서스 종목", "conviction": "확신 종목", "newbuy": "새로 산 종목 추종",
           "blend": "네 가지 혼합", "all": "전체 대가 균등"}
 ORDER = ["momentum", "consensus", "conviction", "newbuy", "blend", "all"]
 
@@ -84,20 +89,21 @@ def weights(h: dict, tickers: dict[str, str | None]) -> dict[str, float]:
     return out
 
 
-def norm(w: dict[str, float], cap: int = MAX_NAMES) -> dict[str, float]:
-    top = dict(sorted(w.items(), key=lambda kv: (-kv[1], kv[0]))[:cap])
+def norm(w: dict[str, float], cap: int = MAX_NAMES, tie: dict[str, float] | None = None) -> dict[str, float]:
+    """비중이 큰 cap 종목만 남겨 다시 100% 로. 비중이 같으면 tie(대가들이 담은 비중의 합)가 큰 쪽을 남긴다."""
+    top = dict(sorted(w.items(), key=lambda kv: (-round(kv[1], 10), -(tie or {}).get(kv[0], 0), kv[0]))[:cap])
     s = sum(top.values())
     return {t: v / s for t, v in top.items()} if s > 0 else {}
 
 
-def mix(parts: list[dict[str, float]], cap: int = MAX_NAMES) -> dict[str, float]:
+def mix(parts: list[dict[str, float]], cap: int = MAX_NAMES, tie: dict[str, float] | None = None) -> dict[str, float]:
     """여러 포트폴리오를 같은 비중으로 합친다 (빈 것은 뺀다)."""
     parts = [p for p in parts if p]
     out: dict[str, float] = {}
     for p in parts:
         for t, v in p.items():
             out[t] = out.get(t, 0) + v / len(parts)
-    return norm(out, cap)
+    return norm(out, cap, tie)
 
 
 # ── 조합 규칙 (순수 함수) ─────────────────────────────────
@@ -121,12 +127,16 @@ def pick_consensus(ws: dict[str, dict[str, float]], min_holders: int) -> dict[st
 
 
 def pick_conviction(ws: dict[str, dict[str, float]], top: int) -> dict[str, float]:
-    """각 대가의 비중 상위 top 종목을 한 표씩 (여러 대가가 고르면 그만큼 커진다)."""
+    """각 대가의 비중 상위 top 종목을 한 표씩 (여러 대가가 고르면 그만큼 커진다).
+    MAX_NAMES 를 넘으면 표가 많은 종목, 그다음 대가들이 담은 비중이 큰 종목 순으로 남긴다 (한 표짜리 동점을 이름 순으로 자르지 않게)."""
     out: dict[str, float] = {}
+    tot: dict[str, float] = {}
     for w in ws.values():
-        for t, _ in sorted(w.items(), key=lambda kv: (-kv[1], kv[0]))[:top]:
+        for t, v in sorted(w.items(), key=lambda kv: (-kv[1], kv[0]))[:top]:
             out[t] = out.get(t, 0) + 1.0
-    return norm(out)
+            tot[t] = tot.get(t, 0) + v
+    keep = sorted(out, key=lambda t: (-out[t], -tot[t], t))[:MAX_NAMES]
+    return norm({t: out[t] for t in keep})
 
 
 def new_buys(q: dict, prev: dict | None, tickers: dict[str, str | None], min_w: float) -> dict[str, float]:
@@ -135,8 +145,11 @@ def new_buys(q: dict, prev: dict | None, tickers: dict[str, str | None], min_w: 
         return {}
     tot = q.get("total") or sum(x["v"] for x in q["h"].values()) or 1
     old = {ALIAS.get(tickers.get(c), tickers.get(c)) or c for c in prev["h"]} | set(prev["h"])
+    renamed = same_company(q["h"], prev["h"], "n")
     out: dict[str, float] = {}
     for c, x in q["h"].items():
+        if c in renamed:
+            continue
         t = tickers.get(c)
         t = ALIAS.get(t, t) if t else t
         if t and c not in old and t not in old and x["v"] / tot >= min_w:
@@ -195,9 +208,13 @@ def portfolios(per, tickers, px, sched, basis, params: dict | None = None) -> li
         w = {"momentum": mom, "consensus": pick_consensus(ws, p["consensus"]["min_holders"]),
              "conviction": pick_conviction(ws, p["conviction"]["top"]), "newbuy": new, "all": mix(list(ws.values()), 40)}
         four = [w[s] for s in ("momentum", "consensus", "conviction", "newbuy")]
-        w["blend"] = mix(four, 30)
+        held: dict[str, float] = {}   # 대가들이 담은 비중의 합 — 혼합에서 비중이 똑같은 종목 중 무엇을 남길지
+        for x in ws.values():
+            for t, v in x.items():
+                held[t] = held.get(t, 0) + v
+        w["blend"] = mix(four, 30, held)
         for n in SIZES[:-1]:  # 같은 혼합을 상위 n 종목만 남겨 다시 100% 로
-            w[f"blend{n}"] = mix(four, n)
+            w[f"blend{n}"] = mix(four, n, held)
         out.append({"period": sched[k]["period"], "date": sched[k]["date"], "w": w, "gurus": gurus, "n": len(ws)})
     return out
 
@@ -375,7 +392,7 @@ def guru_scores(per, tickers, px, sched, today, inv_names: dict[str, str]) -> li
 
 
 def build(per: dict[str, list[dict]], tickers: dict[str, str | None], px: dict[str, Series], today: str, inv_names: dict[str, str]) -> dict:
-    out = {"generated_at": date.today().isoformat(), "as_of": today, "benchmark": BENCH, "lag_days": LAG_DAYS, "labels": LABELS,
+    out = {"generated_at": date.today().isoformat(), "as_of": today, "rules": RULES, "benchmark": BENCH, "lag_days": LAG_DAYS, "labels": LABELS,
            "params": DEFAULTS, "bases": {}}
     for basis in ("follow", "qe"):
         sched = schedule(per, today, basis)
@@ -406,15 +423,15 @@ def build(per: dict[str, list[dict]], tickers: dict[str, str | None], px: dict[s
 
 def live_track(ledger: dict, pick: str | None, period: str | None, w: dict[str, float], px: dict[str, Series], today: str) -> tuple[dict, dict | None]:
     """추천을 화면에 올린 '뒤'의 실제 성적 (과거 시뮬레이션이 아닌 사후 검증).
-    ledger = {legs: [{start, pick, period, w}]}: 추천 조합이나 기준 분기가 바뀔 때마다 그날 종가로 갈아탄 것으로 한 구간을 추가한다.
+    ledger = {legs: [{start, pick, period, w, rules}]}: 추천 조합·기준 분기·계산 규칙(RULES)이 바뀔 때마다 그날 종가로 갈아탄 것으로 한 구간을 추가한다.
     돌려주는 값: (갱신된 ledger, 화면용 요약). 지난 구간의 종목·비중은 기록된 그대로 쓰므로 나중에 규칙을 고쳐도 과거 추적 성적은 바뀌지 않는다."""
     legs = list((ledger or {}).get("legs") or [])
     if pick and period and w:
         last = legs[-1] if legs else None
-        if not last or last["pick"] != pick or last["period"] != period:
+        if not last or last["pick"] != pick or last["period"] != period or last.get("rules", 1) != RULES:
             if last and last["start"] == today:
                 legs.pop()  # 같은 날 두 번 돌면 마지막 것만 남긴다
-            legs.append({"start": today, "pick": pick, "period": period, "w": dict(w)})
+            legs.append({"start": today, "pick": pick, "period": period, "w": dict(w), "rules": RULES})
     if not legs:
         return {"legs": []}, None
     wins, bwins, rows, net, prev_w = [], [], [], 1.0, {}
@@ -426,7 +443,7 @@ def live_track(ledger: dict, pick: str | None, period: str | None, w: dict[str, 
         traded = sum(abs(leg["w"].get(t, 0) - prev_w.get(t, 0)) for t in set(leg["w"]) | set(prev_w))
         net *= (1 - COST * traded) * (1 + (a["ret"] or 0))
         prev_w = leg["w"]
-        rows.append({"start": leg["start"], "pick": leg["pick"], "period": leg["period"], "n": len(leg["w"]), "ret": _r(a["ret"]), "spy": _r(b["ret"])})
+        rows.append({"start": leg["start"], "pick": leg["pick"], "period": leg["period"], "rules": leg.get("rules", 1), "n": len(leg["w"]), "ret": _r(a["ret"]), "spy": _r(b["ret"])})
     d, v = chain(wins)
     bd, bv = chain(bwins)
     bmap = dict(zip(bd, bv))

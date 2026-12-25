@@ -7,8 +7,10 @@
   · 분기말 기준(qe): 각 분기 말(reportDate) 비중으로 다음 분기 말까지 보유
   · 공시일 기준(follow): 공시가 나온 날(filingDate, 최대 45일 뒤)에 따라 사서 다음 공시일까지 보유 — 실제로 따라 할 수 있는 값
 - 비중: 평가액 상위 30종목(보통 13F 의 90% 이상)을 다시 100% 로 맞춤. 시세가 없는 종목(상장폐지 등)은 빼고 비중을 다시 나눔(coverage 로 표시)
+- 자기 회사 주식(config.yaml 의 own: 애크먼의 PS, 아이칸의 IEP)은 뺀다. 고른 종목이 아니고, IEP 는 아이칸이 따로 신고한 종목들을 다시 담은 회사라 두 번 세게 된다
 - 벤치마크: SPY(배당 포함 수정종가)
 - AI 를 쓰지 않는다. 과거 13F 는 cache/13f/ 에 저장해 다시 받지 않고, 시세는 yfinance 로 받는다.
+- 종목마다 대가별 분기 보유 변화(비중·주식 수)도 함께 만든다 → web/data/stock-history.json (종목 화면의 막대 그림)
 
     python scripts/perf.py              # 전체 (최근 25개 분기) + 조합 전략(strategy.json)
     python scripts/perf.py --only buffett
@@ -23,12 +25,14 @@ import sys
 import time
 from datetime import date, timedelta
 
-from common import CACHE, DATA, SEC, load_config, log, read_json, write_json
+from common import CACHE, DATA, SEC, is_own, load_config, log, read_json, write_json
 from meta import Meta
 from sec import ARCHIVE, SUBMISSIONS, filings, find_infotable, parse_infotable
 
 QUARTERS = 25       # 5년(20분기) 수익률 + 시작 분기 + 조합 전략이 대가 성적을 보는 4개 분기
 TOP_N = 30
+KEEP = 60           # 분기마다 저장하는 상위 종목 수
+HIST_Q = 21         # 종목별 보유 변화 그림에 쓰는 분기 수 (5년 + 시작 분기)
 STALE_DAYS = 200    # 최근 13F 기준일이 이보다 오래되면 '공시 중단'으로 보고 순위에서 뺀다
 BENCH = "SPY"
 CACHE13F = CACHE / "13f"
@@ -61,21 +65,38 @@ def all_13f_rows(sec: SEC, cik: int) -> list[dict]:
 
 
 def holdings(sec: SEC, cik: int, row: dict) -> dict | None:
-    """한 분기 13F 보유(상위 60종목 평가액)와 총액. cache/13f/{cik}/{accession}.json 에 저장해 다시 받지 않는다."""
+    """한 분기 13F 보유(상위 60종목 평가액·주식 수)와 총액. cache/13f/{cik}/{accession}.json 에 저장해 다시 받지 않는다."""
     path = CACHE13F / str(cik) / f"{row['accessionNumber']}.json"
     cached = read_json(path, None)
-    if cached:
+    if cached and all("s" in x for x in cached["h"].values()):
         return cached
-    url = find_infotable(sec, cik, row["accessionNumber"])
-    if not url:
-        return None
-    h = parse_infotable(sec.text(url), row["filingDate"])
+    try:  # 처음이거나, 주식 수를 저장하기 전에 만든 파일이면 원문을 (한 번만) 읽는다
+        url = find_infotable(sec, cik, row["accessionNumber"])
+        h = parse_infotable(sec.text(url), row["filingDate"]) if url else {}
+    except Exception as e:  # noqa: BLE001
+        if not cached:
+            raise
+        log.warning("13F %s: 주식 수를 다시 읽지 못함 (%s)", row["accessionNumber"], e)
+        return cached
+    if not h:
+        return cached
     total = sum(x["value"] for x in h.values())
-    top = sorted(h.items(), key=lambda kv: kv[1]["value"], reverse=True)[:60]
+    top = sorted(h.items(), key=lambda kv: kv[1]["value"], reverse=True)[:KEEP]
     out = {"period": row["reportDate"], "filed": row["filingDate"], "total": round(total),
            "url": f"{ARCHIVE.format(cik=cik, acc=row['accessionNumber'].replace('-', ''))}/{row['accessionNumber']}-index.htm",
-           "h": {c: {"v": round(x["value"]), "n": x["issuer"]} for c, x in top}}
+           "h": {c: {"v": round(x["value"]), "n": x["issuer"], "s": round(x["shares"])} for c, x in top}}
     write_json(path, out)
+    return out
+
+
+def without_own(inv: dict, qs: list[dict]) -> list[dict]:
+    """자기 회사 주식을 뺀 분기 목록. 원본은 그대로 두고, 뺀 금액만큼 합계도 줄인다. 남는 종목이 없는 분기는 버린다."""
+    out = []
+    for q in qs:
+        own = {c for c, x in q["h"].items() if is_own(inv, x["n"])}
+        h = {c: x for c, x in q["h"].items() if c not in own}
+        if h:
+            out.append({**q, "h": h, "total": q["total"] - sum(q["h"][c]["v"] for c in own)} if own else q)
     return out
 
 
@@ -270,6 +291,71 @@ def weight_history(qs: list[dict], tickers: dict[str, str | None], n_q: int = 8,
     return {"periods": [q["period"] for q in last], "series": [{"t": t, "w": [round(w.get(t, 0), 1) for w in ws]} for t in top]}
 
 
+SPLITS = [1.5, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50]
+
+
+def split_ratio(r: float) -> float:
+    """두 분기의 (공시에 적힌 한 주 값 ÷ 지금 기준 수정 종가) 비율에서 주식 분할만 골라낸다. 배당·분사 때문에 생긴 1.02, 1.28 같은 값은 1."""
+    near = min(SPLITS + [1 / s for s in SPLITS], key=lambda s: abs(math.log(r / s))) if r > 0 else 1.0
+    return near if abs(r / near - 1) <= 0.03 else 1.0
+
+
+def stock_history(per: dict[str, list[dict]], tickers: dict[str, str | None], px: dict[str, "Series"], n_q: int = HIST_Q) -> dict:
+    """종목마다 대가별 분기 보유 변화: {q: [분기 말…], t: {티커: {대가: [시작 칸, [비중 %…], [주식 수(천 주)…]]}}}.
+
+    - 대가별 최신·직전 분기에 있던 종목만 담고, 그 종목은 예전에 들고 있던 대가까지 모두 넣는다
+    - 0 = 그 분기에 없음, null = 알 수 없음(그 분기 공시가 없거나, 상위 60종목만 저장해서 그 밖일 수 있음)
+    - 주식 수는 13F 에 적힌 실제 값이고, 주식 분할은 지금 기준으로 맞춘다
+    """
+    periods = sorted({q["period"] for qs in per.values() for q in qs})[-n_q:]
+    held: dict[str, dict[str, dict[str, tuple[float, float]]]] = {}   # 종목 → 대가 → 분기 → (비중, 주식 수)
+    unit: dict[str, dict[str, list[float]]] = {}                       # 종목 → 분기 → 공시에 적힌 한 주 값
+    show: set[str] = set()
+    filed: dict[str, dict[str, bool]] = {}                             # 대가 → 분기 → 60종목이 꽉 찼나
+    for iid, qs in per.items():
+        mine = [q for q in qs if q["period"] in periods]
+        filed[iid] = {q["period"]: len(q["h"]) >= KEEP for q in mine}
+        for k, q in enumerate(mine):
+            tot = q.get("total") or sum(x["v"] for x in q["h"].values()) or 1
+            for c, x in q["h"].items():
+                t = tickers.get(c)
+                if not t:
+                    continue
+                if k >= len(mine) - 2:
+                    show.add(t)
+                w, s = held.setdefault(t, {}).setdefault(iid, {}).get(q["period"], (0.0, 0.0))
+                held[t][iid][q["period"]] = (w + x["v"] / tot * 100, s + x.get("s", 0))
+                if x.get("s"):
+                    unit.setdefault(t, {}).setdefault(q["period"], []).append(x["v"] / x["s"])
+    out = {}
+    for t in sorted(show):
+        factor, f, prev, se = {}, 1.0, None, px.get(t)
+        for p in reversed(periods):                                    # 최근 분기부터 거슬러 올라가며 분할 배수를 쌓는다
+            us = sorted(unit.get(t, {}).get(p, []))
+            close = se.at(p) if se else None
+            r = us[len(us) // 2] / close if us and close else None
+            if r and prev:
+                f *= split_ratio(r / prev)
+            prev = r or prev
+            factor[p] = f
+        rows = {}
+        for iid, by in held[t].items():
+            first = next(i for i, p in enumerate(periods) if p in by)
+            w, s = [], []
+            for p in periods[first:]:
+                if p in by:
+                    pct, n = by[p]
+                    w.append(round(pct, 1 if pct >= 1 else 2))
+                    s.append(float(f"{n * factor[p] / 1000:.4g}") if n else None)
+                else:
+                    gone = 0 if filed[iid].get(p) is False else None   # 공시는 있는데 목록이 60개가 안 되면 정말 없는 것
+                    w.append(gone)
+                    s.append(gone)
+            rows[iid] = [first, w, [int(x) if x is not None and x == int(x) else x for x in s]]
+        out[t] = rows
+    return {"q": periods, "keep": KEEP, "t": out}
+
+
 # ── 시세 ────────────────────────────────────────────────
 
 def yf_symbol(t: str) -> str:
@@ -356,8 +442,10 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("13F history %s failed: %s", inv["id"], e)
     cusips = {c for qs in per.values() for q in qs for c in sorted(q["h"], key=lambda c: q["h"][c]["v"], reverse=True)[:TOP_N]}
-    tickers = meta.tickers_for(cusips)
-    need = sorted({t for t in tickers.values() if t} | {BENCH, "KRW=X", "NZD=X"})  # 환율은 투자금 계산기용
+    every = meta.tickers_for({c for qs in per.values() for q in qs for c in q["h"]})   # 종목 화면 그림은 저장한 60종목을 모두 본다
+    tickers = {c: every[c] for c in cusips}                                            # 성적·전략은 예전처럼 상위 30종목
+    recent = {every[c] for qs in per.values() for q in qs[-2:] for c in q["h"]}
+    need = sorted({t for t in {*tickers.values(), *recent} if t} | {BENCH, "KRW=X", "NZD=X"})  # 환율은 투자금 계산기용
     first = min((q["period"] for qs in per.values() for q in qs), default=date.today().isoformat())
     start = (date.fromisoformat(first) - timedelta(days=10)).isoformat()
     log.info("prices: %d tickers since %s", len(need), start)
@@ -368,12 +456,15 @@ def main(argv: list[str] | None = None) -> int:
     today = px[BENCH].d[-1]
     out = {"generated_at": date.today().isoformat(), "as_of": today, "benchmark": BENCH, "top_n": TOP_N, "investors": []}
     old = read_json(DATA / "performance.json", {}) if args.only else {}
+    picks = {inv["id"]: without_own(inv, per[inv["id"]]) for inv in invs if per.get(inv["id"])}   # 성적·전략·새로 산 종목은 자기 회사 주식을 뺀 것으로
     for inv in invs:
-        qs = per.get(inv["id"])
+        qs = picks.get(inv["id"])
         if not qs:
             continue
         p = investor_perf(qs, tickers, px, today)
-        out["investors"].append({"id": inv["id"], "name": inv["name"], "firm": inv["firm"], **p, "hist": weight_history(qs, tickers)})
+        own = [x["n"] for x in per[inv["id"]][-1]["h"].values() if is_own(inv, x["n"])]
+        out["investors"].append({"id": inv["id"], "name": inv["name"], "firm": inv["firm"], **p, **({"own": sorted(own)} if own else {}),
+                                 "hist": weight_history(qs, tickers)})
     if args.only:
         mine = {i["id"] for i in out["investors"]}
         out["investors"] += [i for i in old.get("investors", []) if i["id"] not in mine]
@@ -382,13 +473,18 @@ def main(argv: list[str] | None = None) -> int:
         write_json(DATA / "since-filing.json", since_filing(per, tickers, px, today))
     except Exception as e:  # noqa: BLE001
         log.warning("since-filing failed: %s", e)
+    if not args.only:
+        try:  # 종목 화면의 '분기별 보유 변화' 그림
+            write_json(DATA / "stock-history.json", {"as_of": today, **stock_history(per, every, px)})
+        except Exception as e:  # noqa: BLE001
+            log.warning("stock-history failed: %s", e)
     log.info("performance: %d investors, as of %s", len(out["investors"]), today)
     if not args.only:  # 대가 조합(하이브리드) 전략 시뮬레이션 — 같은 13F·시세로 계산
         try:
             import strategy
 
             old_st = read_json(DATA / "strategy.json", {})
-            st = strategy.build(per, tickers, px, today, {i["id"]: i["name"] for i in invs})
+            st = strategy.build(picks, tickers, px, today, {i["id"]: i["name"] for i in invs})
             ledger, live = strategy.live_track(read_json(CACHE / "strategy_track.json", {}), *strategy.recommended(st), px, today)
             write_json(CACHE / "strategy_track.json", ledger)
             if live:
@@ -396,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
             try:  # 신규 편입 추천 (대가별 신규 편입 성적표 + 이번 분기 추천 + 실제 추적)
                 import newbuys
 
-                st["newbuys"], nb_ledger = newbuys.build(per, tickers, px, today, {i["id"]: i["name"] for i in invs}, read_json(CACHE / "newbuy_track.json", {}))
+                st["newbuys"], nb_ledger = newbuys.build(picks, tickers, px, today, {i["id"]: i["name"] for i in invs}, read_json(CACHE / "newbuy_track.json", {}))
                 write_json(CACHE / "newbuy_track.json", nb_ledger)
             except Exception as e:  # noqa: BLE001
                 log.warning("newbuys failed: %s", e)

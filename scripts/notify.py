@@ -29,7 +29,7 @@ def diff_lines(old: dict, new: dict, only: list[str] | None = None, forms: list[
             if not want(inv["id"]) or not inv.get("period") or inv["id"] not in old_period or (old_period[inv["id"]] or "") >= inv["period"]:
                 continue  # 처음 추가된 대가는 알리지 않는다(이전 기준이 없음)
             ps = inv.get("positions", [])
-            top = lambda label, key: [p["ticker"] for p in sorted((p for p in ps if p.get("label") == label and p.get("ticker")), key=lambda p: -p.get(key, 0))[:3]]  # noqa: E731
+            top = lambda label, key: [p["ticker"] for p in sorted((p for p in ps if p.get("label") == label and p.get("ticker") and not p.get("own")), key=lambda p: -p.get(key, 0))[:3]]  # noqa: E731
             nw, ex = top("신규 편입", "value"), top("전량 매도", "prev_value")
             c = inv.get("counts", {})
             lines.append(f"📥 {inv['name']} {_quarter(inv['period'])} 13F — 매수 {c.get('BUY', 0)} · 매도 {c.get('SELL', 0)}"
@@ -37,7 +37,7 @@ def diff_lines(old: dict, new: dict, only: list[str] | None = None, forms: list[
     seen = {t.get("url") for t in old.get("timeline", [])}
     group = lambda f: "13F" if f.startswith("13F") else "4" if f.startswith("Form 4") else "13DG"  # noqa: E731
     for t in new.get("timeline", []):
-        if t.get("url") in seen or not want(t.get("investor")) or group(t.get("form", "")) == "13F" or group(t.get("form", "")) not in forms:
+        if t.get("url") in seen or t.get("own") or not want(t.get("investor")) or group(t.get("form", "")) == "13F" or group(t.get("form", "")) not in forms:
             continue
         lines.append(f"📄 {names.get(t['investor'], t['investor'])} {t['form']} — {t.get('title', '')}" + (f" ({t['ticker']})" if t.get("ticker") else ""))
     return lines[:limit]

@@ -86,26 +86,38 @@ def us_listed_country(name: str) -> str:
 
 # ---------------------------------------------------------------- 테마 (영문 이름 기준, 순서가 우선순위)
 
+# 채권·현금은 이름에 '빚'이나 '현금성'이 분명히 드러날 때만. 이름에 income 이 있다고 채권이 아니다
+# (JEPI·SPYI·DIVO 같은 주식 배당 ETF 가 채권으로 묶여 배당 순위에서 빠지던 문제)
+_DEBT = (r"treasury|treasuries|\bbonds?\b|municipal|\bmuni|\bcredit\b|aggregate|\btips\b|t-bill|\bbills?\b|floating|corporate(?!\s+culture)|"
+         r"high[\s-]yield(?!\s+(equity|dividend|stock))|\bfixed\b|money market|\bcash\b(?!\s*(cow|flow))|\bloans?\b|matur|\bclos?\b|investment grade|"
+         r"inflation[\s-](protected|linked)|ultra[\s-]short|short[\s-](term|duration)|duration|mortgage(?!\s+(real|reit))|\bmbs\b|\bdebt\b|core plus|securitized|total return(?!.*equit)|fallen angel|\bmonth box\b|\b(tlt|lqd|hyg)\b|"
+         r"(flexible|strategic|multi-?sector|short|asset-based)\s+income")
+_PAYOUT = (r"dividend|covered call|buy-?write|options? income|autocall|yieldmax|nestyield|barrier|income (advantage|growth|equity|builder)|\byield\b|payout|weeklypay|distribution|target (15|20)|"
+           r"(premium|equity|eq|target|enhanced|quality|cef|bdc|multi-asset|daily|growth (&|and)|derivative|select)\s+(income|yield)|"
+           r"(s&p|nasdaq|russell|equity|stocks?|infrastructure)\b.*\bincome\b")
+
 THEMES = [
-    ("크립토", r"bitcoin|\bether(eum)?\b|crypto|blockchain|solana|\bxrp\b|digital asset"),
+    ("크립토", r"bitcoin|\bbtc\b|\bether(eum)?\b|crypto|blockchain|onchain|digital transformation|solana|\bxrp\b|digital asset|zcash|hyperliquid|chainlink|\bdoge(coin)?\b|litecoin|cardano|avalanche|polkadot|hedera"),
+    ("채권·현금", _DEBT),
+    ("배당·인컴", r"\bpreferred\b"),
     ("반도체", r"semiconductor|\bsemi(s|conductors?)?\b|\bchips?\b"),
     ("AI·로봇", r"artificial intelligence|\bai\b|robot|automation|machine learning"),
     ("인터넷·소프트웨어", r"internet|software|cloud|cyber|e-?commerce|social media|\bsaas\b|digital|video gam|esports|metaverse"),
-    ("기술", r"tech|nasdaq|innovation|information|fintech|5g|communication|\bdata\b|quantum|space"),
+    ("기술", r"tech|nasdaq(?!.*\b(oil|bank|biotech|pharma|transport|food)\b)|\bqqq\b|innovation|information|fintech|5g|communication|\bdata\b|quantum|\bspace\b"),
     ("금·귀금속", r"\bgold\b|silver|platinum|palladium|precious"),
     ("원자재", r"commodit|agricult|copper|metal|natural resources|lithium|uranium|rare earth|steel|timber|\boil\b|natural gas|crude|mining|miners"),
     ("클린에너지·EV", r"clean|solar|wind|renewable|battery|hydrogen|\bev\b|electric vehicle|new energy|carbon|sustainab|esg|climate|photovoltaic"),
-    ("에너지", r"energy|\bmlp\b|pipeline|nuclear|coal|power"),
-    ("채권·현금", r"treasury|treasuries|\bbond|income|duration|municipal|\bmuni|credit|aggregate|\btips\b|t-bill|\bbill\b|floating|mortgage|corporate|high yield|fixed|money market|cash|\bloan"),
+    ("에너지", r"energy|\bmlp\b|pipeline|midstream|nuclear|coal|power"),
     ("부동산", r"\breit|real estate|property|homebuild|housing"),
     ("헬스케어", r"health|biotech|pharma|medical|genomic|life science|drug"),
     ("금융", r"financ|\bbank|insur|capital market|broker|securities"),
     ("소비재", r"consumer|retail|staples|discretionary|luxury|leisure|travel|restaurant|liquor|food|beverage|consumption|gaming|media"),
-    ("산업재·방산", r"industrial|aerospace|defen[cs]e|infrastructure|transport|airline|machinery|construction|military|shipping|manufactur"),
+    ("산업재·방산", r"industrials?\b(?!\s+average)|aerospace|defen[cs]e|infrastructure|transport|airline|machinery|construction|military|shipping|manufactur"),
     ("유틸리티", r"utilit"),
     ("소재", r"material|chemical"),
-    ("배당·인컴", r"dividend|yield|covered call|premium income|buywrite|option income|\bincome\b"),
-    ("시장 대표지수", r"s&p|total (stock )?market|russell|\bdow\b|\b500\b|large[\s-]?cap|mid[\s-]?cap|small[\s-]?cap|equal weight|growth|value|momentum|quality|core|broad|composite|msci|ftse|csi 300|nifty 50|hang seng index|tracker|a50|sse 50|index"),
+    ("배당·인컴", _PAYOUT),
+    ("채권·현금", r"\bincome\b"),   # 배당 상품이라는 말이 없는 income 은 대부분 채권 펀드 (JPMorgan Income 등)
+    ("시장 대표지수", r"cash cow|cash flow|s&p|total (stock )?market|russell|\bdow\b|\b500\b|large[\s-]?cap|mid[\s-]?cap|small[\s-]?cap|equal weight|growth|value|momentum|quality|core|broad|composite|msci|ftse|csi 300|nifty 50|hang seng index|tracker|a50|sse 50|index"),
 ]
 _THEME_RX = [(k, re.compile(rx, re.I)) for k, rx in THEMES]
 
@@ -116,6 +128,57 @@ def theme_of(name: str) -> str:
         if rx.search(n):
             return k
     return "기타"
+
+
+# ---------------------------------------------------------------- 같은 자산 묶기 (순위에서 한 줄로)
+
+# 한 가지 자산을 그대로 담는 ETF 가 여러 개일 때 순위를 다 차지하지 않게 묶는 이름표. 채굴·관련 기업 주식은 다른 자산이라 섞지 않는다.
+# 코인은 상품이 워낙 많아 '여러 코인을 담은 지수'(coins)와 '코인 관련 기업 주식'(coinco)도 각각 한 묶음으로 본다.
+_COMPANY = re.compile(r"miner|mining|econom|industry|compan|blockchain|producer|explor|royalt|equit|innovat|\bplus\b|stock|treasur|streaming", re.I)
+_COIN_CO = re.compile(r"crypto|blockchain|bitcoin|onchain|digital transformation", re.I)
+_NOT_COIN_CO = re.compile(r"income|stacked|fintech|\bgold\b|treasur|\bplus\b", re.I)
+_COINS = [("btc", r"bitcoin|\bbtc\b"), ("eth", r"\bether(eum)?\b"), ("sol", r"solana"), ("xrp", r"\bxrp\b"), ("doge", r"\bdoge(coin)?\b"), ("ltc", r"litecoin"), ("link", r"chainlink"),
+          ("ada", r"cardano"), ("avax", r"avalanche"), ("dot", r"polkadot"), ("hbar", r"hedera"), ("zec", r"zcash"), ("hype", r"hyperliquid")]
+_METALS = [("gold", r"\bgold\b"), ("silver", r"\bsilver\b"), ("platinum", r"\bplatinum\b"), ("palladium", r"\bpalladium\b")]
+_FUELS = [("oil", r"crude|\boil fund\b|\bbrent\b|\bwti\b"), ("gas", r"natural gas (fund|12 month)")]
+
+
+def fund_name(raw: str) -> str:
+    """상장 목록의 법률식 이름에서 펀드 이름만. 'Common Shares of Beneficial Interest of Bitwise NEAR ETF' → 'Bitwise NEAR ETF'"""
+    return re.sub(r"^(common|ordinary)?\s*(shares|units|stock)\s+(of|in)\s+(fractional undivided )?beneficial (interest|ownership)s?\s+(of|in)\s+(the\s+)?", "", (raw or "").strip(), flags=re.I) or (raw or "").strip()
+
+
+def asset_of(name: str) -> str | None:
+    """코인·금속·원유처럼 한 가지 자산만 담는 ETF 면 그 자산 이름표, 아니면 None."""
+    n = name or ""
+    if _COIN_CO.search(n) and not _NOT_COIN_CO.search(n) and (_COMPANY.search(n) or re.search(r"thematic|onchain|digital transformation", n, re.I)):
+        return "coinco"
+    if _COMPANY.search(n):
+        return None
+    coins = [k for k, rx in _COINS if re.search(rx, n, re.I)]
+    if len(coins) > 1 or re.search(r"\bcrypto\b.*(\b\d+\b|\bindex\b)|\b\d+ crypto\b", n, re.I):
+        return "coins"
+    if coins:
+        return coins[0]
+    if re.search(r"income|covered call|strategy|target", n, re.I):   # 옵션을 섞은 금속·원유 상품은 움직임이 달라 묶지 않는다
+        return None
+    metals = [k for k, rx in _METALS if re.search(rx, n, re.I)]
+    if metals:
+        return metals[0] if len(metals) == 1 else None
+    return next((k for k, rx in _FUELS if re.search(rx, n, re.I)), None)
+
+
+def one_per_asset(rows: list[dict], n: int) -> list[dict]:
+    """순위 순 rows 에서 같은 자산은 한 줄로 쳐서 n 줄이 될 때까지 담는다. 묶인 ETF 도 모두 돌려준다."""
+    out, lines = [], set()
+    for r in rows:
+        k = r.get("g") or r["y"]
+        if k not in lines:
+            if len(lines) == n:
+                continue
+            lines.add(k)
+        out.append(r)
+    return out
 
 
 # ---------------------------------------------------------------- 수익률
@@ -300,6 +363,8 @@ def make_row(meta: dict, dates: list[str], closes: list[float], volumes: list[fl
         "tv": round(avg_turnover(rs, vs)),
         "sp": spark(cs),
     }
+    if g := asset_of(meta.get("en") or meta["n"]):
+        row["g"] = g
     dv = dividend_stats(ds, rs, divs or [])
     if dv["dy"] is not None or dv["lx"]:
         row["dv"] = {k: v for k, v in dv.items() if v not in (None, False)}
@@ -324,7 +389,7 @@ def drop_stale(rows: list[dict], max_lag_days: int = 7) -> tuple[list[dict], int
 
 
 def rank_union(rows: list[dict], n: int = 25) -> set[str]:
-    """나라 × 상장(전체/미국/현지) × 기간 × 상승/하락 조합마다 상위 n 개 — 상세정보를 받을 후보."""
+    """나라 × 상장(전체/미국/현지) × 기간 × 상승/하락 조합마다 상위 n 줄(같은 자산은 한 줄) — 상세정보를 받을 후보."""
     out: set[str] = set()
     for c in ("us", "cn", "in"):
         for lst in ("all", "us", "local"):
@@ -332,8 +397,8 @@ def rank_union(rows: list[dict], n: int = 25) -> set[str]:
             for i in range(len(PERIODS)):
                 have = [r for r in sub if r["r"][i] is not None]
                 have.sort(key=lambda r: r["r"][i])
-                out.update(r["y"] for r in have[:n])
-                out.update(r["y"] for r in have[-n:])
+                out.update(r["y"] for r in one_per_asset(have, n))
+                out.update(r["y"] for r in one_per_asset(have[::-1], n))
     return out
 
 
