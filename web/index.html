@@ -362,6 +362,7 @@ select { font: inherit; font-size: 0.82rem; padding: 7px 10px; border-radius: 9p
 /* 그리드 칸이 안쪽 표·가로 스크롤 줄 너비만큼 늘어나 화면 전체가 옆으로 밀리지 않게 */
 .panel > *, .perf > *, .watchbox > *, .ghero > *, .gv > * { min-width: 0; }
 .perf .heat { table-layout: fixed; }
+#strat .heat td { letter-spacing: -.04em; padding-inline: 0; }
 .perf .heat td { text-align: center; font-size: .75rem; padding: 4px 1px; }
 .perf .heat th { text-align: center; padding: 4px 1px; font-size: .75rem; line-height: 1.2; }
 .perf .heat th:first-child, .perf .heat td:first-child { width: 4.6em; text-align: left; font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -865,7 +866,7 @@ html[lang="en"] details.ovfold > summary::after { content: " Show ▾"; } html[l
 .today-line .schip { margin: 1px 0; }
 </style>
 <script>window.I18N_CFG = { key: "market-radar:lang", title: "Market Radar" };</script>
-<script src="./i18n-dict.js?v=8"></script>
+<script src="./i18n-dict.js?v=9"></script>
 <script src="./i18n.js?v=5"></script>
 <style>.lang-slot{display:inline-flex;align-items:center;margin-left:auto}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 <style>
@@ -1613,7 +1614,7 @@ h2 + .today-line { margin-top: 8px; }
     return `<div class="item" data-ticker="${esc(p.ticker || "")}" role="button" tabindex="0">${opts.inv ? pav(opts.inv) : av(p.ticker || "?")}
       <div class="l1">${opts.inv ? `<span style="font-weight:600">${esc(opts.inv.name)}</span>` : `<span class="tk">${esc(p.ticker || p.cusip)}</span><span class="name">${esc(p.issuer)}</span>`}</div>
       <div class="r">${p.own ? "" : badge(p.signal)}<small>${p.own ? "자기 회사 주식" : `${esc(p.label)}${ch && p.label !== "신규 편입" && p.label !== "전량 매도" ? " " + ch : ""}`}</small></div>
-      <div class="l2">${opts.inv ? "" : who + esc(p.sector) + " · "}${p.value ? `비중 ${p.weight.toFixed(1)}% · ${usd(p.value)}` : `직전 분기 ${usd(p.prev_value)} 보유`}</div>
+      <div class="l2">${opts.inv ? "" : who + esc(p.sector) + " · "}${p.value ? `비중 ${w1(p.weight)}% · ${usd(p.value)}` : `직전 분기 ${usd(p.prev_value)} 보유`}</div>
       ${opts.maxW ? `<div class="bar" aria-hidden="true"><i style="width:${(p.weight / opts.maxW) * 100}%"></i></div>` : ""}</div>`;
   }
   function syncPeriod(scope, days) {
@@ -1891,7 +1892,7 @@ h2 + .today-line { margin-top: 8px; }
     const es = ds.map((d) => earned(d, basis)), yr = [];
     es.forEach((e) => { const l = yr[yr.length - 1]; if (l && l.y === e.y) l.n++; else yr.push({ y: e.y, n: 1 }); });
     return `<tr><th>${first}</th>${yr.map((g) => `<th class="yr" colspan="${g.n}">${g.n > 1 ? g.y : "'" + String(g.y).slice(2)}</th>`).join("")}</tr>
-      <tr><th>${basis === "follow" ? L("산 달", "Bought in") : L("분기", "Quarter")}</th>${es.map((e) => `<th title="${esc(e.full)}">${esc(e.s)}</th>`).join("")}</tr>`;
+      <tr><th>${basis === "follow" ? L("산 달", "Bought") : L("분기", "Quarter")}</th>${es.map((e) => `<th title="${esc(e.full)}">${esc(e.s)}</th>`).join("")}</tr>`;
   }
   const earnedNote = (basis) => basis === "follow" ? L("맨 윗줄 숫자는 산 달이에요. '5'는 5월 중순 공시를 보고 사서 8월 중순 공시까지 들고 있었다는 뜻이에요.", "The number above each column is the month of purchase: “5” means bought on the mid-May filing and held until the mid-August one.")
     : L("칸 이름은 수익이 난 분기예요. 'Q3'은 6월 말 보유 종목을 9월 말까지 들고 있었을 때의 수익률이에요.", "Columns are named after the quarter the return was earned: “Q3” is the return on the end-of-June holdings held until the end of September.");
@@ -1899,13 +1900,14 @@ h2 + .today-line { margin-top: 8px; }
   /* ---------- 대가 › 성적·조합: 대가 조합 전략 ---------- */
   let S = null, stratReq = null;
   const ST_DESC = { momentum: "직전 1년 복제 수익률이 가장 좋았던 대가 4명의 상위 10종목", consensus: "대가 3명 이상이 함께 든 종목 (많이 겹칠수록 크게)",
-    conviction: "각 대가가 가장 크게 담은 1·2위 종목", newbuy: "대가들이 이번 분기에 새로 산 종목 (비중 1% 이상)", blend: "위 네 가지 조합을 25%씩 섞음", all: "모든 대가를 같은 비중으로 (비교용)" };
+    conviction: "각 대가가 가장 크게 담은 1·2위 종목", newbuy: "대가들이 이번 분기에 새로 산 종목 (비중 1% 이상)", blend: "성적 상위 대가·컨센서스·확신·새로 산 종목, 네 조합을 25%씩 섞음", all: "모든 대가를 같은 비중으로 (비교용)" };
   const ST_ORDER = ["momentum", "consensus", "conviction", "newbuy", "blend", "all"];
   function ensureStrat() {
     if (S || stratReq) return;
     stratReq = (window.__RADAR_STRAT__ ? Promise.resolve(window.__RADAR_STRAT__) : fetch("data/strategy.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null))
       .then((d) => { S = d && d.bases && d.bases.follow ? d : false; if (D) VIEWS[current()](); });
   }
+  const w1 = (v) => (Math.round(v * 10 + 1e-6) / 10).toFixed(1);
   const mdShort = (iso) => { const d = new Date(iso + "T00:00:00"); return isNaN(d) ? iso : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
   function stratChart(B, sel) {
     const c = B.strategies[sel].curve;
@@ -2004,6 +2006,7 @@ h2 + .today-line { margin-top: 8px; }
       ${lv.days < 5 ? `<p class="desc">추적을 막 시작했어요. 매주 갱신되며, 추천 조합을 그날 종가로 샀다고 가정하고 S&P500 과 비교합니다. 이 값은 나중에 규칙을 바꿔도 고쳐지지 않습니다.</p>`
         : `<div class="tiles">${tile("추천 조합", pv(lv.ret), pc(lv.ret))}${tile("비용 뺀 뒤", pv(lv.ret_net), pc(lv.ret_net))}${tile("S&P500", pv(lv.spy), pc(lv.spy))}${tile("차이", pv(lv.ret_net - lv.spy), pc(lv.ret_net - lv.spy))}</div>
           <p class="desc">${lv.days < 90 ? "아직 기간이 짧아 우연의 영향이 큽니다. " : ""}과거 시뮬레이션(위 숫자)과 달리 추천을 공개한 뒤의 값이라, 규칙이 실제로도 통하는지 보는 기준입니다.</p>
+          ${((g) => g ? `<p class="desc">${L(`${esc(g.start)}에 종목 고르는 규칙의 오류를 고쳐 조합을 다시 골랐어요. 그 전 기록은 그대로 두었습니다.`, `On ${esc(g.start)} the portfolio was re-picked after a mistake in the selection rules was fixed. Earlier records are kept as they were.`)}</p>` : "")(lv.legs.find((g, i) => i && (g.rules || 1) !== (lv.legs[i - 1].rules || 1)))}
           ${lv.legs.length > 1 ? `<details><summary>구간별 기록 ${lv.legs.length}개</summary><div class="wrap"><table class="st-mini"><thead><tr><th>시작</th><th>조합</th><th>수익률</th><th>S&P500</th></tr></thead><tbody>${lv.legs.map((g) => `<tr><td>${esc(g.start)}</td><td>${esc(S.labels[g.pick] || g.pick)} (${esc(quarter(g.period))})</td><td class="${pc(g.ret)}">${pv(g.ret)}</td><td>${pv(g.spy)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}`}</div>` : "";
     const isRec = sel === rec.pick;
     const prow = (h, i) => `<li><button type="button" class="st-row" data-ticker="${esc(h.t)}" title="${esc(h.n)} · ${L(`보유 대가 ${h.by.length}명`, `held by ${PL(h.by.length, "guru")}`)}"><span class="rk">${i + 1}</span>
@@ -2142,7 +2145,7 @@ h2 + .today-line { margin-top: 8px; }
     const top = held.slice(0, n);
     const rest = Math.max(0, 100 - top.reduce((a, p) => a + p.weight, 0));
     return `<div class="stack" role="img" aria-label="상위 ${n}개 종목 비중">${top.map((p, i) =>
-      `<i style="width:${p.weight.toFixed(2)}%;background:${colorOf ? colorOf(p) : stackColor(i)}" title="${esc(p.ticker || p.issuer)} ${p.weight.toFixed(1)}%${colorOf ? ` · ${esc(p.sector || "")}` : ""}">${p.ticker && p.weight * 3 >= p.ticker.length * 8 + 6 ? `<b>${esc(p.ticker)}</b>` : ""}</i>`).join("")}${rest > 0.5 ? `<i class="rest" style="width:${rest.toFixed(2)}%" title="그 밖의 종목 ${rest.toFixed(1)}%"></i>` : ""}</div>`;
+      `<i style="width:${p.weight.toFixed(2)}%;background:${colorOf ? colorOf(p) : stackColor(i)}" title="${esc(p.ticker || p.issuer)} ${w1(p.weight)}%${colorOf ? ` · ${esc(p.sector || "")}` : ""}">${p.ticker && p.weight * 3 >= p.ticker.length * 8 + 6 ? `<b>${esc(p.ticker)}</b>` : ""}</i>`).join("")}${rest > 0.5 ? `<i class="rest" style="width:${rest.toFixed(2)}%" title="그 밖의 종목 ${rest.toFixed(1)}%"></i>` : ""}</div>`;
   }
   function holdingsSummary(inv) {
     const held = heldOf(inv);
@@ -2163,7 +2166,7 @@ h2 + .today-line { margin-top: 8px; }
         <span class="rk">${i + 1}</span><i class="sw" style="background:${col(p)}" title="${esc(p.sector)}" aria-hidden="true"></i>
         <span class="nm"><b>${esc(p.ticker || p.cusip)}</b><small>${esc(p.issuer)}</small></span>
         <span class="wb" aria-hidden="true"><i style="width:${(p.weight / maxW * 100).toFixed(1)}%"></i></span>
-        <span class="w">${p.weight.toFixed(1)}%</span><span class="v">${usd(p.value)}</span>${badge(p.signal)}</button></li>`).join("")}</ol>
+        <span class="w">${w1(p.weight)}%</span><span class="v">${usd(p.value)}</span>${badge(p.signal)}</button></li>`).join("")}</ol>
       <p class="note">비중은 13F에 보고된 미국 상장 주식 평가액 기준이에요(현금·해외·공매도·채권 제외). 종목을 누르면 다른 대가의 보유 현황도 볼 수 있어요.</p></div>`;
   }
   function renderHoldCompare() {

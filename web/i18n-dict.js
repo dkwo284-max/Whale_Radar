@@ -1551,5 +1551,6 @@ Object.assign(window.I18N_DICT, {
 "ICICI 금속": "ICICI metals",
 "ICICI 민간은행": "ICICI private banks",
 "Nippon PSU Bank(국영은행)": "Nippon PSU Bank (state banks)",
+"성적 상위 대가·컨센서스·확신·새로 산 종목, 네 조합을 25%씩 섞음": "25% each of four portfolios: top performers, consensus, conviction and new buys",
 "Nippon 은": "Nippon silver"
 });
