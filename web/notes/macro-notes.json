@@ -1,119 +1,112 @@
 {
- "generated_at": "2026-12-14T09:49:46+13:00",
- "as_of": "2026-12-11",
- "summary": "90일 기준 미국(SPY) 대비 인도(INDA)는 +17.2%p로 가장 앞서고 유럽(VGK)은 +1.2%p로 앞서기 시작했으며, 중국(MCHI −3.0%p)과 중남미(ILF −9.7%p)는 뒤처지지만 중국 격차는 4주 전(−6.7%p)보다 줄었습니다. 중국(패권 +2)은 점수에 비해 주가가 덜 반영된 '아직 반영 안 됨' 구간이고, 유럽(+2)과 인도(+1)는 점수와 주가가 같은 방향입니다. 패권 10개 지표 중 약화는 2개(달러 기축통화·동맹 결속력)로 지난주와 같고, 미국 10년물 4.88%는 경고선 5.35%까지 0.47%p, 달러인덱스 105.5는 경고선 97보다 높아 시장이 판정을 급히 따르는 모습은 아닙니다. SPY 90일은 달러 기준 −7.5%지만 NZD 기준 +0.4%, 1년은 +3.4% 대 +12.5%로 NZD 약세가 뉴질랜드에서 체감하는 수익을 키우며, 지난주 대비 인도의 90일 격차는 +10.6%p에서 +17.2%p로 벌어졌습니다.",
- "summary_en": "Over 90 days, India (INDA) leads the US (SPY) by 17.2 pts and Europe (VGK) has moved ahead by 1.2 pts, while China (MCHI −3.0 pts) and Latin America (ILF −9.7 pts) lag; China's gap has narrowed from −6.7 pts four weeks ago. China (hegemony score +2) sits in the 'not yet priced' quadrant, while Europe (+2) and India (+1) are moving with their scores. Two of the 10 hegemony indicators read 'weakening' (dollar reserve status, alliance cohesion), unchanged from last week; the US 10-year yield (4.88%) is 0.47 pts below its 5.35% warning line and the dollar index (105.5) is well above its 97 line, so the market is not rushing to follow the verdict. SPY is −7.5% over 90 days in dollars but +0.4% in NZD, and +3.4% vs +12.5% over one year, so NZD weakness adds to the return as felt from New Zealand; India's 90-day lead widened from +10.6 to +17.2 pts versus last week.",
+ "generated_at": "2026-12-28T09:47:44+13:00",
+ "as_of": "2026-12-24",
+ "summary": "90일 기준 미국(SPY) 대비 인도(INDA)는 +12.2%p, 유럽(VGK)은 +0.3%p 앞서고 중국(MCHI −4.6%p)과 중남미(ILF −8.3%p)는 뒤처지며, 패권 점수에 비해 주가가 덜 반영된 '아직 반영 안 됨' 구간은 중국(+2)입니다. 패권 10개 지표 중 약화는 2개(달러 기축통화·동맹 결속력)이고 10년물 5.03%는 경고선 5.35%까지 0.32%p, 달러인덱스 106.06은 경고선 97보다 높아 시장이 판정을 급히 따르는 모습은 아닙니다. SPY는 90일 달러 기준 −3.7%지만 NZD 기준 +1.3%, 1년은 +8.4% 대 +17.8%로 뉴질랜드에서 체감하는 수익은 더 큽니다. 지난 해설(12/11) 이후 인도 패권 점수는 +1에서 +2로 올랐지만 90일 격차는 +17.2%p에서 +12.2%p로 줄었고, 유럽은 +1.2%p에서 +0.3%p, 중국은 −3.0%p에서 −4.6%p가 됐습니다.",
+ "summary_en": "Over 90 days, India (INDA) leads the US (SPY) by 12.2 pts and Europe (VGK) by 0.3 pts, while China (MCHI −4.6 pts) and Latin America (ILF −8.3 pts) lag; China (hegemony score +2) sits in the 'not yet priced' quadrant. Two of the 10 hegemony indicators read 'weakening' (dollar reserve status, alliance cohesion); the 10-year yield at 5.03% is 0.32 pts below its 5.35% warning line and the dollar index at 106.06 is well above its 97 line, so the market is not rushing to follow the verdict. SPY is −3.7% over 90 days in dollars but +1.3% in NZD, and +8.4% vs +17.8% over one year, so returns feel larger from New Zealand. Since the last commentary (Dec 11), India's score rose from +1 to +2 but its 90-day lead narrowed from +17.2 to +12.2 pts, Europe went from +1.2 to +0.3 and China from −3.0 to −4.6.",
  "cands": {
   "INDA": {
-   "d": "2026-12-11",
-   "k": "90일 +17.2%p. 12/7~11 주간 센섹스·니프티 약 +1%, 자동차 강세·IT 약세. 외국인 수급 혼조 점검",
-   "k_en": "90-day +17.2 pts. Sensex/Nifty about +1% in the Dec 7–11 week, autos up and IT down; foreign flows mixed, so check."
+   "d": "2026-12-24",
+   "k": "90일 +12.2%p, 30일 −4.8%p. 센섹스 주간 −1.8%, 외국인 순매도. 점검",
+   "k_en": "90-day +12.2 pts, 30-day −4.8. Sensex −1.8% Dec 21–24 with foreign selling reported; check."
   },
   "EPI": {
-   "d": "2026-12-11",
-   "k": "90일 +12.6%p로 인도 지수와 같은 흐름. 외국인 자금 지속 여부 관찰",
-   "k_en": "90-day +12.6 pts, moving with the India index. Watch whether foreign inflows persist."
+   "d": "2026-12-24",
+   "k": "90일 +7.3%p, 30일 −7.4%p. 미 금리 우려·유가에 인도 증시 약세. 진입 가격 부담 확인",
+   "k_en": "90-day +7.3 pts, 30-day −7.4. India fell on US rate worries and oil; check price level."
   },
   "EWH": {
-   "d": "2026-12-11",
-   "k": "90일 +5.4%p. 항셍은 12/4 주간 −1.9%(AI 투자 우려·미 칩 수출 제한). 기술주 흐름 점검",
-   "k_en": "90-day +5.4 pts. Hang Seng fell 1.9% in the week to Dec 4 (AI-return worries, US chip export curbs); check tech trend."
+   "d": "2026-12-24",
+   "k": "90일 +3.6%p, 30일 −3.9%p. 12/24 주간 항셍 +3.1%(미·중 휴전 연장·기술주). 관찰",
+   "k_en": "90-day +3.6 pts, 30-day −3.9. Hang Seng +3.1% in the holiday week (truce, tech); watch."
   },
   "EWL": {
-   "d": "2026-12-11",
-   "k": "90일 +9.6%p이나 거래대금 조건 미달. 이유를 확인한 뉴스는 없어 수치만 표시",
-   "k_en": "90-day +9.6 pts but volume test not met. No cause found in news; data only."
+   "d": "2026-12-24",
+   "k": "90일 +8.1%p지만 30일 −3.7%p, 거래대금 조건 미달. 원인 뉴스는 확인 못 함",
+   "k_en": "90-day +8.1 pts, 30-day −3.7; volume test not met. No cause found in news."
   },
   "EWU": {
-   "d": "2026-12-11",
-   "k": "90일 +4.1%p, 30일 +4.0%p. 거래대금 조건 미달이라 자금 유입 확인 필요",
-   "k_en": "90-day +4.1 pts, 30-day +4.0 pts. Volume test not met; check for inflows."
+   "d": "2026-12-24",
+   "k": "90일 +3.2%p, 30일 −0.7%p. 12/24 FTSE 100 10,946. 거래대금 증가 여부 확인",
+   "k_en": "90-day +3.2 pts, 30-day −0.7. FTSE 100 at 10,946 on Dec 24; check for volume."
+  },
+  "EWQ": {
+   "d": "2026-12-24",
+   "k": "90일 +2.1%p, 30일 −0.7%p. 유럽 6일 연속 상승(휴전 연장 보도), 거래 얇음 점검",
+   "k_en": "90-day +2.1 pts, 30-day −0.7. Europe rose six sessions on truce news in thin trade; check."
+  },
+  "EWC": {
+   "d": "2026-12-24",
+   "k": "90일 +2.0%p. 12/22 TSX는 에너지 강세·기술 약세 보도. 패권 평가 대상 밖",
+   "k_en": "90-day +2.0 pts. TSX led by energy, tech weak (Dec 22); outside the hegemony radar."
+  },
+  "EWG": {
+   "d": "2026-12-24",
+   "k": "90일 +1.3%p, 30일 −0.4%p. 거래대금 조건 미달, 자금 유입 확인 필요",
+   "k_en": "90-day +1.3 pts, 30-day −0.4. Volume test not met; check for inflows."
+  },
+  "VGK": {
+   "d": "2026-12-24",
+   "k": "90일 +0.3%p(4주 전 −0.9%p). STOXX 600 주간 +2.3%, 큰손 13F는 매도 우위라 점검",
+   "k_en": "90-day +0.3 pts (−0.9 four weeks ago). STOXX 600 +2.3% on the week; 13F holders net sellers."
+  },
+  "MCHI": {
+   "d": "2026-12-24",
+   "k": "90일 −4.6%p(4주 전 −8.6%p). 본토는 미 AI칩 규제 법안에 반도체 약세, 홍콩은 반등",
+   "k_en": "90-day −4.6 pts (−8.6 four weeks ago). Mainland chips fell on the US chip bill; HK rebounded."
+  },
+  "CQQQ": {
+   "d": "2026-12-24",
+   "k": "90일 −16.5%p로 중국 중 가장 약함. 미 AI칩 수출통제 강화 영향 점검",
+   "k_en": "90-day −16.5 pts, weakest in China. Check the effect of tighter US AI-chip controls."
   },
   "EUAD": {
    "d": "2026-12-11",
    "k": "90일 +3.7%p, 30일 +8.6%p. 유럽 방산 강세 보도(12/4 주). 큰손 매도 우위라 점검",
    "k_en": "90-day +3.7 pts, 30-day +8.6 pts. Reports of European defence strength (week of Dec 4); big holders net sellers, so check."
-  },
-  "EWC": {
-   "d": "2026-12-11",
-   "k": "90일 +1.6%p. 사유 확인 못 함, 패권 레이더 평가 대상 아님",
-   "k_en": "90-day +1.6 pts. Cause not found; region is outside the hegemony radar."
-  },
-  "VGK": {
-   "d": "2026-12-11",
-   "k": "90일 +1.2%p(4주 전 −0.8%p). 12/4 주간 산업·방산 주도, 12/11 연초 대비 +8.6%로 둔화",
-   "k_en": "90-day +1.2 pts (−0.8 four weeks ago). Industrials/defence led the Dec 4 week; YTD STOXX 600 +8.6% as of Dec 11, down from +10.8%."
-  },
-  "EWQ": {
-   "d": "2026-12-11",
-   "k": "90일 +1.0%p. 유럽 전체와 비슷한 흐름, 이유를 확인한 뉴스는 없음",
-   "k_en": "90-day +1.0 pts, in line with Europe overall. No specific cause found."
-  },
-  "MCHI": {
-   "d": "2026-12-11",
-   "k": "90일 −3.0%p(4주 전 −6.7%p)로 격차 축소. 12/4 주간 항셍 −1.9%. 반등 지속 여부 관찰",
-   "k_en": "90-day −3.0 pts (−6.7 four weeks ago), gap narrowing. Hang Seng −1.9% in the week to Dec 4; watch if the rebound lasts."
-  },
-  "CQQQ": {
-   "d": "2026-12-11",
-   "k": "90일 −10.2%p로 중국 중 약함. 기술주 AI 투자 우려·미 칩 수출 제한이 보도됨, 점검",
-   "k_en": "90-day −10.2 pts, weakest in China. Tech hit by AI-return worries and US chip export curbs; check."
-  },
-  "EWG": {
-   "d": "2026-12-04",
-   "k": "90일 −2.4%p, 30일 −1.8%p. 12/4 주간 유럽 상승은 산업·방산주가 이끌었다는 보도(로이터)",
-   "k_en": "−2.4 pts over 90 days, −1.8 pts over 30. Europe's weekly rise to Dec 4 was led by industrials and defence (Reuters)."
-  },
-  "EPOL": {
-   "d": "2026-12-04",
-   "k": "90일 −3.0%p로 상대수익 조건 미달. 원인 확인한 뉴스 없음",
-   "k_en": "−3.0 pts over 90 days, short of the relative-return condition. No confirmed news on cause."
-  },
-  "EWP": {
-   "d": "2026-12-04",
-   "k": "90일 −4.0%p이나 30일은 +1.5%p로 격차 축소 중. 지속 여부 점검",
-   "k_en": "−4.0 pts over 90 days, but +1.5 pts over 30 as the gap narrows. Check whether it lasts."
-  },
-  "EWI": {
-   "d": "2026-12-04",
-   "k": "90일 −5.2%p, 30일 −0.6%p. 격차는 여전히 큼",
-   "k_en": "−5.2 pts over 90 days, −0.6 pts over 30. The gap is still large."
   }
  },
  "regions": {
-  "us": "점수 −1 유지. 12/9 연준 25bp 인상(4.00~4.25%), 2027년 추가 인상 시사. 12/10 엔비디아 공시의 AI 데이터센터 자금난 경고로 하락, 1월 인상 확률 약 80%(CME).",
-  "eu": "점수 +2 유지. 90일 +1.2%p로 미국을 앞서기 시작(4주 전 −0.8%p). 12/4 주간은 산업·방산주가 주도했고 STOXX 600 연초 대비는 +10.8%→+8.6%.",
-  "cn": "점수 +2, 90일 −3.0%p로 격차 축소(4주 전 −6.7%p). 상하이종합 연초 대비 −8.6%, 항셍은 12/4 주간 −1.9%(AI 투자 우려·미 칩 수출 제한).",
-  "in": "점수 +1, 90일 +17.2%p(4주 전 +5.9%p). 12/7~11 센섹스·니프티 약 +1%, 자동차 강세·IT 약세. 외국인은 앞 주 +6,645억 루피 순매수 후 이번 주 순매도 보도.",
-  "la": "점수 −1, 90일 −9.7%p(4주 전 −1.2%p). 이보베스파 연초 대비 +2.5%, 헤알 5.75/달러. 움직임의 원인을 확인한 뉴스는 없음."
+  "us": "점수 −1 유지. 성탄 주간 S&P 500 +1.8%, 반도체지수 −4.4%(AI칩 수출통제 법안·엔비디아 신용등급 강등). 10년물 5.03%.",
+  "eu": "점수 +2 유지. 90일 +0.3%p(4주 전 −0.9%p). STOXX 600 주간 +2.3%로 6일 연속 상승(미·중 휴전 연장·실적), 거래는 얇음.",
+  "cn": "점수 +2, 90일 −4.6%p(4주 전 −8.6%p). 상하이 주간 −1.7%(미 AI칩 규제에 반도체 약세), 항셍 +3.1%.",
+  "in": "점수 +1→+2, 90일 +12.2%p(4주 전 +14.2%p). 12/21~24 센섹스 −1.8%: 외국인 순매도·미 금리 우려·유가 상승 보도.",
+  "la": "점수 −1, 90일 −8.3%p(4주 전 −7.3%p). 12/11 주간 이보베스파 −3.0%는 고금리(Selic 13.75%)·재정 부담 보도."
  },
  "regions_en": {
-  "us": "Score −1 unchanged. Fed hiked 25 bp on Dec 9 (to 4.00–4.25%) and signalled more in 2027. Stocks fell Dec 10 after Nvidia filings warned AI data-centre partners struggle to finance projects; January hike odds ~80% (CME).",
-  "eu": "Score +2 unchanged. 90-day +1.2 pts, now ahead of the US (−0.8 four weeks ago). Industrials/defence led the Dec 4 week; STOXX 600 YTD slipped from +10.8% to +8.6%.",
-  "cn": "Score +2, 90-day −3.0 pts, gap narrowing (−6.7 four weeks ago). Shanghai Composite −8.6% YTD; Hang Seng −1.9% in the week to Dec 4 (AI-return worries, US chip export curbs).",
-  "in": "Score +1, 90-day +17.2 pts (+5.9 four weeks ago). Sensex/Nifty about +1% in Dec 7–11, autos up, IT down. Foreign investors bought ₹6,645 crore the prior week; net selling reported this week.",
-  "la": "Score −1, 90-day −9.7 pts (−1.2 four weeks ago). Ibovespa +2.5% YTD, real at 5.75 per dollar. No news found explaining the move."
+  "us": "Score −1 unchanged. S&P 500 +1.8% in the Christmas week, chip index −4.4% (AI-chip export bill, Nvidia rating cut). 10-year at 5.03%.",
+  "eu": "Score +2 unchanged. 90-day +0.3 pts (−0.9 four weeks ago). STOXX 600 +2.3% on the week, six straight gains (truce extension, earnings) in thin trade.",
+  "cn": "Score +2, 90-day −4.6 pts (−8.6 four weeks ago). Shanghai −1.7% on the week (chips hit by US AI-chip curbs), Hang Seng +3.1%.",
+  "in": "Score +1→+2, 90-day +12.2 pts (+14.2 four weeks ago). Sensex −1.8% Dec 21–24 on foreign selling, US rate worries and oil.",
+  "la": "Score −1, 90-day −8.3 pts (−7.3 four weeks ago). Ibovespa −3.0% in the week to Dec 11 on high rates (Selic 13.75%) and fiscal worries."
  },
  "sources": [
   {
-   "title": "Reuters via Devdiscourse: European stocks log second-straight weekly gain on AI rotation (2026-12-04)",
-   "url": "https://www.devdiscourse.com/article/international/4016818-european-stocks-log-second-straight-weekly-gain-on-ai-rotation"
+   "title": "Navia: Weekly roundup Dec 21–24, 2026 (India)",
+   "url": "https://navia.co.in/blog/navia-weekly-roundup-dec-21-24-2026/"
   },
   {
-   "title": "Business Today Malaysia: Hang Seng falls 1.86% for the week (2026-12-06)",
-   "url": "https://www.businesstoday.com.my/2026/12/06/hang-seng-falls-1-86-for-the-week-ai-concerns-weigh-on-hong-kong-stocks/"
+   "title": "Tomai: STOXX 600 rises for sixth session to five-week high (2026-12-24)",
+   "url": "https://tomai.uk/en/articles/europe-stoxx-600-sixth-gain-five-week-high-december-2026"
   },
   {
-   "title": "Free Press Journal: FPIs pump ₹6,645 crore into Indian equities in a week (2026-12-06)",
-   "url": "https://freepressjournal.in/business/fpis-pump-6645-crore-into-indian-equities-in-a-week-buying-momentum-slows-amid-rbi-rate-hike"
+   "title": "Antigua News: S&P 500 rises 1.8% as chip stocks fall 4.4% despite US–China truce (2026-12-26)",
+   "url": "https://antigua.news/2026/12/26/sp-500-chip-stocks-us-china-truce-christmas-week-2026"
   },
   {
-   "title": "Indian Awaaz: Indian stock market weekly round-up, December 7-11 2026",
-   "url": "https://theindianawaaz.com/indian-stock-market-weekly-round-up-december-7-11-2026/"
+   "title": "Reuters via Business Recorder: HK stocks rise for fourth session on tech gains (2026-12-24)",
+   "url": "https://www.brecorder.com/news/40455126/hk-stocks-rise-for-fourth-session-on-tech-gains"
   },
   {
-   "title": "GV Wire: Wall Street declines as tech, industrials weigh; rate hike bets build (2026-12-10)",
-   "url": "https://gvwire.com/2026/12/10/wall-street-declines-as-tech-industrials-weigh-rate-hike-bets-build-after-data/"
+   "title": "Rio Times: Brazil stocks fall 3% as rates stay high (2026-12-12)",
+   "url": "https://www.riotimesonline.com/ibovespa-falls-brazil-rates-stay-high"
+  },
+  {
+   "title": "Kitco (Reuters): TSX near two-week high as energy supports (2026-12-22)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-22/tsx-near-two-week-high-energy-stocks-provide-support-bombardier-slumps"
+  },
+  {
+   "title": "CNBC: Nvidia credit rating cut by S&P (2026-12-22)",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
   }
  ]
 }
