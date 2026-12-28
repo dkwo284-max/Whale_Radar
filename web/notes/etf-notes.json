@@ -1,237 +1,62 @@
 {
- "generated_at": "2026-12-26T11:30:00+13:00",
+ "generated_at": "2026-12-29T11:09:47+13:00",
  "as_of": {
   "us-us": "2026-12-24",
   "cn-us": "2026-12-24",
   "in-us": "2026-12-24",
-  "cn-local": "2026-12-25",
+  "cn-local": "2026-12-28",
   "in-local": "2026-12-24"
  },
  "summary": {
   "us": "크리스마스이브 단축장, 미중 무역휴전 6개월 연장과 대형주 강세로 3대 지수 상승. 크립토·로봇 ETF는 급등, 가스·휘발유는 약세.",
-  "cn": "미중 휴전 연장에 홍콩·미 상장 중국 기술주는 반등했으나, 12/25 A주는 창업판 -2.2% 등 광범위 조정으로 반도체·AI·로봇 약세.",
+  "cn": "12/28 홍콩 기술주는 美 AI칩 수출통제 법안 여파로 급락, A주는 혼조 속 군수 강세·양돈 약세. 미 상장 ETF는 12/24 기준.",
   "in": "미 금리 장기 고착 우려에 센섹스 -0.95%, 니프티 -0.96%. IT·FMCG·자동차 약세, 금·은 ETF와 은행 ETF는 상대적 강세."
  },
  "summary_en": {
   "us": "Shortened Christmas Eve session: Dow, S&P 500 and Nasdaq rose as the US-China trade truce was extended 6 months. Crypto and robotics ETFs jumped; gas and gasoline slid.",
-  "cn": "HK and US-listed China tech rebounded on the truce extension, but mainland A-shares fell broadly on Dec 25 (ChiNext -2.2%), hitting chip, AI and robotics ETFs.",
+  "cn": "Dec 28: HK tech sank on a US AI-chip export-control law; A-shares were mixed, with defence up and hog farming down. US-listed China ETFs are as of Dec 24.",
   "in": "Sensex -0.95% and Nifty -0.96% on fears the Fed keeps rates high. IT, FMCG and autos fell; gold/silver ETFs and banks held up better."
  },
  "notes": {
-  "HOOW": {
-   "d": "2026-12-17",
-   "k": "로빈후드 11% 급등·비트코인 반등에 동반 상승",
-   "k_en": "Tracked Robinhood's ~11% jump as bitcoin rebounded"
-  },
-  "NVDW": {
-   "d": "2026-12-17",
-   "k": "엔비디아 약 12% 급등, AI 반도체 랠리 반영",
-   "k_en": "Followed Nvidia's ~12% surge in the AI chip rally"
-  },
   "AMDW": {
    "d": "2026-12-24",
    "k": "AMD 연계 위클리페이 상품, 뚜렷한 뉴스 없이 하락",
    "k_en": "AMD-linked WeeklyPay product fell with no clear news"
-  },
-  "GLNK": {
-   "d": "2026-12-17",
-   "k": "비트코인 반등 속 가상자산 상품 동반 상승(추정)",
-   "k_en": "Crypto product rose alongside bitcoin's rebound (likely)"
-  },
-  "NVII": {
-   "d": "2026-12-17",
-   "k": "엔비디아 급등 연동, 옵션수익 병행 상품",
-   "k_en": "Tied to Nvidia's surge; option-income overlay product"
-  },
-  "SLVR": {
-   "d": "2026-12-17",
-   "k": "은 가격 약세 속 은 광산주 큰 폭 하락",
-   "k_en": "Silver miners fell sharply amid weaker silver prices"
-  },
-  "COPJ": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 구리 광산주 약세",
-   "k_en": "Copper miners fell with no clear stock-specific news"
   },
   "UNG": {
    "d": "2026-12-24",
    "k": "뚜렷한 뉴스 없이 천연가스 선물 약세 지속",
    "k_en": "Natural gas futures extended losses without a clear catalyst"
   },
-  "EDV": {
-   "d": "2026-12-17",
-   "k": "장기금리 상승(30년물 +8bp)에 장기채 하락",
-   "k_en": "Long Treasuries fell as long yields rose (30y +8bp)"
-  },
-  "TAIL": {
-   "d": "2026-12-17",
-   "k": "증시 3% 급등장에서 꼬리위험 헤지 ETF 하락",
-   "k_en": "Tail-risk hedge fell as stocks rallied ~3%"
-  },
-  "CNXT": {
-   "d": "2026-12-17",
-   "k": "AI·로봇 테마 속 창업판(ChiNext) 0.3% 상승",
-   "k_en": "ChiNext rose 0.3% on AI and robotics themes"
-  },
   "CQQQ": {
    "d": "2026-12-24",
    "k": "무역휴전 연장 기대로 중국 기술주 상승",
    "k_en": "China tech gained on trade-truce extension"
-  },
-  "EWH": {
-   "d": "2026-12-17",
-   "k": "미국장 위험선호 회복 속 홍콩 ETF 상승",
-   "k_en": "HK ETF rose as US risk appetite returned"
-  },
-  "GXC": {
-   "d": "2026-12-17",
-   "k": "미국장 위험선호 회복 속 중국 대표지수 상승",
-   "k_en": "China benchmark ETF rose as US risk appetite returned"
-  },
-  "512400.SS": {
-   "d": "2026-12-17",
-   "k": "구리 선물 5% 급등 등 비철금속 강세",
-   "k_en": "Base metals firm as copper futures jumped ~5%"
-  },
-  "512010.SS": {
-   "d": "2026-12-17",
-   "k": "A주 제약업종 전반 약세 속 하락",
-   "k_en": "Fell as A-share pharma stocks broadly weakened"
-  },
-  "159869.SZ": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 게임·콘텐츠 약세",
-   "k_en": "Games/media weak with no clear stock-specific news"
-  },
-  "515790.SS": {
-   "d": "2026-12-17",
-   "k": "태양광 장비 업종 1.3% 약세 동반 하락",
-   "k_en": "Fell with solar-equipment sector (-1.3%)"
-  },
-  "512690.SS": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 뉴스 없이 백주 등 소비주 약세",
-   "k_en": "Baijiu softer with no clear specific news"
-  },
-  "515220.SS": {
-   "d": "2026-12-17",
-   "k": "석탄 채굴·가공 업종 1.1% 하락과 동행",
-   "k_en": "Moved with coal sector (-1.1%)"
   },
   "SILVERBEES.NS": {
    "d": "2026-12-24",
    "k": "뚜렷한 개별 뉴스 없이 증시 약세 속 은 ETF 상승",
    "k_en": "Silver ETF rose against a weak market; no clear catalyst"
   },
-  "HEALTHIETF.NS": {
-   "d": "2026-12-18",
-   "k": "헬스케어 강세 지속, 7일 +5.0%",
-   "k_en": "Healthcare strength continued; +5.0% over 7 days"
-  },
-  "PHARMABEES.NS": {
-   "d": "2026-12-18",
-   "k": "제약주 강세 지속, 7일 +4.8%",
-   "k_en": "Pharma strength continued; +4.8% over 7 days"
-  },
-  "SMIN": {
-   "d": "2026-12-17",
-   "k": "소형주 선별 매수세로 상승",
-   "k_en": "Small caps rose on selective buying"
-  },
-  "HDFCSML250.NS": {
-   "d": "2026-12-17",
-   "k": "스몰캡 선별 매수세로 0.8% 상승",
-   "k_en": "Smallcaps gained 0.8% on selective buying"
-  },
   "ITBEES.NS": {
    "d": "2026-12-24",
    "k": "미 금리 장기 고착 우려로 IT주 매도",
    "k_en": "IT stocks sold off on fears of US rates staying high"
-  },
-  "METALIETF.NS": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 금속 소폭 약세",
-   "k_en": "Metals slightly weaker, no clear specific news"
   },
   "AUTOBEES.NS": {
    "d": "2026-12-24",
    "k": "금리 우려 속 자동차주 동반 하락",
    "k_en": "Auto stocks fell on rate worries"
   },
-  "NIFTYBEES.NS": {
-   "d": "2026-12-17",
-   "k": "IT 약세 속 니프티 보합권 소폭 하락",
-   "k_en": "Nifty edged lower, flat, as IT weighed"
-  },
-  "SETFNIF50.NS": {
-   "d": "2026-12-17",
-   "k": "IT 약세 속 니프티 보합권 소폭 하락",
-   "k_en": "Nifty edged lower, flat, as IT weighed"
-  },
-  "562500.SS": {
-   "d": "2026-12-17",
-   "k": "로봇 테마 강세 지속, 7일 +4.3%",
-   "k_en": "Robotics theme kept rallying; +4.3% over 7 days"
-  },
-  "159770.SZ": {
-   "d": "2026-12-17",
-   "k": "로봇 테마 강세 지속, 7일 +4.3%",
-   "k_en": "Robotics theme kept rallying; +4.3% over 7 days"
-  },
-  "MSTY": {
-   "d": "2026-12-16",
-   "k": "비트코인 약세·MSTR 부진에 인컴 ETF 하락",
-   "k_en": "Income ETF fell on bitcoin weakness and a soft MSTR"
-  },
-  "159928.SZ": {
-   "d": "2026-12-17",
-   "k": "필수소비 업종 전반 약세, 로봇 테마와 대조",
-   "k_en": "Staples weak across the board, contrasting with the robotics theme"
-  },
-  "159611.SZ": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 전력·유틸리티 약세",
-   "k_en": "Power and utilities weaker with no clear news"
-  },
-  "LYTE": {
-   "d": "2026-12-16",
-   "k": "반도체 반등에 광통신·포토닉스주 강세",
-   "k_en": "Photonics and optics names gained as semiconductors rebounded"
-  },
-  "INDA": {
-   "d": "2026-12-16",
-   "k": "인플레·AI 랠리 우려로 미국상장 인도 ETF 하락",
-   "k_en": "US-listed India ETF fell on inflation and AI-rally worries"
-  },
   "PVTBANIETF.NS": {
    "d": "2026-12-24",
    "k": "증시 약세에도 민간은행 방어적 소폭 상승",
    "k_en": "Private banks edged up despite a weak market"
   },
-  "AMDY": {
-   "d": "2026-12-16",
-   "k": "AMD 급등으로 AMD 옵션인컴 ETF도 상승",
-   "k_en": "AMD option-income ETF rose as AMD surged"
-  },
   "159819.SZ": {
    "d": "2026-12-25",
    "k": "12/25 A주 급락, 로봇주 하한가 속 AI 약세",
    "k_en": "AI fell as A-shares slid and robot stocks hit limit-down"
-  },
-  "515070.SS": {
-   "d": "2026-12-17",
-   "k": "AI·로봇 테마 강세에 동반 상승",
-   "k_en": "Rose with the AI and robotics theme"
-  },
-  "159865.SZ": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 축산·양돈 업종 약세",
-   "k_en": "Hog-farming sector weaker with no clear news"
-  },
-  "513050.SS": {
-   "d": "2026-12-17",
-   "k": "테마가 AI·로봇으로 쏠리며 중국 인터넷주 약세",
-   "k_en": "Chinese internet stocks lagged as money rotated into AI and robotics"
   },
   "LOWVOLIETF.NS": {
    "d": "2026-12-24",
@@ -243,60 +68,10 @@
    "k": "뚜렷한 개별 뉴스 없이 유조선 운임 상품 강세 지속",
    "k_en": "Tanker-freight product kept climbing with no clear single catalyst"
   },
-  "AGOX": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 기술주 반등과 함께 상승",
-   "k_en": "Rose with the tech rebound; no specific news found"
-  },
-  "SOXX": {
-   "d": "2026-12-17",
-   "k": "美 중국 칩 수출 확대 보도·마이크론 호재에 반도체 급등",
-   "k_en": "Chips surged on US-China chip export report and Micron-Apple deal"
-  },
-  "NCLD": {
-   "d": "2026-12-16",
-   "k": "AI 인프라 관련주 반등에 네오클라우드 ETF 상승",
-   "k_en": "Neocloud ETF rose as AI-infrastructure names rebounded"
-  },
-  "NRR": {
-   "d": "2026-12-16",
-   "k": "뚜렷한 개별 뉴스 없이 하락",
-   "k_en": "Fell without clear specific news"
-  },
-  "NEHI": {
-   "d": "2026-12-16",
-   "k": "연준 인상 베팅·ETF 자금 유출 속 이더리움 약세",
-   "k_en": "Ethereum weak on Fed hike bets and ETF outflows"
-  },
-  "BTCI": {
-   "d": "2026-12-16",
-   "k": "연준 인상 베팅·ETF 자금 유출에 비트코인 하락",
-   "k_en": "Bitcoin fell on Fed hike bets and ETF outflows"
-  },
-  "YBTC": {
-   "d": "2026-12-16",
-   "k": "연준 인상 베팅·ETF 자금 유출에 비트코인 하락",
-   "k_en": "Bitcoin fell on Fed hike bets and ETF outflows"
-  },
   "KSTR": {
    "d": "2026-12-24",
    "k": "미중 휴전 연장에 중국 반도체·기술주 반등",
    "k_en": "China chip/tech shares rebounded on trade-truce extension"
-  },
-  "KURE": {
-   "d": "2026-12-16",
-   "k": "뚜렷한 개별 뉴스 없이 중국 헬스케어 상승",
-   "k_en": "China healthcare rose; no specific news found"
-  },
-  "2828.HK": {
-   "d": "2026-12-18",
-   "k": "美 반도체 랠리에 홍콩 H주 상승 마감",
-   "k_en": "H-shares closed higher on the US chip rally"
-  },
-  "2822.HK": {
-   "d": "2026-12-18",
-   "k": "본토 A주 혼조·부양 기대 약화 속 A50 하락",
-   "k_en": "A50 fell as mainland stocks were mixed and stimulus hopes faded"
   },
   "512980.SS": {
    "d": "2026-12-25",
@@ -308,45 +83,15 @@
    "k": "12/25 A주 전반 약세 속 부동산주 하락",
    "k_en": "Property shares fell in the broad Dec 25 A-share decline"
   },
-  "INCO": {
-   "d": "2026-12-17",
-   "k": "뚜렷한 개별 뉴스 없이 인도 소비재 소폭 상승",
-   "k_en": "Indian consumer ETF edged up; no specific news found"
-  },
-  "EPI": {
-   "d": "2026-12-17",
-   "k": "인도-EU FTA 체결 등 호재 속 소폭 상승",
-   "k_en": "Edged up with India-EU FTA signing in the backdrop"
-  },
-  "INDY": {
-   "d": "2026-12-17",
-   "k": "인도-EU FTA 체결 등 호재 속 소폭 상승",
-   "k_en": "Edged up with India-EU FTA signing in the backdrop"
-  },
   "PSUBNKBEES.NS": {
    "d": "2026-12-24",
    "k": "증시 약세 속 국영은행 소폭 상승",
    "k_en": "PSU banks inched up against a falling market"
   },
-  "BANKBEES.NS": {
-   "d": "2026-12-16",
-   "k": "PSU은행 급락 여파로 은행주 약세",
-   "k_en": "Banks weak as PSU bank selloff dragged"
-  },
   "SETFNIFBK.NS": {
    "d": "2026-12-24",
    "k": "약세장에서 은행주 보합권 소폭 상승",
    "k_en": "Bank stocks held slightly higher in a down market"
-  },
-  "PSI": {
-   "d": "2026-12-17",
-   "k": "美 칩 수출 확대 보도·마이크론 호재에 반도체 강세",
-   "k_en": "Chips rallied on US-China chip export report and Micron deal"
-  },
-  "XSD": {
-   "d": "2026-12-17",
-   "k": "美 칩 수출 확대 보도·마이크론 호재에 반도체 강세",
-   "k_en": "Chips rallied on US-China chip export report and Micron deal"
   },
   "ZCSH": {
    "d": "2026-12-24",
@@ -384,9 +129,9 @@
    "k_en": "Photonics theme slipped with no clear company news"
   },
   "3067.HK": {
-   "d": "2026-12-24",
-   "k": "미중 무역휴전 연장 속 홍콩 테크주 반등",
-   "k_en": "HK tech rebounded as US-China trade truce was extended"
+   "d": "2026-12-28",
+   "k": "美 AI칩 수출통제 법안 여파로 홍콩 기술주 급락",
+   "k_en": "HK tech sold off on a new US AI-chip export-control law"
   },
   "FLCH": {
    "d": "2026-12-24",
@@ -394,9 +139,9 @@
    "k_en": "China large caps rose as the trade truce was extended 6 months"
   },
   "3032.HK": {
-   "d": "2026-12-24",
-   "k": "미중 무역휴전 연장 속 항셍테크 상승",
-   "k_en": "Hang Seng Tech rose as the US-China truce was extended"
+   "d": "2026-12-28",
+   "k": "美 AI칩 수출통제 법안 여파로 홍콩 기술주 급락",
+   "k_en": "HK tech sold off on a new US AI-chip export-control law"
   },
   "159995.SZ": {
    "d": "2026-12-25",
@@ -422,16 +167,49 @@
    "d": "2026-12-24",
    "k": "센섹스 -0.95% 약세장에서 방산 ETF도 하락",
    "k_en": "Defence ETF fell with the Sensex down 0.95%"
+  },
+  "3033.HK": {
+   "d": "2026-12-28",
+   "k": "美 AI칩 수출통제 법안 여파로 홍콩 기술주 급락",
+   "k_en": "HK tech sold off on a new US AI-chip export-control law"
+  },
+  "513180.SS": {
+   "d": "2026-12-28",
+   "k": "美 AI칩 수출통제 법안 여파, 항셍테크 급락",
+   "k_en": "Tracked Hang Seng Tech's slide on US AI-chip export curbs"
+  },
+  "159865.SZ": {
+   "d": "2026-12-28",
+   "k": "돼지고기 가격 약세에 양돈주 하락",
+   "k_en": "Hog-farming shares fell on weak pork prices"
+  },
+  "512660.SS": {
+   "d": "2026-12-28",
+   "k": "방글라데시 J-10CE 계약 소식 속 군수주 강세",
+   "k_en": "Defence rose amid news of Bangladesh's J-10CE fighter deal"
+  },
+  "FXI": {
+   "d": "2026-12-24",
+   "k": "무역휴전 연장에 중국 대형주 상승(12/24)",
+   "k_en": "China large caps rose on the trade-truce extension (Dec 24)"
   }
  },
  "sources": [
   {
-   "title": "AP via N환구: Wall Street ends higher in shortened Christmas Eve session",
-   "url": "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24"
+   "title": "Longbridge: HK Stocks Close (Dec 28)",
+   "url": "https://longbridge.com/en/news/309858920"
   },
   {
-   "title": "Motley Fool: Stock Market Today, Dec. 24",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+   "title": "Orient Ink: Hang Seng Tech falls 3.48% on US AI-chip export bill",
+   "url": "https://orientink.substack.com/p/hang-seng-tech-index-falls-348-as"
+  },
+  {
+   "title": "界面新闻: ETF市场日报 (12/28)",
+   "url": "https://www.jiemian.com/article/15495877.html"
+  },
+  {
+   "title": "AP via N환구: Wall Street ends higher in shortened Christmas Eve session",
+   "url": "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24"
   },
   {
    "title": "CoinDesk: Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce",
@@ -444,10 +222,6 @@
   {
    "title": "The Standard HK: Hong Kong stocks close higher in half-day trading",
    "url": "https://www.thestandard.com.hk/finance/article/352237/Hong-Kong-stocks-close-higher-in-half-day-trading"
-  },
-  {
-   "title": "PANews: A-Share Close, STAR and ChiNext swing lower",
-   "url": "https://panews.io/articles/01a2ac0c-2f22-76c4-bee2-42cadd105f85"
   },
   {
    "title": "StudyCaller: Sensex falls 786 points to 82,179 on 24 December 2026",
