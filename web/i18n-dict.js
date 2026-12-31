@@ -1552,5 +1552,12 @@ Object.assign(window.I18N_DICT, {
 "ICICI 민간은행": "ICICI private banks",
 "Nippon PSU Bank(국영은행)": "Nippon PSU Bank (state banks)",
 "성적 상위 대가·컨센서스·확신·새로 산 종목, 네 조합을 25%씩 섞음": "25% each of four portfolios: top performers, consensus, conviction and new buys",
-"Nippon 은": "Nippon silver"
+"Nippon 은": "Nippon silver",
+"투자 속보": "Headlines",
+"거물 기사": "Guru articles",
+"캘린더": "Calendar",
+"뉴스 화면": "News views",
+"투자 캘린더": "Investor calendar",
+"간밤의 내 종목": "My stocks overnight",
+"금리 회의, 경제 발표, 내 종목과 대가 보유 상위 종목의 실적, 13F 마감을 날짜순으로 모았어요.": "Rate meetings, economic releases, earnings for your stocks and the most-held guru stocks, and the 13F deadline, in date order."
 });
