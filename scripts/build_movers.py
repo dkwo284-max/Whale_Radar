@@ -72,7 +72,30 @@ def short_name(n: str) -> str:
     return re.sub(r"(?i)[,.]?\s+(?:inc|corp(?:oration)?|co|company|ltd|limited|plc|holdings?|group|n\.?v|s\.?a|class [a-c]|cl [a-c]|com|new|the|del|adr|sponsored)\b\.?", "", n or "").strip(" ,.")
 
 
-def headlines(picks: list[str], names: dict[str, str], client: httpx.Client, sleep=time.sleep) -> dict[str, list[dict]]:
+UP = re.compile(r"(?i)\b(?:up|gain|gains|gaining|gained|jump\w*|surg\w+|soar\w*|rall(?:y|ies|ied|ying)|rise|rises|rising|rose|climb\w*|pops?|popped|spik\w+|rebound\w*|higher|skyrocket\w*|upgrade\w*)\b")
+DOWN = re.compile(r"(?i)\b(?:down|drop\w*|fall|falls|falling|fell|sink\w*|sank|plung\w+|plummet\w*|tumbl\w+|slump\w*|slid\w*|retreat\w*|crash\w*|lower|los(?:es|ing)|sell-?off|div(?:es|ing|ed)|tank\w*|downgrade\w*)\b")
+# 시세 페이지·의견 모음·자동 생성 글이 대부분인 곳
+BAD_SRC = re.compile(r"(?i)quiver|marketbeat|simply wall|kalkine|zacks|insider monkey|motley|stocktwits|tipranks|biggo|barchart")
+WIRE = re.compile(r"(?i)reuters|bloomberg|cnbc|wsj|wall street journal|marketwatch|barron|financial times|associated press|investor'?s business")
+LIST = re.compile(r"(?i)stock chart|\bcall\b.*chart|opinions|time to (?:buy|sell)|stretched|to buy (?:by|now|before)|price target|\bvs\.?\b|\d{4} outlook|52-week|call \(|put \(")
+
+
+def reason(title: str, source: str, chg: float) -> int:
+    """이 제목이 그날의 등락을 설명하는 기사로 보이는 정도. 0 = 붙이지 않음. 방향이 반대거나 크기가 두 배 넘게 다르면 다른 날 이야기로 본다."""
+    if BAD_SRC.search(source) or LIST.search(title):
+        return 0
+    up, dn = bool(UP.search(title)), bool(DOWN.search(title))
+    if up != dn and up != (chg > 0):
+        return 0
+    pcts = [float(p) for p in re.findall(r"(\d+(?:\.\d+)?)\s?%", title)]
+    if pcts and up != dn and not any(abs(chg) / 2 <= p <= abs(chg) * 2 for p in pcts):
+        return 0
+    if up != dn:
+        return 3 if re.search(r"(?i)\b(?:why|after|as|on|amid|following)\b", title) else 2
+    return 1 if WIRE.search(source) else 0
+
+
+def headlines(picks: list[str], names: dict[str, str], client: httpx.Client, sleep=time.sleep, chg: dict[str, float] | None = None) -> dict[str, list[dict]]:
     out, fails = {}, 0
     for t in picks:
         nm = short_name(names.get(t, ""))
@@ -90,7 +113,8 @@ def headlines(picks: list[str], names: dict[str, str], client: httpx.Client, sle
             continue
         key = (nm.split()[0].lower() if nm else t.lower())
         good = [x for x in rows if (key in x["title"].lower() or re.search(rf"\b{re.escape(t)}\b", x["title"])) and not GENERIC.search(x["title"])]
-        good.sort(key=lambda x: (not re.search(r"(?i)\b(?:why|after|as|on|jump|surge|soar|plunge|sink|tumble|fall|rise|slump|rall)", x["title"]), x["date"]))
+        rank = {id(x): reason(x["title"], x["source"] or "", (chg or {}).get(t, -1.0)) for x in good}
+        good = sorted((x for x in good if rank[id(x)]), key=lambda x: (rank[id(x)], x["date"]), reverse=True)
         if good:
             out[t] = [{"t": x["title"][:180], "u": x["url"], "s": x["source"]} for x in good[:2]]
         sleep(1.5 + random.random())
@@ -149,7 +173,7 @@ def main() -> int:
         news = old["news"]
     else:
         with httpx.Client(timeout=25, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (compatible; WhaleRadar/1.0)"}) as c:
-            news = headlines(big, names, c)
+            news = headlines(big, names, c, chg={t: mv[t][1] for t in big})
         cfg = load_config()
         translate(news, Gemini({**cfg, "llm": {**cfg["llm"], "max_requests_per_run": 1, "timeout_seconds": 90}}))
     pick = sorted({*held, *EXTRA}, key=lambda t: (-(t in EXTRA) - held.get(t, 0) / 3, t))[:EARN_MAX]

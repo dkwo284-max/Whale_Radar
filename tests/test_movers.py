@@ -47,3 +47,13 @@ def test_translate_rejects_new_numbers():
     news = {"A": [{"t": "Acme falls 5%"}, {"t": "Acme falls 6%"}]}
     B.translate(news, L())
     assert news["A"][0]["ko"] and "ko" not in news["A"][1]
+
+
+def test_reason_needs_the_same_direction_and_size():
+    r = B.reason
+    assert r("Why Are Conduent Shares Up 34% After a Funding Deal?", "x", -7.5) == 0        # 반대 방향
+    assert r("Lucid Stock Falls 1.4%", "x", -4.6) == 0 and r("Archer Stock Drops 65% as Cash Burn", "x", -4.6) == 0   # 다른 날·긴 기간
+    assert r("Skydance retreats 7% as peers trade lower", "Seeking Alpha", -6.3) == 3
+    assert r("TeraWulf Shares Drop After CEO Stock Sale", "Benzinga", -7.7) == 3 and r("Shares drop after sale", "MarketBeat", -7.7) == 0
+    assert r("ASTS Dec 2028 70.000 call interactive stock chart", "Yahoo", -4.8) == 0
+    assert r("Tesla to recall 100,000 cars", "Reuters", -5) == 1 and r("Tesla to recall 100,000 cars", "Blog", -5) == 0
