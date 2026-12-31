@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-31T11:10:10+13:00",
+ "generated_at": "2027-01-01T11:15:24+13:00",
  "as_of": {
-  "us-us": "2026-12-29",
-  "cn-us": "2026-12-29",
-  "in-us": "2026-12-29",
-  "cn-local": "2026-12-30",
-  "in-local": "2026-12-29"
+  "us-us": "2026-12-30",
+  "cn-us": "2026-12-30",
+  "in-us": "2026-12-30",
+  "cn-local": "2026-12-31",
+  "in-local": "2026-12-31"
  },
  "summary": {
-  "us": "리턴스택 ETF는 연말 분배락으로 급락. 사이버보안·희토류는 강세, HYPE는 법원 판결 여파에 하락.",
-  "cn": "12/30 오전장: 백주·A50 대형주는 강세, 로봇·태양광·부동산·금은 약세.",
-  "in": "12/28 은행·IT 반등, 귀금속·소형주는 약세. 12/29엔 유가 우려에 지수 하락, 제약만 상승."
+  "us": "매파적 연준 의사록에 증시 하락. 보안주·지캐시는 강세, 채굴·AI 클라우드는 약세(분배락 영향도).",
+  "cn": "12/31 구리 관세·AI 보안 수요에 비철·클라우드가 급등하며 마감. 부동산·금은 약세.",
+  "in": "12/31 장중 수치: IT·소비재만 소폭 상승, 제약·소형주 약세. 지수는 이후 반등해 Nifty +0.92% 마감."
  },
  "summary_en": {
-  "us": "Return Stacked ETFs dropped on year-end distributions. Cybersecurity and rare earths rose, while HYPE funds fell after a US court ruling.",
-  "cn": "Dec 30 morning: liquor and A50 large caps rose, while robotics, solar, property and gold fell.",
-  "in": "Banks and IT rebounded on Dec 28 as metals and small caps lagged. On Dec 29 oil worries hit the market and only pharma rose."
+  "us": "Hawkish Fed minutes sank stocks on Dec 30. Cybersecurity and Zcash rose; miners and AI cloud fell, and some drops reflect ex-distributions.",
+  "cn": "Dec 31: copper tariffs and AI security demand lifted metals and cloud stocks sharply; property and gold lagged.",
+  "in": "Dec 31 intraday prices: only IT and staples edged up; pharma and small caps fell. Nifty later rallied to close up 0.92%."
  },
  "notes": {
   "AMDW": {
@@ -39,9 +39,9 @@
    "k_en": "Precious metals stayed soft amid bets on a US rate hike"
   },
   "ITBEES.NS": {
-   "d": "2026-12-28",
-   "k": "12/28 IT주 주도 반등에 상승",
-   "k_en": "Rose as IT stocks helped lead the Dec 28 rebound"
+   "d": "2026-12-31",
+   "k": "장중 기준, IT주 매수세로 상승",
+   "k_en": "Intraday: up as buyers returned to IT stocks"
   },
   "AUTOBEES.NS": {
    "d": "2026-12-29",
@@ -49,9 +49,9 @@
    "k_en": "Autos held up relatively well in a weak market (intraday)"
   },
   "PVTBANIETF.NS": {
-   "d": "2026-12-29",
-   "k": "유가 상승 우려에 은행주 매도(12/29)",
-   "k_en": "Banks sold off on rising crude worries (Dec 29)"
+   "d": "2026-12-31",
+   "k": "장중 기준 보합권, 이후 금융주는 반등",
+   "k_en": "Flat intraday; financials rebounded later in the day"
   },
   "159819.SZ": {
    "d": "2026-12-29",
@@ -59,14 +59,14 @@
    "k_en": "AI shares rose on Shanghai's AI industry plan (intraday)"
   },
   "LOWVOLIETF.NS": {
-   "d": "2026-12-24",
-   "k": "지수 하락(니프티 -0.96%)에 저변동성도 약세",
-   "k_en": "Low-vol basket slipped as Nifty fell 0.96%"
+   "d": "2026-12-31",
+   "k": "장중 기준, 저변동성주 소폭 상승",
+   "k_en": "Intraday: low-volatility stocks edged up"
   },
   "BWET": {
-   "d": "2026-12-29",
-   "k": "호르무즈 해상공격 보도 속 유조선 운임 상승",
-   "k_en": "Tanker freight product rose amid reports of attacks on Hormuz shipping"
+   "d": "2026-12-30",
+   "k": "뚜렷한 당일 뉴스 없이 탱커 운임 ETF 상승",
+   "k_en": "Tanker freight ETF rose with no clear same-day news"
   },
   "KSTR": {
    "d": "2026-12-28",
@@ -79,9 +79,9 @@
    "k_en": "Media/AI-content shares fell in the broad Dec 25 A-share selloff"
   },
   "512200.SS": {
-   "d": "2026-12-30",
-   "k": "뚜렷한 개별 뉴스 없이 부동산주 약세(장중)",
-   "k_en": "Property stocks fell with no clear specific news (intraday)"
+   "d": "2026-12-31",
+   "k": "지수 상승에도 부동산주 다수 하락, 원인 불명",
+   "k_en": "Property stocks fell despite a rising market; cause unclear"
   },
   "PSUBNKBEES.NS": {
    "d": "2026-12-24",
@@ -94,9 +94,9 @@
    "k_en": "Rose as banks led the Dec 28 rebound"
   },
   "ZCSH": {
-   "d": "2026-12-29",
-   "k": "지캐시 강세 지속, 뚜렷한 원인은 미확인",
-   "k_en": "Zcash kept rallying; no clear catalyst confirmed"
+   "d": "2026-12-30",
+   "k": "지캐시 급등: 양자내성 로드맵·ETF 자금 유입",
+   "k_en": "Zcash jumped on a quantum-resistance roadmap and ETF inflows"
   },
   "HUMN": {
    "d": "2026-12-24",
@@ -159,9 +159,9 @@
    "k_en": "Gold fell as bets on a January Fed hike built"
   },
   "FMCGIETF.NS": {
-   "d": "2026-12-24",
-   "k": "미 금리 우려 속 필수소비재 매도 집중",
-   "k_en": "FMCG saw heavy selling on US-rate worries"
+   "d": "2026-12-31",
+   "k": "장중 기준, 방어적 소비재 소폭 상승",
+   "k_en": "Intraday: defensive staples edged up"
   },
   "MODEFENCE.NS": {
    "d": "2026-12-29",
@@ -229,9 +229,9 @@
    "k_en": "Chainlink fell with altcoins as bitcoin slipped below $49,000"
   },
   "516510.SS": {
-   "d": "2026-12-30",
-   "k": "약세장 속 클라우드주 상승, 원인 미확인",
-   "k_en": "Cloud stocks rose in a weak market; cause not confirmed"
+   "d": "2026-12-31",
+   "k": "AI 보안·양자내성암호 수요 기대에 강세",
+   "k_en": "Rallied on AI security and post-quantum crypto demand hopes"
   },
   "515070.SS": {
    "d": "2026-12-29",
@@ -249,9 +249,9 @@
    "k_en": "China tech fell as a US AI-chip export curb law took effect"
   },
   "PHARMABEES.NS": {
-   "d": "2026-12-29",
-   "k": "12/29 약세장에서 유일하게 오른 업종",
-   "k_en": "Pharma was the only major sector to rise on Dec 29"
+   "d": "2026-12-31",
+   "k": "올해 급등한 제약주에 차익실현",
+   "k_en": "Profit-taking after a strong 2026 run in pharma"
   },
   "BANKBEES.NS": {
    "d": "2026-12-28",
@@ -274,19 +274,19 @@
    "k_en": "US-listed India ETF fell in a risk-off US session"
   },
   "SMIN": {
-   "d": "2026-12-28",
-   "k": "인도 소형주 약세(Smallcap100 -0.4%)",
-   "k_en": "India small caps lagged (Nifty Smallcap 100 -0.4%)"
+   "d": "2026-12-30",
+   "k": "12/30 미국장 약세, 인도 소형주 하락",
+   "k_en": "India small caps fell in a weak Dec 30 US session"
   },
   "NRR": {
-   "d": "2026-12-29",
-   "k": "NEAR 토큰 반등, 양자내성 업그레이드 거론",
-   "k_en": "NEAR token rebounded; a post-quantum upgrade was cited as a possible factor"
+   "d": "2026-12-30",
+   "k": "NEAR 코인 급등, 단일 원인은 확인 안 됨",
+   "k_en": "NEAR token rallied; no single clear trigger found"
   },
   "BUG": {
-   "d": "2026-12-29",
-   "k": "AI 해킹 우려 확산에 사이버보안주 강세",
-   "k_en": "Cybersecurity rose as AI-driven attack worries grew"
+   "d": "2026-12-30",
+   "k": "AI 악용 사이버공격 우려에 보안주 강세",
+   "k_en": "Security stocks rose on fears of AI-enabled cyberattacks"
   },
   "RSSX": {
    "d": "2026-12-29",
@@ -349,9 +349,9 @@
    "k_en": "Robot theme corrected, with some stocks limit-down (morning)"
   },
   "518880.SS": {
-   "d": "2026-12-30",
-   "k": "국제 금값이 $3,600 부근으로 밀린 영향",
-   "k_en": "Tracks global gold's slide toward $3,600"
+   "d": "2026-12-31",
+   "k": "국제 금값 약세에 하락",
+   "k_en": "Fell with softer spot gold"
   },
   "CPSEETF.NS": {
    "d": "2026-12-28",
@@ -359,61 +359,123 @@
    "k_en": "Edged up with the Dec 28 market rebound"
   },
   "ALPHA.NS": {
-   "d": "2026-12-28",
-   "k": "뚜렷한 개별 뉴스 없이 모멘텀주 약세(12/28)",
-   "k_en": "Momentum stocks fell on Dec 28 with no clear specific news"
+   "d": "2026-12-31",
+   "k": "뚜렷한 뉴스 없는 급락, 가격 왜곡 확인 필요",
+   "k_en": "Sharp drop with no clear news; price may be distorted"
   },
   "HDFCSML250.NS": {
-   "d": "2026-12-28",
-   "k": "얇은 연말 거래 속 소형주 약세(12/28)",
-   "k_en": "Small caps lagged in thin year-end trade (Dec 28)"
+   "d": "2026-12-31",
+   "k": "장중 소형주 약세(지수 종가는 반등)",
+   "k_en": "Small caps weak intraday; the index later closed higher"
   },
   "WCBR": {
+   "d": "2026-12-30",
+   "k": "구글 AI 코드 유출에 보안 수요 기대",
+   "k_en": "Google AI code theft lifted demand hopes for cybersecurity"
+  },
+  "KLIP": {
+   "d": "2026-12-30",
+   "k": "주당 $1.17 분배락(12/30) 영향이 큼",
+   "k_en": "Largely the $1.17-per-share ex-distribution on Dec 30"
+  },
+  "WGMI": {
+   "d": "2026-12-30",
+   "k": "금리 부담에 채굴·AI 데이터센터주 매도",
+   "k_en": "Miner and AI data-center stocks sold off on rate worries"
+  },
+  "BKCH": {
+   "d": "2026-12-30",
+   "k": "채굴·데이터센터 관련주 약세와 증시 하락",
+   "k_en": "Fell with miner/data-center stocks in a weak market"
+  },
+  "NCLD": {
+   "d": "2026-12-30",
+   "k": "금리 인상 전망에 AI 클라우드주 자금조달 우려",
+   "k_en": "Rate-hike outlook raised funding worries for AI cloud names"
+  },
+  "DBMF": {
+   "d": "2026-12-30",
+   "k": "연말 분배락(12/30) 영향으로 추정",
+   "k_en": "Likely the year-end ex-distribution on Dec 30"
+  },
+  "512400.SS": {
+   "d": "2026-12-31",
+   "k": "미국 정제구리 관세 발표에 구리주 급등",
+   "k_en": "Copper miners surged after the US announced refined-copper tariffs"
+  },
+  "515030.SS": {
+   "d": "2026-12-31",
+   "k": "폐배터리 재활용 정책·신차 보조금 기대",
+   "k_en": "Battery recycling policy and 2027 car subsidy hopes"
+  },
+  "512010.SS": {
+   "d": "2026-12-31",
+   "k": "뚜렷한 개별 뉴스 없이 전반 강세 속 상승",
+   "k_en": "Rose in a broad rally; no sector-specific news found"
+  },
+  "516970.SS": {
+   "d": "2026-12-31",
+   "k": "뚜렷한 개별 뉴스 없이 전반 강세 속 상승",
+   "k_en": "Rose in a broad rally; no sector-specific news found"
+  },
+  "2840.HK": {
+   "d": "2026-12-31",
+   "k": "국제 금값 약세에 하락",
+   "k_en": "Fell with softer spot gold"
+  },
+  "CHIQ": {
+   "d": "2026-12-30",
+   "k": "12/30 미국장 약세 속 중국 소비주 하락",
+   "k_en": "China consumer names slipped in a weak Dec 30 US session"
+  },
+  "513050.SS": {
+   "d": "2026-12-31",
+   "k": "대형 인터넷주가 순환매에서 소외",
+   "k_en": "Mega-cap internet names lagged the sector rotation"
+  },
+  "MOM100.NS": {
    "d": "2026-12-29",
-   "k": "AI 해킹 우려 속 사이버보안 강세 지속",
-   "k_en": "Cybersecurity strength persisted on AI-driven attack worries"
+   "k": "12/29 이후 새 가격 없음(보합 표시)",
+   "k_en": "No new price since Dec 29 (shown as flat)"
+  },
+  "HEALTHIETF.NS": {
+   "d": "2026-12-31",
+   "k": "제약주 차익실현에 헬스케어 동반 하락",
+   "k_en": "Healthcare fell with profit-taking in pharma"
   }
  },
  "sources": [
   {
-   "title": "Defense World: RSSX annual distribution",
-   "url": "https://www.defenseworld.net/2026/12/30/return-stacked-u-s-stocks-gold-bitcoin-etf-rssx-to-issue-annual-dividend-of-3-86-on-december-30th.html"
+   "title": "Stock Market Today, Dec 30 (StockTitan)",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-30-2026"
   },
   {
-   "title": "TokenPost: RSST distribution",
-   "url": "https://www.tokenpost.com/news/investing/83617"
+   "title": "Zcash jumps on quantum upgrade, ETF inflows (CryptoTimes)",
+   "url": "https://www.cryptotimes.io/2026/12/30/zcash-zec-jumps-16-near-950-on-quantum-upgrade-etf-inflows/"
   },
   {
-   "title": "Invezz: cyberattacks boost cybersecurity stocks",
-   "url": "https://invezz.com/news/2026/12/29/crowdstrike-stock-rises-as-ai-cyberattacks-boost-demand-despite-valuation-risks/"
+   "title": "IREN and data center stocks fall (24/7 Wall St.)",
+   "url": "https://247wallst.com/investing/2026/12/30/iren-is-sliding-6-today-and-has-lost-65-this-year-as-cipher-and-other-data-center-stocks-fall-can-iren-hit-20-by-2028/"
   },
   {
-   "title": "Crypto Economy: HYPE drops after stock perps ruling",
-   "url": "https://crypto-economy.com/hyperliquid-hype-drops-after-judge-blocks-stock-perpetuals/"
+   "title": "KLIP cash distribution memo (OCC)",
+   "url": "https://infomemo.theocc.com/infomemos?number=60722"
   },
   {
-   "title": "Bit2Me: crypto summary Dec 29",
-   "url": "https://news.bit2me.com/en/resumen-mercado-2026-12-29/"
+   "title": "Copper tariff bid, year-end session (Orient Ink)",
+   "url": "https://orientink.substack.com/p/copper-tariff-bid-offsets-hawkish"
   },
   {
-   "title": "24/7 Wall St: rare earth stocks on China retaliation fears",
-   "url": "https://247wallst.com/investing/2026/12/28/critical-metals-soars-25-usa-rare-earth-jumps-11-as-fears-of-china-trade-retaliation-lift-rare-earth-stocks/"
+   "title": "AI安全、汽车板块走强 (21财经)",
+   "url": "https://m.21jingji.com/article/20261231/herald/e8ef43fe0f7b6c44df7a2ffd7d4a05af.html"
   },
   {
-   "title": "Longbridge: A-share midday Dec 30",
-   "url": "https://longbridge.com/en/news/310029775"
+   "title": "Nifty Pharma and Healthcare fall on Dec 31 (Outlook Money)",
+   "url": "https://www.outlookmoney.com/invest/nifty-pharma-and-healthcare-index-fall-over-one-point-five-per-cent-on-december-31-sun-pharma-wockhardt-among-top-losers"
   },
   {
-   "title": "HDFC Sky: India market close Dec 29",
-   "url": "https://hdfcsky.com/news/market-close-report-today-december-29-2026-sensex-nifty-end-lower-as-oil-expiry-day-weigh"
-  },
-  {
-   "title": "HDFC Sky: India sectoral snapshot Dec 28",
-   "url": "https://hdfcsky.com/news/sectoral-snapshot-today-december-28-2026-banking-it-stocks-lead"
-  },
-  {
-   "title": "USAGOLD: precious metals Dec 29",
-   "url": "https://www.usagold.com/daily-precious-metals-market-report-december-29-2026/"
+   "title": "Sensex, Nifty close Dec 31 (Business Today)",
+   "url": "https://www.businesstoday.in/markets/stocks/story/bt-closing-bell-sensex-nifty-end-2026-on-a-positive-note-can-earnings-growth-drive-markets-in-2027-576658-2026-12-31"
   }
  ]
 }
