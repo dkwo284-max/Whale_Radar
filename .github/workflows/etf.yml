@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt -r requirements-etf.txt pytest
-      - run: python -m pytest -q tests/test_etf.py tests/test_macro.py tests/test_nz.py
+      - run: python -m pytest -q tests/test_etf.py tests/test_macro.py tests/test_nz.py tests/test_movers.py
       - name: Collect ETF prices
         if: github.event_name != 'push'   # 신호 파일만 바뀐 실행은 글로벌 점수만 다시 계산
         run: python scripts/build_etf.py
@@ -69,6 +69,12 @@ jobs:
       - name: Collect global (country·FX) data
         continue-on-error: true   # 글로벌 계산이 실패해도 ETF 순위 갱신은 그대로 배포
         run: python scripts/build_macro.py
+      - name: Collect overnight moves and earnings dates (간밤의 내 종목 · 투자 캘린더)
+        if: github.event_name != 'push'
+        continue-on-error: true   # 실패하면 지난 파일을 그대로 씀
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/build_movers.py
       - name: Commit data
         run: |
           git config user.name "market-radar-bot"
@@ -77,6 +83,7 @@ jobs:
           git add web/data/macro.json cache/macro_info.json 2>/dev/null || true
           git add web/data/nz.json web/data/nz-series.json 2>/dev/null || true
           git add cache/nz_info.json 2>/dev/null || true
+          git add web/data/movers.json cache/earnings.json 2>/dev/null || true
           python scripts/status.py && git add web/data/status.json || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "etf: $(date -u +%F)"
